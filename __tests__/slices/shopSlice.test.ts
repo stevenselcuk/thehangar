@@ -64,6 +64,7 @@ describe('shopSlice', () => {
         firstAidKit: 0,
       },
       inventory: {
+        snaponToolbox: false,
         flashlight: false,
         pencil: true,
         ruler: false,
@@ -126,6 +127,7 @@ describe('shopSlice', () => {
       personalInventory: {},
       toolConditions: {},
       flags: {
+        foundSnapon: false,
         nightCrewActive: false,
         transitCheckDelegationActive: false,
         autoSrfActive: false,

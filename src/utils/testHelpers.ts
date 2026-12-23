@@ -138,6 +138,7 @@ export function createMinimalGameState(overrides: Partial<GameState> = {}): Game
       firstAidKit: 0,
     },
     inventory: {
+      snaponToolbox: false,
       flashlight: false,
       pencil: true,
       ruler: false,
@@ -242,6 +243,7 @@ export function createMinimalGameState(overrides: Partial<GameState> = {}): Game
     anomalies: [],
     toolConditions: {},
     flags: {
+      foundSnapon: false,
       foundNote: false,
       lightsFlickered: false,
       officeUnlocked: false,

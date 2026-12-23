@@ -1,8 +1,10 @@
+import type React from 'react';
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TabType, type GameState } from '../../types.ts';
 import { createMinimalGameState } from '../../utils/testHelpers.ts';
 import { useGameEngine } from '../useGameEngine.ts';
+import type { GameReducerAction } from '../../state/gameReducer.ts';
 
 /**
  * The other half of the death path: once isDead is true the engine has to
@@ -31,7 +33,7 @@ describe('useGameEngine halts on death', () => {
     vi.useRealTimers();
   });
 
-  const render = (state: GameState, dispatch: ReturnType<typeof vi.fn>) =>
+  const render = (state: GameState, dispatch: React.Dispatch<GameReducerAction>) =>
     renderHook(({ s }: { s: GameState }) => useGameEngine(s, dispatch, TabType.HANGAR), {
       initialProps: { s: state },
     });

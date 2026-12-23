@@ -711,7 +711,7 @@ const ActionPanel: React.FC<{
                       </div>
                       <ActionButton
                         label={`Check Out`}
-                        onClick={() => onAction('GET_TOOLROOM_ITEM', tool)}
+                        onClick={() => onAction('GET_TOOLROOM_ITEM', { ...tool })}
                         className="mb-0 py-1"
                       />
                     </div>
@@ -739,7 +739,7 @@ const ActionPanel: React.FC<{
                     </div>
                     <ActionButton
                       label={`Dispense (P/N: ${c.pn})`}
-                      onClick={() => onAction('DISPENSE_CONSUMABLE', c)}
+                      onClick={() => onAction('DISPENSE_CONSUMABLE', { ...c })}
                       cost={{ label: 'CR', value: c.cost }}
                       disabled={state.resources.credits < c.cost}
                       className="mb-0 py-1"
@@ -1288,11 +1288,7 @@ const ActionPanel: React.FC<{
         return (
           <>
             {petWidget}
-            <OfficeTab
-              state={state}
-              onAction={onAction}
-              onOpenBulletinBoard={onOpenBulletinBoard}
-            />
+            <OfficeTab state={state} onAction={onAction} />
           </>
         );
       case TabType.HR_FLOOR:

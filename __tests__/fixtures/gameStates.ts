@@ -71,6 +71,7 @@ export const initialGameState: GameState = {
     firstAidKit: 0,
   },
   inventory: {
+    snaponToolbox: false,
     flashlight: false,
     pencil: true,
     ruler: false,
@@ -134,6 +135,7 @@ export const initialGameState: GameState = {
   anomalies: [],
   toolConditions: {},
   flags: {
+    foundSnapon: false,
     foundNote: false,
     lightsFlickered: false,
     officeUnlocked: false,

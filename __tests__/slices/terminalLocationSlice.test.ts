@@ -70,6 +70,7 @@ describe('terminalLocationSlice', () => {
         firstAidKit: 0,
       },
       flags: {
+        foundSnapon: false,
         foundNote: false,
         lightsFlickered: false,
         officeUnlocked: false,

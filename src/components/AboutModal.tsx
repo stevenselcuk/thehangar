@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSound } from '../context/SoundContext.tsx';
-import { itemsData } from '../data/items.ts';
+import { describeItem, itemsData } from '../data/items.ts';
 import { Skill, skillsData } from '../data/skills.ts';
 import { GameState } from '../types.ts';
 import ImportExportView from './ImportExportView.tsx';
@@ -154,7 +154,8 @@ const StatDisplay: React.FC<{ label: string; value: string | number; sub?: strin
 
 // ================= PLAYER PROFILE (PERSONNEL FILE) =================
 const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
-  const { sanity, resources, inventory, stats } = state;
+  const { resources, inventory, stats } = state;
+  const { sanity } = resources;
   const { clearanceLevel } = state.hfStats;
 
   const getClearanceBadge = (level: number) => {
@@ -382,7 +383,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
                     )}
                   </div>
                   <p className="text-[9px] text-emerald-400/80 leading-relaxed">
-                    {sanity < 50 ? item.description.unsettled : item.description.normal}
+                    {describeItem(item.description, sanity)}
                   </p>
                 </div>
                 <div className="mt-2 pt-2 border-t border-emerald-900/20 flex justify-between items-center">
@@ -415,7 +416,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
                     </h5>
                   </div>
                   <p className="text-[9px] text-emerald-400/80 leading-relaxed">
-                    {sanity < 50 ? item.description.unsettled : item.description.normal}
+                    {describeItem(item.description, sanity)}
                   </p>
                 </div>
                 <div className="mt-2 pt-2 border-t border-emerald-900/20 flex justify-between items-center">

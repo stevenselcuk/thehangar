@@ -15,10 +15,7 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
 }) => {
   const [selectedRotable, setSelectedRotable] = useState<RotableItem | null>(null);
 
-  const rotables =
-    (state.activeAircraft?.installedRotables
-      .map((rId) => state.rotables.find((r) => r.id === rId))
-      .filter(Boolean) as RotableItem[]) || [];
+  const rotables = state.activeAircraft ? state.rotables.filter((r) => r.isInstalled) : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">

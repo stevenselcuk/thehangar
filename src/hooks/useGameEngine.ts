@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { GameState, TabType } from '../types.ts';
 import { isDead } from '../logic/deathConditions.ts';
+import type { GameReducerAction } from '../state/gameReducer.ts';
 
 const TARGET_FPS = 15;
 const FRAME_TIME = 1000 / TARGET_FPS;
 
 export const useGameEngine = (
   state: GameState,
-  dispatch: React.Dispatch<{ type: string; payload?: Record<string, unknown> }>,
+  dispatch: React.Dispatch<GameReducerAction>,
   activeTab: TabType
 ) => {
   const isDeadRef = useRef(false);

@@ -326,6 +326,7 @@ describe('initialState', () => {
           restCooldown: 0,
         },
         inventory: {
+          snaponToolbox: false,
           flashlight: true,
           pencil: true,
           ruler: true,
@@ -385,6 +386,7 @@ describe('initialState', () => {
           canned_tuna: false,
         },
         flags: {
+          foundSnapon: false,
           foundNote: false,
           lightsFlickered: false,
           officeUnlocked: true,

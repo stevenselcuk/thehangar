@@ -71,9 +71,8 @@ export const DevModeSystems: React.FC<DevModeSystemsProps> = ({ gameState, dispa
   // Active Job Controls
   const completeJob = () => {
     if (!gameState.activeJob) return;
-    // Trigger job completion logic - strictly speaking this might need a specific action type
-    // if the reducer handles complex logic. For now, we might just nullify it and give rewards.
-    dispatch({ type: 'COMPLETE_JOB', payload: { success: true } });
+    // COMPLETE_JOB is an events-slice action: it reaches the slice through ACTION.
+    dispatch({ type: 'ACTION', payload: { type: 'COMPLETE_JOB', payload: {} } });
   };
 
   const generateJob = () => {
@@ -86,7 +85,7 @@ export const DevModeSystems: React.FC<DevModeSystemsProps> = ({ gameState, dispa
       timeLeft: 300000,
       totalTime: 300000,
     };
-    dispatch({ type: 'START_JOB', payload: { job: mockJob } });
+    dispatch({ type: 'UPDATE_STATE', payload: { activeJob: mockJob } });
   };
 
   // Procurement

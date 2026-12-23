@@ -23,7 +23,7 @@ interface OnboardingScreenProps {
 
 type OnboardingStep = 'NDA' | 'ID_CARD' | 'COMPLETE';
 
-const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ dispatch }) => {
+const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch }) => {
   const [step, setStep] = useState<OnboardingStep>('NDA');
   const [isTyping, setIsTyping] = useState(false);
   const [signature, setSignature] = useState('');
@@ -42,8 +42,10 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ dispatch }) => {
       payload: {
         playerName: finalName || 'Unknown Tech',
         employeeId: `TECH-${employeeId}`,
+        // UPDATE_STATE merges at the root only: pass every flag, or the rest are wiped.
         flags: {
-          storyFlags: { onboardingComplete: true },
+          ...gameState.flags,
+          storyFlags: { ...gameState.flags.storyFlags, onboardingComplete: true },
         },
       },
     });

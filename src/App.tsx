@@ -34,7 +34,7 @@ const OnboardingScreen = React.lazy(() => import('./components/OnboardingScreen.
 import { useAutoSave } from './hooks/useAutoSave.ts';
 import { useGameEngine } from './hooks/useGameEngine.ts';
 import { hasCompletedOnboarding, isTabUnlocked } from './services/LevelManager.ts';
-import { gameReducer, GameReducerAction } from './state/gameReducer.ts';
+import { gameReducer } from './state/gameReducer.ts';
 import { loadState } from './state/initialState.ts';
 
 import NotificationContainer from './components/common/NotificationContainer.tsx';
@@ -84,7 +84,7 @@ const AppContent: React.FC = () => {
   const { isDevModeActive } = useDevMode();
 
   // Custom hook for game loop
-  useGameEngine(state, dispatch as React.Dispatch<GameReducerAction>, activeTab);
+  useGameEngine(state, dispatch, activeTab);
 
   // Custom hook for auto-saving
   useAutoSave(
@@ -165,7 +165,7 @@ const AppContent: React.FC = () => {
 
         // Sound Effects
         if (notif.variant === 'levelup') play('LEVEL_UP');
-        if (notif.variant === 'hazard' || notif.variant === 'error') play('ALARM');
+        if (notif.variant === 'hazard' || notif.variant === 'danger') play('ALARM');
         if (notif.variant === 'system') play('CLICK');
       });
 
@@ -429,7 +429,6 @@ const AppContent: React.FC = () => {
             state={state}
             onAction={onAction}
             onClose={() => setIsArchiveTerminalOpen(false)}
-            onOpenBulletinBoard={() => setIsBulletinBoardOpen(true)}
           />
         </Suspense>
       )}

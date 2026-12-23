@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { itemsData } from '../data/items.ts';
+import { describeItem, itemsData } from '../data/items.ts';
 import { GameState, Inventory } from '../types.ts';
 
 interface ProcurementModalProps {
@@ -220,7 +220,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
                   </div>
 
                   <p className="text-[10px] text-red-900/80 mb-4 h-8 overflow-hidden">
-                    {item.description}
+                    {describeItem(item.description, resources.sanity)}
                   </p>
 
                   <div className="flex justify-between items-end mt-4">

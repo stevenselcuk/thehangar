@@ -4,6 +4,7 @@ import { TabType, Inventory } from '../../src/types';
 
 describe('Performance Benchmark: Location Requirement Check', () => {
   const mockInventory: Inventory = {
+    snaponToolbox: false,
     flashlight: false,
     pencil: true,
     ruler: true,

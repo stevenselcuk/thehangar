@@ -4,6 +4,10 @@ export interface ItemDescription {
   madness: string;
 }
 
+/** The line the player reads for an item: the stranger they are, the stranger it gets. */
+export const describeItem = (description: ItemDescription, sanity: number): string =>
+  sanity < 20 ? description.madness : sanity < 50 ? description.unsettled : description.normal;
+
 export interface Item {
   id: string;
   label: string;
