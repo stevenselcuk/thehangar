@@ -8,7 +8,7 @@ describe('ActionButton level lock', () => {
     const onClick = vi.fn();
     render(
       <PlayerLevelProvider value={2}>
-        <ActionButton label="Feed Tuna" actionId="FEED_CAT" onClick={onClick} />
+        <ActionButton label="Check Gate" actionId="CHECK_DELAYED_GATE" onClick={onClick} />
       </PlayerLevelProvider>
     );
     expect(screen.getByText('LVL 5')).toBeTruthy();
@@ -19,7 +19,7 @@ describe('ActionButton level lock', () => {
   it('is an ordinary button once the level is reached', () => {
     render(
       <PlayerLevelProvider value={5}>
-        <ActionButton label="Feed Tuna" actionId="FEED_CAT" onClick={vi.fn()} />
+        <ActionButton label="Check Gate" actionId="CHECK_DELAYED_GATE" onClick={vi.fn()} />
       </PlayerLevelProvider>
     );
     expect(screen.queryByText('LVL 5')).toBeNull();

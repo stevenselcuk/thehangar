@@ -77,20 +77,20 @@ describe('reducerComposer - Blocked Actions', () => {
     // Ensure level is low enough to block action
     initialState.resources.level = 1;
 
-    const action = { type: 'PET_CAT' }; // Requires Level 5
+    const action = { type: 'CHECK_DELAYED_GATE' }; // Requires Level 5
 
     const nextState = composeAction(initialState, action);
 
     expect(nextState.notificationQueue).toHaveLength(1);
     expect(nextState.notificationQueue[0].title).toBe('ACCESS DENIED');
     expect(nextState.notificationQueue[0].variant).toBe('danger');
-    expect(nextState.notificationQueue[0].id).toContain('blocked-PET_CAT');
+    expect(nextState.notificationQueue[0].id).toContain('blocked-CHECK_DELAYED_GATE');
   });
 
   it('should increment access violations and trigger consequences', () => {
     let state = createInitialState();
     state.resources.level = 1;
-    const action = { type: 'PET_CAT' };
+    const action = { type: 'CHECK_DELAYED_GATE' };
 
     // 1st Violation
     state = composeAction(state, action);

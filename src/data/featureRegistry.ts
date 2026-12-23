@@ -115,10 +115,12 @@ export const ACTION_FEATURES: Record<string, FeatureDefinition> = {
   INSTALL_RIVETS: { id: 'INSTALL_RIVETS', type: 'action', requiredLevel: 4 },
   HARVEST_ROTABLE: { id: 'HARVEST_ROTABLE', type: 'action', requiredLevel: 4 },
 
-  // Level 5 - Pet & exploration
-  PET_CAT: { id: 'PET_CAT', type: 'action', requiredLevel: 5 },
-  FEED_CAT: { id: 'FEED_CAT', type: 'action', requiredLevel: 5 },
-  PLAY_WITH_CAT: { id: 'PLAY_WITH_CAT', type: 'action', requiredLevel: 5 },
+  // Level 0 - F.O.D. is there from the first shift: tuna is on sale from
+  // level 0, so feeding him has to be too.
+  PET_CAT: { id: 'PET_CAT', type: 'action', requiredLevel: 0 },
+  FEED_CAT: { id: 'FEED_CAT', type: 'action', requiredLevel: 0 },
+  PLAY_WITH_CAT: { id: 'PLAY_WITH_CAT', type: 'action', requiredLevel: 0 },
+  // Level 5 - exploration
   CHECK_DELAYED_GATE: { id: 'CHECK_DELAYED_GATE', type: 'action', requiredLevel: 5 },
 
   // Level 6 - Night shift

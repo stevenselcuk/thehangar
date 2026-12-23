@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TabType } from '../../types.ts';
 import { createMinimalGameState } from '../../utils/testHelpers.ts';
-import { composeTick } from '../reducerComposer.ts';
+import { composeAction, composeTick } from '../reducerComposer.ts';
 
 const withCat = (location: 'HANGAR' | 'OFFICE') => {
   const s = createMinimalGameState();
@@ -27,5 +27,15 @@ describe('F.O.D. random encounters', () => {
     // (A roll of 0 also walks him to the hangar, so the player stands in the canteen.)
     const next = composeTick(withCat('OFFICE'), 1000, TabType.CANTEEN);
     expect(next.activeEvent?.id ?? '').not.toMatch(/^CAT_/);
+  });
+
+  it('can be fed from the first shift, when the tuna is first on sale', () => {
+    const s = withCat('HANGAR');
+    s.resources.level = 0;
+    s.resources.canned_tuna = 1;
+    s.pet.hunger = 60;
+    const next = composeAction(s, { type: 'FEED_CAT', payload: { itemId: 'canned_tuna' } });
+    expect(next.resources.canned_tuna).toBe(0);
+    expect(next.pet.hunger).toBeLessThan(60);
   });
 });

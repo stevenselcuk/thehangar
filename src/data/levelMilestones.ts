@@ -43,7 +43,13 @@ export const MILESTONE_DATA: LevelMilestone[] = [
       'Welcome to [REDACTED] Aerospace. Please sign the attached documentation. Your compliance is appreciated.',
     unlocks: {
       tabs: [TabType.CANTEEN, TabType.HANGAR],
-      actions: ['INSPECT_VENDING_MACHINE', 'RUMMAGE_LOST_FOUND'],
+      actions: [
+        'INSPECT_VENDING_MACHINE',
+        'RUMMAGE_LOST_FOUND',
+        'PET_CAT',
+        'FEED_CAT',
+        'PLAY_WITH_CAT',
+      ],
       eventCategories: [],
     },
   },
@@ -89,10 +95,10 @@ export const MILESTONE_DATA: LevelMilestone[] = [
     level: 5,
     name: 'SHIFT INTEGRATION',
     description:
-      'You are now part of the machine. A cat has started following you. It knows things.',
+      'You are now part of the machine. The cat has started following you between bays. It knows things.',
     unlocks: {
       tabs: [TabType.STRUCTURE_SHOP],
-      actions: ['PET_CAT', 'FEED_CAT', 'PLAY_WITH_CAT', 'CHECK_DELAYED_GATE'],
+      actions: ['CHECK_DELAYED_GATE'],
       eventCategories: ['audit', 'canteen_incident'],
     },
   },
