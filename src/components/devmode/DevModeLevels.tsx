@@ -112,7 +112,7 @@ export const DevModeLevels: React.FC<DevModeLevelsProps> = ({ gameState, dispatc
               style={{ width: `${progressInfo.progressPercent}%` }}
             />
           </div>
-          <div className="text-emerald-700 text-[10px] mt-1">
+          <div className="text-emerald-500 text-[10px] mt-1">
             {progressInfo.xpToNextLevel.toLocaleString()} XP to next level
           </div>
         </div>
@@ -171,7 +171,7 @@ export const DevModeLevels: React.FC<DevModeLevelsProps> = ({ gameState, dispatc
             <div
               key={m.level}
               className={`flex items-center justify-between px-2 py-1 text-xs ${
-                gameState.resources.level >= m.level ? 'text-emerald-400' : 'text-emerald-800'
+                gameState.resources.level >= m.level ? 'text-emerald-400' : 'text-emerald-600'
               }`}
             >
               <span className="w-12">Lv.{m.level}</span>

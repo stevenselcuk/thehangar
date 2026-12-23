@@ -27,7 +27,7 @@ const ProgressBar: React.FC<{ value: number; max: number; label: string }> = ({
   return (
     <div>
       <div className="flex justify-between text-[9px] uppercase mb-1">
-        <span className="text-emerald-700">{label}</span>
+        <span className="text-emerald-500">{label}</span>
         <span className="text-blue-400">
           {Math.floor(value)} / {max} Hours
         </span>
@@ -49,7 +49,7 @@ const TrainingTab: React.FC<{
 
   return (
     <div className="space-y-8">
-      <h3 className="text-xs text-emerald-700 mb-4 uppercase tracking-[0.2em] border-b border-emerald-900/30 pb-2">
+      <h3 className="text-xs text-emerald-500 mb-4 uppercase tracking-[0.2em] border-b border-emerald-900/30 pb-2">
         Training Department
       </h3>
 

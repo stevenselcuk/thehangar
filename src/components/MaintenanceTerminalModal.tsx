@@ -72,7 +72,7 @@ const MaintenanceTerminalModal: React.FC<{
     if (isPrompt) {
       return (
         <p key={index}>
-          <span className="text-emerald-800">{'>'}</span> {line.substring(1)}
+          <span className="text-emerald-600">{'>'}</span> {line.substring(1)}
         </p>
       );
     }
@@ -129,7 +129,7 @@ const MaintenanceTerminalModal: React.FC<{
           onSubmit={handleFormSubmit}
           className="flex items-center mt-2 border-t border-emerald-900/50 pt-2"
         >
-          <span className="text-emerald-800">{'>'}</span>
+          <span className="text-emerald-600">{'>'}</span>
           <input
             ref={inputRef}
             type="text"

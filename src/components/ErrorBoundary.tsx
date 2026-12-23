@@ -147,7 +147,7 @@ class ErrorBoundary extends Component<Props, State> {
 
         <button
           onClick={this.handleErase}
-          className="mt-10 text-xs uppercase tracking-widest text-red-800 hover:text-red-500 underline"
+          className="mt-10 text-xs uppercase tracking-widest text-red-500 hover:text-red-500 underline"
         >
           {this.state.confirmErase
             ? 'Click again to erase your save and start over'

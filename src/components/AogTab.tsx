@@ -59,7 +59,7 @@ const AogTab: React.FC<AogTabProps> = ({ state, onAction }) => {
           className="border-emerald-600 text-emerald-400 hover:bg-emerald-900/20 active:bg-emerald-800/30 px-8 py-4 text-sm"
         />
 
-        <p className="mt-4 text-[10px] text-zinc-600 uppercase tracking-widest">
+        <p className="mt-4 text-[10px] text-zinc-400 uppercase tracking-widest">
           Authorized Personnel Only | Level 25 Clearance
         </p>
       </div>
@@ -206,7 +206,7 @@ const AogTab: React.FC<AogTabProps> = ({ state, onAction }) => {
             .sort((a, b) => b.timestamp - a.timestamp)
             .map((log) => (
               <div key={log.id} className="text-[10px] flex gap-2">
-                <span className="text-zinc-600">
+                <span className="text-zinc-400">
                   [
                   {new Date(log.timestamp).toLocaleTimeString([], {
                     hour12: false,
@@ -232,7 +232,7 @@ const AogTab: React.FC<AogTabProps> = ({ state, onAction }) => {
               </div>
             ))}
           {state.logs.filter((log) => log.timestamp >= startTime).length === 0 && (
-            <div className="text-[10px] text-zinc-700">No signals received.</div>
+            <div className="text-[10px] text-zinc-400">No signals received.</div>
           )}
         </div>
       </div>

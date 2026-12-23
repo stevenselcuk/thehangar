@@ -38,7 +38,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           {/* Health */}
           <div className="flex flex-col space-y-1 w-48 flex-shrink-0">
             <div className="flex justify-between items-center px-1">
-              <span className="text-red-700 text-[7px] font-bold uppercase tracking-widest">
+              <span className="text-red-500 text-[7px] font-bold uppercase tracking-widest">
                 Health
               </span>
               <span
@@ -58,7 +58,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           {/* Sanity */}
           <div className="flex flex-col space-y-1 w-48 flex-shrink-0">
             <div className="flex justify-between items-center px-1">
-              <span className="text-emerald-700 text-[7px] font-bold uppercase tracking-widest">
+              <span className="text-emerald-500 text-[7px] font-bold uppercase tracking-widest">
                 Sanity
               </span>
               <span
@@ -79,7 +79,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           <div className="flex flex-col space-y-1 w-48 flex-shrink-0">
             <div className="flex justify-between items-center px-1">
               <span
-                className={`text-amber-700 text-[7px] font-bold uppercase tracking-widest ${isHighSuspicion ? 'animate-pulse' : ''}`}
+                className={`text-amber-600 text-[7px] font-bold uppercase tracking-widest ${isHighSuspicion ? 'animate-pulse' : ''}`}
               >
                 Suspicion
               </span>
@@ -100,7 +100,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           {/* Focus */}
           <div className="flex flex-col space-y-1 w-48 flex-shrink-0">
             <div className="flex justify-between items-center px-1">
-              <span className="text-blue-900 text-[7px] font-bold uppercase tracking-widest">
+              <span className="text-blue-400 text-[7px] font-bold uppercase tracking-widest">
                 Focus
               </span>
               <span className="text-blue-400 text-[8px] font-mono">
@@ -130,7 +130,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           {(resources.unionReputation || 0) > 0 && (
             <Tooltip content={resourceTooltips.unionReputation}>
               <div className="flex items-center space-x-2">
-                <span className="text-[7px] text-emerald-700 uppercase">UNION:</span>
+                <span className="text-[7px] text-emerald-500 uppercase">UNION:</span>
                 <span className="text-[7px] text-emerald-300 font-bold px-1 bg-emerald-900/30 border border-emerald-400/20">
                   {Math.floor(resources.unionReputation)}
                 </span>
@@ -150,7 +150,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           {resources.kardexFragments > 0 && (
             <Tooltip content={resourceTooltips.kardexFragments}>
               <div className="flex items-center space-x-2">
-                <span className="text-[7px] text-purple-700 uppercase animate-pulse">K-FRAGS:</span>
+                <span className="text-[7px] text-purple-400 uppercase animate-pulse">K-FRAGS:</span>
                 <span className="text-[7px] text-purple-300 font-bold px-1 bg-purple-900/30 border border-purple-400/20">
                   {resources.kardexFragments}
                 </span>
@@ -209,7 +209,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           {resources.crystallineResonators > 0 && (
             <Tooltip content={resourceTooltips.crystallineResonators}>
               <div className="flex items-center space-x-2 flex-shrink-0">
-                <span className="text-blue-900 font-bold">C-RES:</span>
+                <span className="text-blue-400 font-bold">C-RES:</span>
                 <span className="text-blue-400">{formatNum(resources.crystallineResonators)}</span>
               </div>
             </Tooltip>
@@ -218,7 +218,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           {resources.bioFilament > 0 && (
             <Tooltip content={resourceTooltips.bioFilament}>
               <div className="flex items-center space-x-2 flex-shrink-0">
-                <span className="text-purple-900 font-bold">B-FIL:</span>
+                <span className="text-purple-400 font-bold">B-FIL:</span>
                 <span className="text-purple-400">{formatNum(resources.bioFilament)}</span>
               </div>
             </Tooltip>
@@ -228,28 +228,28 @@ const ResourceBarComponent: React.FC<Props> = ({
             <Tooltip content={resourceTooltips.fatigue}>
               <div className="flex items-center space-x-2">
                 <span className="text-emerald-950 uppercase font-bold text-[7px]">Fatigue:</span>
-                <span className="text-amber-700">{Math.round(hfStats.fatigue)}%</span>
+                <span className="text-amber-600">{Math.round(hfStats.fatigue)}%</span>
               </div>
             </Tooltip>
 
             <Tooltip content={resourceTooltips.noiseExposure}>
               <div className="flex items-center space-x-2">
                 <span className="text-emerald-950 uppercase font-bold text-[7px]">Noise:</span>
-                <span className="text-amber-700">{Math.round(hfStats.noiseExposure)}%</span>
+                <span className="text-amber-600">{Math.round(hfStats.noiseExposure)}%</span>
               </div>
             </Tooltip>
 
             <Tooltip content={resourceTooltips.socialStress}>
               <div className="flex items-center space-x-2">
                 <span className="text-emerald-950 uppercase font-bold text-[7px]">Stress:</span>
-                <span className="text-amber-700">{Math.round(hfStats.socialStress)}%</span>
+                <span className="text-amber-600">{Math.round(hfStats.socialStress)}%</span>
               </div>
             </Tooltip>
 
             <Tooltip content={resourceTooltips.temperature}>
               <div className="flex items-center space-x-2 border-l border-emerald-900/20 pl-4">
                 <span className="text-emerald-950 uppercase font-bold text-[7px]">Temp:</span>
-                <span className="text-emerald-700">{hfStats.temperature.toFixed(1)}°C</span>
+                <span className="text-emerald-500">{hfStats.temperature.toFixed(1)}°C</span>
               </div>
             </Tooltip>
           </div>

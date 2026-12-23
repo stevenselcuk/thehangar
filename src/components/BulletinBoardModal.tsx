@@ -36,7 +36,7 @@ const BulletinBoardModal: React.FC<BulletinBoardModalProps> = ({ state, onClose 
             <h2 className="text-xl font-bold text-emerald-500 uppercase tracking-widest leading-none">
               RAS-NET // BULLETIN
             </h2>
-            <p className="text-[10px] text-emerald-800 uppercase tracking-[0.3em] mt-1">
+            <p className="text-[10px] text-emerald-600 uppercase tracking-[0.3em] mt-1">
               Internal Communications Relay
             </p>
           </div>
@@ -59,7 +59,7 @@ const BulletinBoardModal: React.FC<BulletinBoardModalProps> = ({ state, onClose 
               <div className="flex flex-col md:flex-row gap-6 items-start mt-4">
                 <div className="w-24 h-28 bg-emerald-900/20 border border-emerald-800 flex items-center justify-center shrink-0 p-1">
                   <div className="w-full h-full bg-black/60 flex items-center justify-center grayscale contrast-125 border border-emerald-900/30">
-                    <span className="text-xs text-emerald-700 font-mono">NO IMG</span>
+                    <span className="text-xs text-emerald-500 font-mono">NO IMG</span>
                   </div>
                 </div>
                 <div className="flex-1 space-y-2">
@@ -67,7 +67,7 @@ const BulletinBoardModal: React.FC<BulletinBoardModalProps> = ({ state, onClose 
                     <h3 className="text-lg font-bold text-emerald-400 uppercase tracking-widest leading-none">
                       {mechanic.name}
                     </h3>
-                    <span className="text-[10px] text-emerald-700 font-mono uppercase">
+                    <span className="text-[10px] text-emerald-500 font-mono uppercase">
                       ID: {mechanic.year}-REC // COMMENDATION
                     </span>
                   </div>
@@ -77,7 +77,7 @@ const BulletinBoardModal: React.FC<BulletinBoardModalProps> = ({ state, onClose 
                   </p>
 
                   <div className="text-[10px] text-emerald-500 font-mono leading-relaxed bg-black/40 p-3 border border-emerald-900/30">
-                    <span className="text-emerald-800 uppercase mr-2">BIO_LOG:</span>
+                    <span className="text-emerald-600 uppercase mr-2">BIO_LOG:</span>
                     {mechanic.bio}
                   </div>
                 </div>
@@ -151,7 +151,7 @@ const BulletinSection: React.FC<{
     <div className="p-4 border border-emerald-900/30 bg-black/20 hover:bg-emerald-900/5 transition-colors">
       <div className="flex justify-between items-end mb-3 border-b border-emerald-900/20 pb-1">
         <h4 className="text-xs text-emerald-500 font-bold uppercase tracking-widest">{title}</h4>
-        <span className="text-[8px] text-emerald-800 font-mono">{code}</span>
+        <span className="text-[8px] text-emerald-600 font-mono">{code}</span>
       </div>
       <ul className="space-y-3">
         {items.map((item, idx) => (
@@ -159,7 +159,7 @@ const BulletinSection: React.FC<{
             key={idx}
             className="text-[10px] text-emerald-400/90 font-mono leading-tight flex gap-2"
           >
-            <span className="text-emerald-800 shrink-0">{'>'}</span>
+            <span className="text-emerald-600 shrink-0">{'>'}</span>
             <span
               className={
                 redacted ? 'blur-[2px] hover:blur-none transition-all duration-300 cursor-help' : ''

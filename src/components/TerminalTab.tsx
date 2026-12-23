@@ -23,11 +23,11 @@ const TerminalTab: React.FC<{
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center border-b border-emerald-900/30 pb-2">
-        <h3 className="text-xs text-emerald-700 uppercase tracking-widest">Passenger Terminal B</h3>
+        <h3 className="text-xs text-emerald-500 uppercase tracking-widest">Passenger Terminal B</h3>
       </div>
 
       <div className="p-6 border border-emerald-900/40 bg-zinc-950/20">
-        <h4 className="text-[11px] text-emerald-800 uppercase mb-6 font-bold tracking-widest">
+        <h4 className="text-[11px] text-emerald-600 uppercase mb-6 font-bold tracking-widest">
           Public Access Zone
         </h4>
 
@@ -103,7 +103,7 @@ const TerminalTab: React.FC<{
           />
         </div>
 
-        <p className="mt-6 text-[9px] text-emerald-900 uppercase leading-relaxed border-t border-emerald-900/10 pt-4">
+        <p className="mt-6 text-[9px] text-emerald-600 uppercase leading-relaxed border-t border-emerald-900/10 pt-4">
           The terminal is a ghost town at this hour. The only sounds are the hum of the floor
           polishers and the distant, automated announcements for flights that will never depart.
         </p>

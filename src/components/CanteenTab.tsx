@@ -24,7 +24,7 @@ const CanteenTab: React.FC<{
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center border-b border-emerald-900/30 pb-2">
-        <h3 className="text-xs text-emerald-700 uppercase tracking-widest">Employee Canteen</h3>
+        <h3 className="text-xs text-emerald-500 uppercase tracking-widest">Employee Canteen</h3>
         <div className="text-[10px] font-bold text-emerald-400 bg-emerald-950/30 px-2 py-1 border border-emerald-900">
           CREDITS: ${Math.floor(state.resources.credits)}
         </div>
@@ -84,14 +84,14 @@ const CanteenTab: React.FC<{
               className="border-red-900/30 hover:bg-red-900/10 text-red-400 mt-2"
             />
           </div>
-          <div className="mt-4 text-[7px] text-emerald-900 uppercase font-mono tracking-tighter text-right">
+          <div className="mt-4 text-[7px] text-emerald-600 uppercase font-mono tracking-tighter text-right">
             // MANAGEMENT RESERVES THE RIGHT TO FLUCTUATE PRICING BASED ON DEMAND
           </div>
         </div>
 
         {/* Downtime Area */}
         <div className="p-6 border border-emerald-900/40 bg-zinc-950/20">
-          <h4 className="text-[11px] text-emerald-800 uppercase mb-6 font-bold tracking-widest">
+          <h4 className="text-[11px] text-emerald-600 uppercase mb-6 font-bold tracking-widest">
             Downtime Area
           </h4>
 
@@ -136,7 +136,7 @@ const CanteenTab: React.FC<{
             />
           </div>
 
-          <p className="mt-6 text-[9px] text-emerald-900 uppercase leading-relaxed border-t border-emerald-900/10 pt-4">
+          <p className="mt-6 text-[9px] text-emerald-600 uppercase leading-relaxed border-t border-emerald-900/10 pt-4">
             The fluorescent lights hum with a high-pitched frequency that makes your sinus cavity
             ache. The air smells of stale coffee, copper, and a faint hint of ozone from the nearby
             avionics test bench. In the corner, an old shadow-board is empty, its silhouette of a

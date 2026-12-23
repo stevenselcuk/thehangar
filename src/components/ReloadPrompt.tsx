@@ -31,7 +31,7 @@ const ReloadPrompt: React.FC = () => {
           <h3 className="font-bold text-emerald-400 text-sm uppercase tracking-wider mb-1">
             System Update Available
           </h3>
-          <p className="text-emerald-800 text-xs leading-relaxed">
+          <p className="text-emerald-600 text-xs leading-relaxed">
             New protocols received. Reboot required to apply changes.
           </p>
         </div>
@@ -39,7 +39,7 @@ const ReloadPrompt: React.FC = () => {
       <div className="flex gap-2 mt-2 justify-end">
         <button
           onClick={close}
-          className="px-3 py-1.5 text-[10px] uppercase font-bold text-emerald-700 hover:text-emerald-500 border border-transparent hover:border-emerald-900 transition-colors cursor-pointer"
+          className="px-3 py-1.5 text-[10px] uppercase font-bold text-emerald-500 hover:text-emerald-500 border border-transparent hover:border-emerald-900 transition-colors cursor-pointer"
         >
           Dismiss
         </button>

@@ -76,7 +76,7 @@ const ToolroomStatusWidget: React.FC<ToolroomStatusWidgetProps> = ({ state }) =>
         <div className="mt-3 pt-3 border-t border-white/10">
           <div className="flex justify-between items-center mb-2">
             <p className="text-[9px] text-zinc-400 uppercase tracking-wider">Checked Out Tools</p>
-            <span className="text-[9px] text-zinc-600 font-mono">
+            <span className="text-[9px] text-zinc-400 font-mono">
               {unavailableTools.length} ITEMS
             </span>
           </div>

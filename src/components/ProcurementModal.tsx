@@ -45,7 +45,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
               <h2 className="text-xl font-bold text-emerald-400 uppercase tracking-widest">
                 Procurement Catalog
               </h2>
-              <p className="text-xs text-emerald-700 font-mono">SUPPLY_CHAIN_MANAGEMENT_V2.1</p>
+              <p className="text-xs text-emerald-500 font-mono">SUPPLY_CHAIN_MANAGEMENT_V2.1</p>
             </div>
           </div>
           <button
@@ -75,7 +75,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border transition-all ${
                   activeTab === 'black_market'
                     ? 'bg-red-900/40 border-red-600 text-red-500'
-                    : 'bg-black/20 border-zinc-700 text-zinc-600 hover:border-red-900/50 hover:text-red-800'
+                    : 'bg-black/20 border-zinc-700 text-zinc-400 hover:border-red-900/50 hover:text-red-800'
                 }`}
               >
                 [RESTRICTED]
@@ -99,7 +99,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
           </div>
 
           <div className="relative">
-            <span className="text-emerald-700 absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs">
+            <span className="text-emerald-500 absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs">
               {'>'}
             </span>
             <input
@@ -125,7 +125,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
                     <span className="text-xs font-bold text-emerald-400 uppercase">
                       {item.label}
                     </span>
-                    <span className="text-[10px] text-emerald-800 font-mono">P/N: {item.pn}</span>
+                    <span className="text-[10px] text-emerald-600 font-mono">P/N: {item.pn}</span>
                   </div>
 
                   <div className="flex justify-between items-end mt-4">
@@ -158,7 +158,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
               ))}
 
               {availableItems.length === 0 && (
-                <div className="col-span-full text-center py-12 text-emerald-800">
+                <div className="col-span-full text-center py-12 text-emerald-600">
                   No items found matching criteria.
                 </div>
               )}
@@ -201,7 +201,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
               ))}
 
               {state.procurement.orders.length === 0 && (
-                <div className="text-center py-12 text-emerald-800">
+                <div className="text-center py-12 text-emerald-600">
                   No active orders. Check the catalog to procure items.
                 </div>
               )}
@@ -219,7 +219,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
                   >
                     <div className="flex justify-between items-start mb-2">
                       <span className="text-xs font-bold text-red-400 uppercase">{item.label}</span>
-                      <span className="text-[10px] text-red-800 font-mono">P/N: {item.pn}</span>
+                      <span className="text-[10px] text-red-500 font-mono">P/N: {item.pn}</span>
                     </div>
 
                     <p className="text-[10px] text-red-900/80 mb-4 h-8 overflow-hidden">
@@ -259,7 +259,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
               })}
 
               {blackMarketItems.length === 0 && (
-                <div className="col-span-full text-center py-12 text-red-900">
+                <div className="col-span-full text-center py-12 text-red-500">
                   The channels are quiet. No items available.
                 </div>
               )}
@@ -268,7 +268,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-emerald-900/30 bg-black/60 flex justify-between items-center text-xs text-zinc-600">
+        <div className="p-4 border-t border-emerald-900/30 bg-black/60 flex justify-between items-center text-xs text-zinc-400">
           <span>BUDGET: {resources.credits.toFixed(2)} CR</span>
           <span>AUTHORIZED PERSONNEL ONLY</span>
         </div>

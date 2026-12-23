@@ -44,7 +44,7 @@ const MailClient: React.FC<MailClientProps> = ({ messages, onRead, onClose }) =>
         {/* Message List */}
         <div className="w-1/3 border-r border-emerald-900/50 overflow-y-auto bg-black/80">
           {messages.length === 0 && (
-            <div className="p-4 text-[10px] text-emerald-800 text-center mt-10">Folder Empty</div>
+            <div className="p-4 text-[10px] text-emerald-600 text-center mt-10">Folder Empty</div>
           )}
           {messages.map((msg) => (
             <button
@@ -74,7 +74,7 @@ const MailClient: React.FC<MailClientProps> = ({ messages, onRead, onClose }) =>
                 <h3 className="text-sm font-bold text-emerald-400 mb-1">
                   {selectedMessage.subject}
                 </h3>
-                <div className="text-[10px] text-emerald-700 uppercase">
+                <div className="text-[10px] text-emerald-500 uppercase">
                   FROM: <span className="text-emerald-500">{selectedMessage.from}</span>
                 </div>
               </div>
@@ -82,7 +82,7 @@ const MailClient: React.FC<MailClientProps> = ({ messages, onRead, onClose }) =>
                 {selectedMessage.body}
               </div>
               <div className="p-2 border-t border-emerald-900/30 bg-black flex justify-end">
-                <div className="text-[9px] text-emerald-800 uppercase tracking-widest self-center mr-4">
+                <div className="text-[9px] text-emerald-600 uppercase tracking-widest self-center mr-4">
                   --- END OF MESSAGE ---
                 </div>
               </div>

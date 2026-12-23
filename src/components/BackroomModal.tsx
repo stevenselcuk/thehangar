@@ -19,13 +19,13 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
             <h2 className="text-xl font-bold text-emerald-400 uppercase tracking-widest">
               [BACKROOM]
             </h2>
-            <p className="text-xs text-emerald-800 font-mono">
+            <p className="text-xs text-emerald-600 font-mono">
               LOCATION_ID: BR-001 // ACCESS: RESTRICTED
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-emerald-700 hover:text-emerald-400 font-bold font-mono transition-colors"
+            className="text-emerald-500 hover:text-emerald-400 font-bold font-mono transition-colors"
           >
             [LEAVE_AREA]
           </button>
@@ -38,7 +38,7 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
             dance in the flickering light of a single fluorescent bulb. In the shadows, rows of
             metal shelving units groan under the weight of industrial supplies.
           </p>
-          <div className="flex gap-4 text-[10px] font-mono text-emerald-800 uppercase tracking-wider">
+          <div className="flex gap-4 text-[10px] font-mono text-emerald-600 uppercase tracking-wider">
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-emerald-900 animate-pulse"></span>
               Temp: 24°C
@@ -96,14 +96,14 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
                 <p className="text-[10px] text-zinc-500 mb-2">
                   "CLEAN YOUR OWN MESS. THE JANITOR IS NOT YOUR MOTHER."
                 </p>
-                <p className="text-[10px] text-zinc-600 font-mono">- MGMT</p>
+                <p className="text-[10px] text-zinc-400 font-mono">- MGMT</p>
               </div>
 
               <div className="p-3 border border-emerald-900/30 bg-black/40 opacity-70">
-                <h4 className="text-[10px] font-bold text-emerald-700 uppercase mb-2">
+                <h4 className="text-[10px] font-bold text-emerald-500 uppercase mb-2">
                   Stacked Boxes
                 </h4>
-                <p className="text-[10px] text-zinc-600">
+                <p className="text-[10px] text-zinc-400">
                   Labeled "OBSOLETE" and "DO NOT OPEN". They seem to be sealed with heavy-duty tape.
                 </p>
               </div>
@@ -112,9 +112,9 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
         </div>
 
         {/* Footer */}
-        <div className="p-3 border-t border-emerald-900/30 bg-black/60 text-[10px] text-zinc-600 flex justify-between">
+        <div className="p-3 border-t border-emerald-900/30 bg-black/60 text-[10px] text-zinc-400 flex justify-between">
           <span>CREDITS: {state.resources.credits.toFixed(2)}</span>
-          <span className="animate-pulse text-emerald-900">SURVEILLANCE ACTIVE</span>
+          <span className="animate-pulse text-emerald-600">SURVEILLANCE ACTIVE</span>
         </div>
       </div>
     </div>

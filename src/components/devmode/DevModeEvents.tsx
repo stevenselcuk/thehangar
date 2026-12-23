@@ -140,7 +140,7 @@ export const DevModeEvents: React.FC<DevModeEventsProps> = ({ gameState, dispatc
                 className="text-left text-xs bg-black/40 hover:bg-emerald-900/30 text-emerald-300 py-2 px-3 border border-emerald-900/30 hover:border-emerald-500 transition-colors flex justify-between items-center group"
               >
                 <span className="font-mono truncate mr-2">{event.title || event.id}</span>
-                <span className="text-[10px] text-emerald-700 group-hover:text-emerald-500 uppercase flex-shrink-0">
+                <span className="text-[10px] text-emerald-500 group-hover:text-emerald-500 uppercase flex-shrink-0">
                   Trigger
                 </span>
               </button>

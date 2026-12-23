@@ -512,14 +512,14 @@ const AppContent: React.FC = () => {
               <span className="text-emerald-500 font-bold uppercase tracking-widest text-xs leading-none">
                 WALKER & MORLEY
               </span>
-              <span className="text-emerald-800 text-[9px] uppercase tracking-[0.2em] leading-none mt-1">
+              <span className="text-emerald-600 text-[9px] uppercase tracking-[0.2em] leading-none mt-1">
                 Maintaining the Unseen
               </span>
             </div>
           </button>
 
           {/* Mobile Status Display (Hidden on Desktop) */}
-          <div className="md:hidden flex items-center space-x-2 text-[10px] uppercase font-bold text-emerald-900">
+          <div className="md:hidden flex items-center space-x-2 text-[10px] uppercase font-bold text-emerald-600">
             {isSaving && (
               <div className="text-emerald-400 animate-pulse text-[8px] tracking-[0.2em]">SYNC</div>
             )}
@@ -528,7 +528,7 @@ const AppContent: React.FC = () => {
                 play('CLICK');
                 setIsResourceDrawerOpen(!isResourceDrawerOpen);
               }}
-              className={`ml-2 px-2 py-1 border ${isResourceDrawerOpen ? 'border-emerald-500 text-emerald-500 bg-emerald-900/20' : 'border-emerald-900/50 text-emerald-700'} rounded transition-colors`}
+              className={`ml-2 px-2 py-1 border ${isResourceDrawerOpen ? 'border-emerald-500 text-emerald-500 bg-emerald-900/20' : 'border-emerald-900/50 text-emerald-500'} rounded transition-colors`}
             >
               RESOURCES {isResourceDrawerOpen ? '▲' : '▼'}
             </button>
@@ -547,7 +547,7 @@ const AppContent: React.FC = () => {
                     setActiveTab(t);
                   }}
                   className={`px-4 min-w-[120px] h-full border-r border-emerald-900/50 last:border-r-0 text-[10px] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-inset whitespace-nowrap
-                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-800 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
+                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
                 >
                   {t.replace(/_/g, ' ')}
                 </button>
@@ -573,7 +573,7 @@ const AppContent: React.FC = () => {
                 }}
                 id={`tab-btn-${t}`}
                 className={`flex-shrink-0 px-4 h-full border-r border-emerald-900/50 text-[10px] uppercase transition-all duration-200 focus:outline-none whitespace-nowrap flex items-center
-                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-800 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
+                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
               >
                 {t.replace(/_/g, ' ')}
               </button>
@@ -581,7 +581,7 @@ const AppContent: React.FC = () => {
         </div>
 
         {/* Desktop Status (Hidden on Mobile) */}
-        <div className="hidden md:flex items-stretch space-x-6 text-[10px] uppercase font-bold text-emerald-900 ml-auto">
+        <div className="hidden md:flex items-stretch space-x-6 text-[10px] uppercase font-bold text-emerald-600 ml-auto">
           {isSaving && (
             <div className="text-emerald-400 animate-pulse text-[8px] tracking-[0.2em] self-center">
               SYNCING...
@@ -610,7 +610,7 @@ const AppContent: React.FC = () => {
             play('CLICK');
             setMobileView('ACTIONS');
           }}
-          className={`flex-1 py-3 text-[10px] font-bold uppercase tracking-wider ${mobileView === 'ACTIONS' ? 'text-emerald-400 bg-emerald-900/20 border-b-2 border-emerald-500' : 'text-emerald-800 hover:bg-emerald-900/10'}`}
+          className={`flex-1 py-3 text-[10px] font-bold uppercase tracking-wider ${mobileView === 'ACTIONS' ? 'text-emerald-400 bg-emerald-900/20 border-b-2 border-emerald-500' : 'text-emerald-600 hover:bg-emerald-900/10'}`}
         >
           Active Panel
         </button>
@@ -619,7 +619,7 @@ const AppContent: React.FC = () => {
             play('CLICK');
             setMobileView('LOGS');
           }}
-          className={`flex-1 py-3 text-[10px] font-bold uppercase tracking-wider ${mobileView === 'LOGS' ? 'text-emerald-400 bg-emerald-900/20 border-b-2 border-emerald-500' : 'text-emerald-800 hover:bg-emerald-900/10'}`}
+          className={`flex-1 py-3 text-[10px] font-bold uppercase tracking-wider ${mobileView === 'LOGS' ? 'text-emerald-400 bg-emerald-900/20 border-b-2 border-emerald-500' : 'text-emerald-600 hover:bg-emerald-900/10'}`}
         >
           System Logs
         </button>

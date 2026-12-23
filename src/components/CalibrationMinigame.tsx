@@ -52,7 +52,7 @@ const CalibrationMinigame: React.FC<Props> = ({ toolLabel, fatigue, onComplete }
         <h3 className="text-lg text-emerald-400 uppercase tracking-widest mb-2">
           Calibrating: {toolLabel}
         </h3>
-        <p className="text-xs text-emerald-700 mb-8">
+        <p className="text-xs text-emerald-500 mb-8">
           Click to stop the oscillator in the target zone.
         </p>
 
@@ -74,7 +74,7 @@ const CalibrationMinigame: React.FC<Props> = ({ toolLabel, fatigue, onComplete }
           />
         </div>
 
-        <div className="flex justify-between px-1 text-xs mt-2 text-emerald-800">
+        <div className="flex justify-between px-1 text-xs mt-2 text-emerald-600">
           <span>[ FAIL ]</span>
           <span className="text-amber-600">[ GOOD ]</span>
           <span className="text-emerald-500">[ PERFECT ]</span>

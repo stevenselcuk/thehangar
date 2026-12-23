@@ -31,7 +31,7 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
               <h2 className="text-xl font-bold text-amber-400 uppercase tracking-widest">
                 Component Provenance System
               </h2>
-              <p className="text-xs text-amber-700 font-mono">TRACEABILITY_MATRIX_LOADED</p>
+              <p className="text-xs text-amber-600 font-mono">TRACEABILITY_MATRIX_LOADED</p>
             </div>
           </div>
           <button
@@ -166,7 +166,7 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
                           <div className="absolute left-[5.5rem] top-2 bottom-0 w-px bg-amber-900/30" />
 
                           {/* Date */}
-                          <div className="w-20 text-right text-[10px] font-mono text-amber-700 pt-0.5">
+                          <div className="w-20 text-right text-[10px] font-mono text-amber-600 pt-0.5">
                             {new Date(entry.date).toLocaleDateString()}
                           </div>
 

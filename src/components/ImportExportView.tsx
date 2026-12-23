@@ -120,7 +120,7 @@ const ImportExportView: React.FC<ImportExportViewProps> = ({ state, onImport }) 
             <span className="animate-pulse">_</span>
           </p>
         ) : (
-          <p className="text-emerald-800">&gt;&gt; Awaiting command input...</p>
+          <p className="text-emerald-600">&gt;&gt; Awaiting command input...</p>
         )}
       </div>
 
@@ -148,7 +148,7 @@ const ImportExportView: React.FC<ImportExportViewProps> = ({ state, onImport }) 
                   value={exportString}
                   className="w-full h-32 p-3 bg-black border border-emerald-900/50 text-emerald-500/70 font-mono text-[10px] resize-none focus:outline-none focus:border-emerald-500 selection:bg-emerald-900 selection:text-white"
                 />
-                <div className="absolute top-0 right-0 p-1 text-[8px] text-emerald-800 bg-black border-l border-b border-emerald-900/50">
+                <div className="absolute top-0 right-0 p-1 text-[8px] text-emerald-600 bg-black border-l border-b border-emerald-900/50">
                   {exportString.length} BYTES
                 </div>
               </div>
@@ -218,7 +218,7 @@ const ImportExportView: React.FC<ImportExportViewProps> = ({ state, onImport }) 
               <div className="flex space-x-4">
                 <button
                   onClick={handleCancelImport}
-                  className="flex-1 py-3 border border-red-900/50 text-red-700 hover:bg-red-950/30 hover:text-red-500 uppercase tracking-widest transition-all"
+                  className="flex-1 py-3 border border-red-900/50 text-red-500 hover:bg-red-950/30 hover:text-red-500 uppercase tracking-widest transition-all"
                 >
                   [ ABORT ]
                 </button>

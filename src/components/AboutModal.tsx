@@ -28,7 +28,7 @@ const AvatarDisplay: React.FC = () => {
           onError={() => setHasError(true)}
         />
       ) : (
-        <span className="text-[10px] text-zinc-700 font-bold">NO IMG</span>
+        <span className="text-[10px] text-zinc-400 font-bold">NO IMG</span>
       )}
     </div>
   );
@@ -80,7 +80,7 @@ const SkillNode: React.FC<{
         <h5 className={`font-bold uppercase tracking-widest text-xs ${textClass}`}>{skill.name}</h5>
         {isUnlocked && <span className="text-[9px] text-emerald-500">[ ACTIVE ]</span>}
         {canUnlock && <span className="text-[9px] text-amber-500 blink">[ 1 SP ]</span>}
-        {!isUnlocked && !canUnlock && <span className="text-[9px] text-zinc-600">[ LOCKED ]</span>}
+        {!isUnlocked && !canUnlock && <span className="text-[9px] text-zinc-400">[ LOCKED ]</span>}
       </div>
 
       <p className="text-[10px] leading-relaxed opacity-80 font-mono text-zinc-400">
@@ -127,7 +127,7 @@ const ProficiencyMatrixView: React.FC<{
   <div className="space-y-8 h-full overflow-y-auto pr-2">
     <div className="flex justify-between items-end border-b border-emerald-900/50 pb-2">
       <h3 className="text-sm text-emerald-400 uppercase tracking-[0.2em]">Competency Matrix</h3>
-      <div className="text-[10px] uppercase text-emerald-700">
+      <div className="text-[10px] uppercase text-emerald-500">
         AVAILABLE POINTS ::{' '}
         <span
           className={`text-lg font-bold ${state.proficiency.skillPoints > 0 ? 'text-amber-400 animate-pulse' : 'text-emerald-500'}`}
@@ -168,12 +168,12 @@ const StatDisplay: React.FC<{ label: string; value: string | number; sub?: strin
   sub,
 }) => (
   <div className="p-3 border border-emerald-900/30 bg-black/40 flex flex-col justify-between group hover:bg-emerald-900/10 transition-colors">
-    <p className="text-[9px] text-emerald-700 uppercase tracking-widest mb-1 group-hover:text-emerald-500 transition-colors">
+    <p className="text-[9px] text-emerald-500 uppercase tracking-widest mb-1 group-hover:text-emerald-500 transition-colors">
       {label}
     </p>
     <div>
       <p className="text-xl font-bold text-emerald-200 font-mono leading-none">{value}</p>
-      {sub && <p className="text-[9px] text-emerald-800 mt-1 font-mono">{sub}</p>}
+      {sub && <p className="text-[9px] text-emerald-600 mt-1 font-mono">{sub}</p>}
     </div>
   </div>
 );
@@ -190,7 +190,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
       2: 'border-amber-700 text-amber-500',
       3: 'border-red-700 text-red-500',
       4: 'border-black text-white bg-red-600',
-      0: 'border-zinc-700 text-zinc-600 decoration-line-through',
+      0: 'border-zinc-700 text-zinc-400 decoration-line-through',
     };
     const label =
       level === 4
@@ -244,10 +244,10 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
                 <h2 className="text-black font-bold text-xs leading-none uppercase">
                   {state.playerName}
                 </h2>
-                <p className="text-[8px] text-zinc-600 uppercase leading-none">
+                <p className="text-[8px] text-zinc-400 uppercase leading-none">
                   Mechanic // Night Shift
                 </p>
-                <p className="text-[8px] text-zinc-600 uppercase leading-none mt-1">
+                <p className="text-[8px] text-zinc-400 uppercase leading-none mt-1">
                   ID: {state.employeeId}
                 </p>
               </div>
@@ -259,7 +259,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
                 <br />
                 Return to Security if found.
               </div>
-              <div className="text-xs font-bold text-red-900 border-2 border-red-900 px-1 transform -rotate-6 opacity-70">
+              <div className="text-xs font-bold text-red-500 border-2 border-red-900 px-1 transform -rotate-6 opacity-70">
                 VALID
               </div>
             </div>
@@ -273,7 +273,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
               <h1 className="text-2xl text-emerald-400 font-bold uppercase tracking-widest mb-1 font-sans">
                 Personnel File
               </h1>
-              <p className="text-emerald-700 text-xs uppercase tracking-wider">
+              <p className="text-emerald-500 text-xs uppercase tracking-wider">
                 Subject: {state.employeeId}
               </p>
             </div>
@@ -284,21 +284,21 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
 
           <div className="grid grid-cols-2 gap-4 mt-4 bg-black/40 p-4 border border-emerald-900/30">
             <div>
-              <p className="text-[9px] text-emerald-800 uppercase">Current Assignment</p>
+              <p className="text-[9px] text-emerald-600 uppercase">Current Assignment</p>
               <p className="text-emerald-300">Hangar Bay 4 (Night Shift)</p>
             </div>
             <div>
-              <p className="text-[9px] text-emerald-800 uppercase">Tenure</p>
+              <p className="text-[9px] text-emerald-600 uppercase">Tenure</p>
               <p className="text-emerald-300">{formatDuration(state.time.totalPlayTime)} Logged</p>
             </div>
             <div>
-              <p className="text-[9px] text-emerald-800 uppercase">Psych Eval</p>
+              <p className="text-[9px] text-emerald-600 uppercase">Psych Eval</p>
               <p className={`${sanity < 40 ? 'text-red-500 animate-pulse' : 'text-emerald-300'}`}>
                 {sanity > 80 ? 'STABLE' : sanity > 40 ? 'COMPROMISED' : 'CRITICAL'} // {sanity}%
               </p>
             </div>
             <div>
-              <p className="text-[9px] text-emerald-800 uppercase">Security Flag</p>
+              <p className="text-[9px] text-emerald-600 uppercase">Security Flag</p>
               <p className="text-emerald-300">
                 LEVEL {Math.floor(state.resources.suspicion / 20)} THREAT
               </p>
@@ -413,7 +413,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
                   </p>
                 </div>
                 <div className="mt-2 pt-2 border-t border-emerald-900/20 flex justify-between items-center">
-                  <span className="text-[8px] text-emerald-800 uppercase tracking-wider">
+                  <span className="text-[8px] text-emerald-600 uppercase tracking-wider">
                     P/N: {item.pn}
                   </span>
                   {item.id === 'flashlight' && (
@@ -446,7 +446,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
                   </p>
                 </div>
                 <div className="mt-2 pt-2 border-t border-emerald-900/20 flex justify-between items-center">
-                  <span className="text-[8px] text-emerald-800 uppercase tracking-wider">
+                  <span className="text-[8px] text-emerald-600 uppercase tracking-wider">
                     P/N: {item.pn}
                   </span>
                 </div>
@@ -606,7 +606,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
               <h2 className="text-lg md:text-xl font-bold text-emerald-500 tracking-tighter">
                 RAS-TERM
               </h2>
-              <p className="text-[9px] text-emerald-800 uppercase tracking-[0.3em]">
+              <p className="text-[9px] text-emerald-600 uppercase tracking-[0.3em]">
                 Personnel Admin
               </p>
             </div>
@@ -627,7 +627,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
                 className={`whitespace-nowrap px-4 py-3 text-[10px] font-bold uppercase tracking-widest transition-all md:text-left flex-shrink-0 md:flex-shrink md:w-full border-b-2 md:border-b-0 md:border-l-2 ${
                   activeSection === item.id
                     ? 'bg-emerald-900/30 text-emerald-300 border-emerald-500'
-                    : 'text-emerald-700 border-transparent hover:bg-emerald-900/10 hover:text-emerald-500'
+                    : 'text-emerald-500 border-transparent hover:bg-emerald-900/10 hover:text-emerald-500'
                 }`}
               >
                 {item.label}
@@ -636,7 +636,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
           </nav>
 
           <div className="hidden md:block p-4 border-t border-emerald-900/30 text-center mt-auto">
-            <p className="text-[9px] text-emerald-800 font-mono">
+            <p className="text-[9px] text-emerald-600 font-mono">
               {BUILD_NUMBER.replace(/\{_build_(\d+)\}/, '$1')}
             </p>
           </div>
@@ -713,7 +713,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
                 <h1 className="text-4xl font-bold text-emerald-500 tracking-tighter shimmer-text">
                   THE HANGAR
                 </h1>
-                <p className="text-emerald-700 text-xs w-2/3 leading-relaxed">
+                <p className="text-emerald-500 text-xs w-2/3 leading-relaxed">
                   An incremental narrative experiment dealing with industrial isolation, cosmic
                   horror, and the crushing weight of bureaucratic aviation maintenance.
                 </p>

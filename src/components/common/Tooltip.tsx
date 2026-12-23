@@ -128,7 +128,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             }}
           >
             {typeof content === 'string' ? (
-              <p className="text-[10px] text-emerald-700 uppercase tracking-tighter">{content}</p>
+              <p className="text-[10px] text-emerald-500 uppercase tracking-tighter">{content}</p>
             ) : (
               content
             )}

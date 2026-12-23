@@ -32,7 +32,7 @@ const OfficeTab: React.FC<{
 
   return (
     <div className="space-y-8">
-      <h3 className="text-xs text-emerald-700 mb-4 uppercase tracking-[0.2em] border-b border-emerald-900/30 pb-2">
+      <h3 className="text-xs text-emerald-500 mb-4 uppercase tracking-[0.2em] border-b border-emerald-900/30 pb-2">
         Administrative Core
       </h3>
 
@@ -102,7 +102,7 @@ const OfficeTab: React.FC<{
                 className="border-amber-800 text-amber-500"
               />
             </div>
-            <p className="mt-3 text-[8px] text-emerald-900 uppercase">
+            <p className="mt-3 text-[8px] text-emerald-600 uppercase">
               Dusty cabinets filled with Boeing 737 and Airbus A320 diagrams from the 90s.
             </p>
           </div>
@@ -112,7 +112,7 @@ const OfficeTab: React.FC<{
             <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
               Zebra MC9300 Terminal
             </h4>
-            <p className="text-[9px] text-emerald-800 mb-4">
+            <p className="text-[9px] text-emerald-600 mb-4">
               A ruggedized handheld computer for accessing the Maintenance Log & Archive. Standard
               issue.
             </p>
@@ -223,7 +223,7 @@ const OfficeTab: React.FC<{
                               '"^!\\\`               \\\`
 `}
                 </pre>
-                <p className="text-[9px] text-emerald-700 uppercase">
+                <p className="text-[9px] text-emerald-500 uppercase">
                   Parts Found: {pcPartsCount}/4
                 </p>
                 <ActionButton
@@ -329,7 +329,7 @@ const OfficeTab: React.FC<{
                       />
                     )}
                     {inv.pcGpuUpgrade && inv.pcHddUpgrade && (
-                      <div className="text-[8px] text-emerald-900 uppercase text-center py-2 border border-emerald-900/20">
+                      <div className="text-[8px] text-emerald-600 uppercase text-center py-2 border border-emerald-900/20">
                         Hardware fully optimized for high-speed archival retrieval.
                       </div>
                     )}
@@ -345,7 +345,7 @@ const OfficeTab: React.FC<{
               Automation Control
             </h4>
             {!state.inventory.hasAPLicense ? (
-              <div className="text-[9px] text-red-900 uppercase border border-red-900/20 p-3 bg-red-950/5">
+              <div className="text-[9px] text-red-500 uppercase border border-red-900/20 p-3 bg-red-950/5">
                 [ UNLOCK REQUIRED: A&P License required for staff delegation ]
               </div>
             ) : (
@@ -355,7 +355,7 @@ const OfficeTab: React.FC<{
                     <p className="text-[10px] text-emerald-400 uppercase font-bold">
                       Night Shift Delegation
                     </p>
-                    <p className="text-[8px] text-emerald-700 uppercase mt-1">
+                    <p className="text-[8px] text-emerald-500 uppercase mt-1">
                       +4.0 Alclad/s | +9.0 Rivets/s
                     </p>
                     {isUnionTrusted(state.resources) && (
@@ -379,7 +379,7 @@ const OfficeTab: React.FC<{
                     <p className="text-[10px] text-emerald-400 uppercase font-bold">
                       Transit Check Dispatch
                     </p>
-                    <p className="text-[8px] text-emerald-700 uppercase mt-1">
+                    <p className="text-[8px] text-emerald-500 uppercase mt-1">
                       +1.5 CR/s | +5 XP/s | +Slight Risk
                     </p>
                   </div>
@@ -398,7 +398,7 @@ const OfficeTab: React.FC<{
                     <p className="text-[10px] text-emerald-400 uppercase font-bold">
                       Auto-File SRF Forms
                     </p>
-                    <p className="text-[8px] text-emerald-700 uppercase mt-1">
+                    <p className="text-[8px] text-emerald-500 uppercase mt-1">
                       +0.8 CR/s | +2 XP/s | +Moderate Risk
                     </p>
                   </div>

@@ -13,7 +13,7 @@ const HRFloorTab: React.FC<{
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h3 className="text-xs text-red-700 uppercase tracking-[0.2em] border-b border-red-900/30 pb-2 w-full">
+        <h3 className="text-xs text-red-500 uppercase tracking-[0.2em] border-b border-red-900/30 pb-2 w-full">
           Human Resources - Floor 3
         </h3>
         {state.flags.onPerformanceImprovementPlan && (
@@ -59,7 +59,7 @@ const HRFloorTab: React.FC<{
             className="border-purple-700 text-purple-400"
           />
         </div>
-        <p className="mt-3 text-[8px] text-red-900 uppercase">
+        <p className="mt-3 text-[8px] text-red-500 uppercase">
           The silence in this white room is absolute. A single, wall-mounted terminal glows with a
           compliance checklist. Your name is already on it.
         </p>

@@ -81,7 +81,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
             <h1 className="text-emerald-400 text-xl font-bold uppercase tracking-widest">
               WALKER & MORLEY
             </h1>
-            <p className="text-emerald-700 text-[10px] uppercase tracking-widest">
+            <p className="text-emerald-500 text-[10px] uppercase tracking-widest">
               Aircraft Maintenance // a [REDACTED] Aerospace company
             </p>
             <p className="text-emerald-600 text-xs mt-1">FORM NDA-7B • CONFIDENTIALITY AGREEMENT</p>
@@ -103,7 +103,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
               <li>The door behind the component cage</li>
               <li>The sounds from Storage 4C</li>
             </ul>
-            <p className="text-emerald-700 text-xs">
+            <p className="text-emerald-500 text-xs">
               Violation of this agreement may result in termination, reassignment, or [REDACTED].
             </p>
           </div>
@@ -189,7 +189,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
                 {/* ID Details */}
                 <div className="flex-1 space-y-4 font-mono w-full">
                   <div>
-                    <p className="text-emerald-700 text-[10px] uppercase tracking-widest mb-1">
+                    <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
                       Employee Name
                     </p>
                     <p className="text-emerald-300 font-bold text-xl tracking-wider bg-emerald-950/40 px-3 py-1 border-l-2 border-emerald-500 shadow-sm">
@@ -198,7 +198,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <p className="text-emerald-700 text-[10px] uppercase tracking-widest mb-1">
+                      <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
                         Clearance
                       </p>
                       <p className="text-emerald-400 font-bold bg-black border border-emerald-900/50 px-2 py-1 text-center">
@@ -206,7 +206,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
                       </p>
                     </div>
                     <div>
-                      <p className="text-emerald-700 text-[10px] uppercase tracking-widest mb-1">
+                      <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
                         Dept
                       </p>
                       <p className="text-emerald-400 font-bold bg-black border border-emerald-900/50 px-2 py-1 text-center">
@@ -215,7 +215,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
                     </div>
                   </div>
                   <div>
-                    <p className="text-emerald-700 text-[10px] uppercase tracking-widest mb-1">
+                    <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
                       Assignment
                     </p>
                     <p className="text-emerald-400 font-bold bg-emerald-900/20 px-3 py-1 border-b border-emerald-800">
@@ -246,7 +246,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
                     />
                   ))}
                 </div>
-                <p className="text-emerald-700 text-[8px] tracking-[0.3em] font-mono mt-2 text-center w-full">
+                <p className="text-emerald-500 text-[8px] tracking-[0.3em] font-mono mt-2 text-center w-full">
                   {isComplete && (finalName || signature)
                     ? `AUTH-${btoa(finalName || signature)
                         .substring(0, 8)
@@ -343,10 +343,10 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
 
                 <div className="space-y-6">
                   <div className="p-4 border border-emerald-900/30 bg-black relative">
-                    <div className="absolute -top-2 left-4 px-2 bg-black text-emerald-800 text-[9px] uppercase tracking-widest">
+                    <div className="absolute -top-2 left-4 px-2 bg-black text-emerald-600 text-[9px] uppercase tracking-widest">
                       Protocol Reminder
                     </div>
-                    <p className="text-emerald-700 text-xs tracking-widest uppercase text-center font-mono leading-relaxed mt-1">
+                    <p className="text-emerald-500 text-xs tracking-widest uppercase text-center font-mono leading-relaxed mt-1">
                       "If you see something, say nothing.
                       <br />
                       If you hear something, you didn't."

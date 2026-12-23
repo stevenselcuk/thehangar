@@ -357,13 +357,13 @@ const ActionPanel: React.FC<{
             {isRetrofit ? 'Retrofit Work Order' : 'Work Order'}
           </h4>
           <span
-            className={`text-[8px] ${isRetrofit ? 'text-purple-800' : 'text-emerald-900'} font-mono`}
+            className={`text-[8px] ${isRetrofit ? 'text-purple-400' : 'text-emerald-600'} font-mono`}
           >
             ID: {state.activeJob.id}
           </span>
         </div>
         <p
-          className={`text-[10px] ${isRetrofit ? 'text-purple-300' : 'text-emerald-800'} mb-4 leading-tight`}
+          className={`text-[10px] ${isRetrofit ? 'text-purple-300' : 'text-emerald-600'} mb-4 leading-tight`}
         >
           "{state.activeJob.description}"
         </p>
@@ -382,7 +382,7 @@ const ActionPanel: React.FC<{
               (state.resources[r.key as keyof typeof state.resources] as number) || 0;
             const hasEnough = currentVal >= reqVal;
             return (
-              <div key={r.key} className={hasEnough ? 'text-emerald-700' : 'text-red-400'}>
+              <div key={r.key} className={hasEnough ? 'text-emerald-500' : 'text-red-400'}>
                 {r.label}: {Math.floor(currentVal)}/{reqVal}
                 {!hasEnough && MATERIAL_SOURCES[r.key] && (
                   <span className="block text-[9px] text-zinc-400 normal-case">
@@ -474,7 +474,7 @@ const ActionPanel: React.FC<{
               </div>
             )}
 
-            <h3 className="text-xs text-emerald-700 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
+            <h3 className="text-xs text-emerald-500 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
               Structures Lab
             </h3>
             {petWidget}
@@ -504,7 +504,7 @@ const ActionPanel: React.FC<{
               />
             </div>
             <div>
-              <h4 className="text-[10px] text-emerald-800 uppercase mb-4 font-bold border-l-2 border-emerald-900 pl-2">
+              <h4 className="text-[10px] text-emerald-600 uppercase mb-4 font-bold border-l-2 border-emerald-900 pl-2">
                 Equipment Procurement
               </h4>
               <div className="flex gap-2 mb-4">
@@ -612,7 +612,7 @@ const ActionPanel: React.FC<{
             {petWidget}
 
             <div className="flex justify-between items-center border-b border-emerald-900/30 pb-2">
-              <h3 className="text-xs text-emerald-700 uppercase tracking-widest">
+              <h3 className="text-xs text-emerald-500 uppercase tracking-widest">
                 Master Toolroom Control
               </h3>
               <div className="flex items-center space-x-2">
@@ -721,10 +721,10 @@ const ActionPanel: React.FC<{
                     return (
                       <div key={tool.key} className="group relative">
                         <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[#050505] border border-emerald-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-64 text-center whitespace-normal">
-                          <p className="text-[10px] text-emerald-700 uppercase tracking-tighter">
+                          <p className="text-[10px] text-emerald-500 uppercase tracking-tighter">
                             P/N: <span className="text-amber-500 font-bold">{tool.pn}</span>
                           </p>
-                          <p className="text-[10px] text-emerald-700 uppercase tracking-tighter mt-1">
+                          <p className="text-[10px] text-emerald-500 uppercase tracking-tighter mt-1">
                             Exact Condition:{' '}
                             <span className="text-amber-500 font-bold">
                               {tool.condition.toFixed(4)}%
@@ -764,7 +764,7 @@ const ActionPanel: React.FC<{
                     );
                   })
                 ) : (
-                  <p className="text-[9px] text-emerald-800 text-center py-4">
+                  <p className="text-[9px] text-emerald-600 text-center py-4">
                     No tools with tracked conditions owned. Purchase or check-out tools to maintain
                     them here.
                   </p>
@@ -784,13 +784,13 @@ const ActionPanel: React.FC<{
                       className="group relative p-2 border border-emerald-900/30 bg-black/40"
                     >
                       <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[#050505] border border-emerald-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-48 text-center whitespace-normal">
-                        <p className="text-[10px] text-emerald-700 uppercase tracking-tighter">
+                        <p className="text-[10px] text-emerald-500 uppercase tracking-tighter">
                           P/N: <span className="text-amber-500 font-bold">{tool.pn}</span>
                         </p>
                       </div>
                       <div className="flex justify-between text-[9px] mb-2 uppercase">
-                        <span className="text-emerald-700">{tool.label}</span>
-                        <span className="text-zinc-600">LOCKED</span>
+                        <span className="text-emerald-500">{tool.label}</span>
+                        <span className="text-zinc-400">LOCKED</span>
                       </div>
                       <ActionButton
                         actionId="GET_TOOLROOM_ITEM"
@@ -801,7 +801,7 @@ const ActionPanel: React.FC<{
                     </div>
                   ))
                 ) : (
-                  <p className="text-[9px] text-emerald-800 text-center py-4">
+                  <p className="text-[9px] text-emerald-600 text-center py-4">
                     All precision tools checked out.
                   </p>
                 )}
@@ -820,7 +820,7 @@ const ActionPanel: React.FC<{
                   return (
                     <div key={c.id} className="p-2 border border-emerald-900/30 bg-black/40">
                       <div className="flex justify-between text-[9px] mb-2 uppercase">
-                        <span className="text-emerald-700">{c.label}</span>
+                        <span className="text-emerald-500">{c.label}</span>
                         <span className="text-emerald-400">
                           {isKit ? (owned ? 'OWNED' : 'NOT OWNED') : `Qty: ${qty}`}
                         </span>
@@ -876,7 +876,7 @@ const ActionPanel: React.FC<{
 
         return (
           <div className="space-y-6">
-            <h3 className="text-xs text-emerald-700 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
+            <h3 className="text-xs text-emerald-500 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
               Tarmac & Line Operations
             </h3>
             {petWidget}
@@ -895,7 +895,7 @@ const ActionPanel: React.FC<{
                     {activeAircraft.name}
                   </h4>
                   <p
-                    className={`text-[10px] ${activeAircraft.isSuspicious ? 'text-red-700' : 'text-emerald-800'} mb-4`}
+                    className={`text-[10px] ${activeAircraft.isSuspicious ? 'text-red-500' : 'text-emerald-600'} mb-4`}
                   >
                     {activeAircraft.description}
                   </p>
@@ -948,7 +948,7 @@ const ActionPanel: React.FC<{
                 <h4 className="text-sm text-emerald-600 uppercase mb-4 font-bold tracking-widest">
                   Awaiting Assignment
                 </h4>
-                <p className="text-xs text-emerald-800 mb-6">
+                <p className="text-xs text-emerald-600 mb-6">
                   Report to the line lead to get your next task.
                 </p>
                 <ActionButton
@@ -1119,7 +1119,7 @@ const ActionPanel: React.FC<{
             </div>
 
             <div className="mt-8 p-4 border border-emerald-900 bg-black/20">
-              <h4 className="text-[10px] text-emerald-800 uppercase mb-4 font-bold tracking-widest">
+              <h4 className="text-[10px] text-emerald-600 uppercase mb-4 font-bold tracking-widest">
                 External Fleet Support
               </h4>
               <div className="grid grid-cols-1 gap-2">
@@ -1157,7 +1157,7 @@ const ActionPanel: React.FC<{
         const finding = state.flags.ndtFinding;
         return (
           <div className="space-y-6">
-            <h3 className="text-xs text-emerald-700 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
+            <h3 className="text-xs text-emerald-500 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
               Maint. Bay 7 SITREP
             </h3>
             {petWidget}
@@ -1168,7 +1168,7 @@ const ActionPanel: React.FC<{
                 <h4 className="text-sm text-emerald-600 uppercase mb-4 font-bold tracking-widest">
                   Awaiting Work Order
                 </h4>
-                <p className="text-xs text-emerald-800 mb-6">
+                <p className="text-xs text-emerald-600 mb-6">
                   The hangar is quiet. Too quiet. Request a new job packet from the supervisor.
                 </p>
                 <ActionButton
@@ -1186,7 +1186,7 @@ const ActionPanel: React.FC<{
               <h4 className="text-[10px] text-emerald-600 uppercase mb-2 font-bold tracking-widest border-l-2 border-emerald-700 pl-3">
                 Apprentice Task Cards
               </h4>
-              <p className="text-[9px] text-emerald-900 mb-4">
+              <p className="text-[9px] text-emerald-600 mb-4">
                 Supervised work. Somebody else signs it off, but the hours are yours and the logbook
                 is the only thing the examiners read.
               </p>
@@ -1357,7 +1357,7 @@ const ActionPanel: React.FC<{
                 <h4 className="text-[10px] text-red-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-red-600 pl-3">
                   Sub-Level Storage 3 Access
                 </h4>
-                <p className="text-[9px] text-red-800 mb-4">
+                <p className="text-[9px] text-red-500 mb-4">
                   A heavy steel hatch, almost completely hidden. The air that seeps from the cracks
                   smells of rust and ozone. This place is not on any official schematic.
                 </p>
@@ -1374,10 +1374,10 @@ const ActionPanel: React.FC<{
             )}
 
             <div className="p-4 border border-emerald-900/20 bg-emerald-950/5 mt-4">
-              <h4 className="text-[10px] text-emerald-900 uppercase mb-2 font-bold tracking-widest">
+              <h4 className="text-[10px] text-emerald-600 uppercase mb-2 font-bold tracking-widest">
                 Hangar Environment
               </h4>
-              <p className="text-[9px] text-emerald-900 opacity-60 mb-4">
+              <p className="text-[9px] text-emerald-600 opacity-60 mb-4">
                 The massive steel rafters groan under the weight of the dark. Somewhere in the back,
                 an APU is testing itself without a crew.
               </p>

@@ -31,7 +31,7 @@ const SkillNode: React.FC<{
     }
   };
 
-  let buttonClass = 'border-emerald-900 bg-black/40 text-emerald-800';
+  let buttonClass = 'border-emerald-900 bg-black/40 text-emerald-600';
   if (isUnlocked) {
     buttonClass =
       'border-emerald-400 bg-emerald-900/50 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.4)]';
@@ -130,7 +130,7 @@ const CheckListItem: React.FC<{
     {(details || (action?.cost && !checked)) && (
       <div className="pl-7 text-xs flex gap-4">
         {details && <span className="text-zinc-400">{details}</span>}
-        {action?.cost && !checked && <span className="text-amber-700">{action.cost}</span>}
+        {action?.cost && !checked && <span className="text-amber-600">{action.cost}</span>}
       </div>
     )}
   </div>
@@ -333,7 +333,7 @@ const CertificationsView: React.FC<{
 
 const StatDisplay: React.FC<{ label: string; value: string | number }> = ({ label, value }) => (
   <div className="p-4 border border-emerald-900/50 bg-black/30">
-    <p className="text-xs text-emerald-700 uppercase tracking-widest">{label}</p>
+    <p className="text-xs text-emerald-500 uppercase tracking-widest">{label}</p>
     <p className="text-2xl font-bold text-emerald-300 mt-1">{value}</p>
   </div>
 );

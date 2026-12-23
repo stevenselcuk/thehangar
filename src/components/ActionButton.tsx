@@ -217,7 +217,7 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
     : description || '';
   const tooltipContent =
     costDescription || fullDescription ? (
-      <p className="text-[10px] text-emerald-700 uppercase tracking-tighter">
+      <p className="text-[10px] text-emerald-500 uppercase tracking-tighter">
         {cost && <span className="text-amber-500 font-bold">{costDescription}</span>}
         {fullDescription}
       </p>
