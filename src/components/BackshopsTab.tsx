@@ -49,6 +49,7 @@ const BackshopsTab: React.FC<{
         </h4>
         <div className="space-y-3">
           <ActionButton
+            actionId="DECONSTRUCT_FDR"
             label="Deconstruct Flight Data Recorder"
             onClick={() => onAction('DECONSTRUCT_FDR')}
             description="EXTREME RISK. Pry open a recovered FDR using a Kardex Fragment as a decryption key. The data within is likely corrupted and dangerous to your mental state."
@@ -56,6 +57,7 @@ const BackshopsTab: React.FC<{
             className="border-purple-700 text-purple-400"
           />
           <ActionButton
+            actionId="XRAY_WELDS"
             label="X-Ray Weld Seams"
             onClick={() => onAction('XRAY_WELDS')}
             cost={{ label: 'FOCUS', value: 50 }}
@@ -64,6 +66,7 @@ const BackshopsTab: React.FC<{
             className="border-amber-800 text-amber-500"
           />
           <ActionButton
+            actionId="CLEAN_ULD"
             label="Clean 'Containment' ULD"
             onClick={() => onAction('CLEAN_ULD')}
             cost={{ label: 'FOCUS', value: 40 }}
@@ -79,6 +82,7 @@ const BackshopsTab: React.FC<{
           Hydraulic Shop
         </h4>
         <ActionButton
+          actionId="OVERHAUL_IDG"
           label="Overhaul IDG"
           onClick={() => onAction('OVERHAUL_IDG')}
           cost={{ label: 'FOCUS', value: 80 }}
@@ -94,6 +98,7 @@ const BackshopsTab: React.FC<{
           Pneumatic Shop
         </h4>
         <ActionButton
+          actionId="REPAIR_HP_VALVE"
           label="Repair HP Shutoff Valve"
           onClick={() => onAction('REPAIR_HP_VALVE')}
           cost={{ label: 'FOCUS', value: 60 }}
@@ -109,6 +114,7 @@ const BackshopsTab: React.FC<{
           Avionics Shop
         </h4>
         <ActionButton
+          actionId="RECONFIGURE_ADIRS"
           label="Reconfigure ADIRS"
           onClick={() => onAction('RECONFIGURE_ADIRS')}
           cost={{ label: 'FOCUS', value: 90 }}
@@ -124,6 +130,7 @@ const BackshopsTab: React.FC<{
           Battery and Harness
         </h4>
         <ActionButton
+          actionId="RENEW_DATABUS"
           label="Renew Burnt Databus"
           onClick={() => onAction('RENEW_DATABUS')}
           cost={{ label: 'FOCUS', value: 40 }}
@@ -139,6 +146,7 @@ const BackshopsTab: React.FC<{
         </h4>
         <div className="grid grid-cols-2 gap-4">
           <ActionButton
+            actionId="WASH_CUSHIONS"
             label="Wash Seat Cushions"
             onClick={() => onAction('WASH_CUSHIONS')}
             cost={{ label: 'FOCUS', value: 10 }}
@@ -146,6 +154,7 @@ const BackshopsTab: React.FC<{
             cooldown={30000}
           />
           <ActionButton
+            actionId="REPAIR_GALLEY_UNIT"
             label="Repair Galley Unit"
             onClick={() => onAction('REPAIR_GALLEY_UNIT')}
             cost={{ label: 'FOCUS', value: 50 }}

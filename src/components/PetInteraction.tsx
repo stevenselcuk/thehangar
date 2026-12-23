@@ -70,6 +70,7 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
       {/* Actions */}
       <div className="grid grid-cols-2 gap-3 mt-2">
         <ActionButton
+          actionId="PET_CAT"
           label="Pet"
           onClick={() => onAction('PET_CAT')}
           disabled={pet.flags.isSleeping}
@@ -80,6 +81,7 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
 
         {hasTuna ? (
           <ActionButton
+            actionId="FEED_CAT"
             label={`Feed Tuna (${resources.canned_tuna})`}
             onClick={() => onAction('FEED_CAT', { itemId: 'canned_tuna' })}
             disabled={pet.flags.isSleeping || pet.hunger < 20}
@@ -96,6 +98,7 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
 
         {hasLaser && (
           <ActionButton
+            actionId="PLAY_WITH_CAT"
             label="Laser Pointer"
             onClick={() => onAction('PLAY_WITH_CAT', { itemId: 'laser_pointer' })}
             disabled={pet.flags.isSleeping}

@@ -43,6 +43,7 @@ const CanteenTab: React.FC<{
               cold spot in the air.
             </p>
             <ActionButton
+              actionId="JANITOR_INTERACTION"
               label="Make Eye Contact with the Janitor"
               onClick={() => onAction('JANITOR_INTERACTION')}
               description="A silent acknowledgment. Unpredictable consequences."
@@ -63,6 +64,7 @@ const CanteenTab: React.FC<{
               const currentPrice = state.vendingPrices[item.id] || item.cost;
               return (
                 <ActionButton
+                  actionId="BUY_VENDING"
                   key={item.id}
                   label={item.label}
                   onClick={() => onAction('BUY_VENDING', item)}
@@ -74,6 +76,7 @@ const CanteenTab: React.FC<{
               );
             })}
             <ActionButton
+              actionId="KICK_VENDING_MACHINE"
               label="Kick Machine"
               onClick={() => onAction('KICK_VENDING_MACHINE')}
               cost={{ label: 'FOCUS', value: 5 }}
@@ -94,14 +97,21 @@ const CanteenTab: React.FC<{
 
           <div className="grid grid-cols-2 gap-4">
             <ActionButton
-              label="Sleep on Table"
+              actionId="NAP_TABLE"
+              label={
+                state.hfStats.restCooldown > 0
+                  ? `Sleep on Table (${Math.ceil(state.hfStats.restCooldown / 60000)} min)`
+                  : 'Sleep on Table'
+              }
               onStart={() => onAction('START_NAP_VISUAL', { duration: 2000 })}
               onClick={() => onAction('NAP_TABLE')}
               cooldown={2000}
-              description="A deep, dangerous slumber on the grime-slicked tables. The vending machine's hum is your only comfort. +40 Focus, +25 Sanity, +45 Risk."
+              disabled={state.hfStats.restCooldown > 0}
+              description="A deep, dangerous slumber on the grime-slicked tables. The vending machine's hum is your only comfort. +40 Focus, +25 Sanity, +15 Suspicion."
               className="h-20"
             />
             <ActionButton
+              actionId="READ_MAGAZINE"
               label="Read Old Magazine"
               onClick={() => onAction('READ_MAGAZINE')}
               cooldown={4000}
@@ -109,6 +119,7 @@ const CanteenTab: React.FC<{
               className="h-20"
             />
             <ActionButton
+              actionId="TALK_TO_REGULAR"
               label="Talk to 'The Regular'"
               onClick={() => onAction('TALK_TO_REGULAR')}
               cost={{ label: 'FOCUS', value: 10 }}
@@ -116,6 +127,7 @@ const CanteenTab: React.FC<{
               className="h-20"
             />
             <ActionButton
+              actionId="RUMMAGE_LOST_FOUND"
               label="Rummage in Lost & Found"
               onClick={() => onAction('RUMMAGE_LOST_FOUND')}
               cost={{ label: 'FOCUS', value: 5 }}
@@ -128,7 +140,7 @@ const CanteenTab: React.FC<{
             The fluorescent lights hum with a high-pitched frequency that makes your sinus cavity
             ache. The air smells of stale coffee, copper, and a faint hint of ozone from the nearby
             avionics test bench. In the corner, an old shadow-board is empty, its silhouette of a
-            10mm wrench looking like a accusing finger.
+            10mm wrench looking like an accusing finger.
           </p>
         </div>
       </div>

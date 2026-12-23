@@ -262,7 +262,11 @@ export const officeReducer = (state: OfficeSliceState, action: OfficeAction): Of
 
       case 'NAP_TABLE':
         if (draft.hfStats.restCooldown > 0) {
-          addLog('You are not tired enough to sleep again. The chair knows it too.', 'warning');
+          const minutes = Math.ceil(draft.hfStats.restCooldown / 60000);
+          addLog(
+            `You only just woke up. Your body will not let you sleep again for another ${minutes} min.`,
+            'warning'
+          );
           break;
         }
 

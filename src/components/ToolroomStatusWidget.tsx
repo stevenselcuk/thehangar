@@ -14,11 +14,14 @@ const ToolroomStatusWidget: React.FC<ToolroomStatusWidgetProps> = ({ state }) =>
       const remaining = Math.max(0, nextStatusChange - Date.now());
       const hours = Math.floor(remaining / (1000 * 60 * 60));
       const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
-      setTimeLeft(`${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`);
+      const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+      const pad = (n: number) => n.toString().padStart(2, '0');
+      // HH:MM:SS, ticking every second: HH:MM read as a frozen MM:SS clock.
+      setTimeLeft(`${pad(hours)}:${pad(minutes)}:${pad(seconds)}`);
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 60000); // Update every minute
+    const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
   }, [nextStatusChange]);
 

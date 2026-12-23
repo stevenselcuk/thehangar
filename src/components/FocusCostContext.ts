@@ -20,3 +20,14 @@ const FocusCostModifierContext = createContext(1);
 export const FocusCostModifierProvider = FocusCostModifierContext.Provider;
 
 export const useFocusCostModifier = (): number => useContext(FocusCostModifierContext);
+
+/**
+ * The player's level, for ActionButton to show a level-gated action as
+ * locked ("LVL 8") before the player clicks it, instead of after. Defaults
+ * to Infinity so a button outside the provider is never shown locked.
+ */
+const PlayerLevelContext = createContext(Number.POSITIVE_INFINITY);
+
+export const PlayerLevelProvider = PlayerLevelContext.Provider;
+
+export const usePlayerLevel = (): number => useContext(PlayerLevelContext);

@@ -45,6 +45,7 @@ export const PROFICIENCY_ACTIONS = [
 // Event action types handled by eventsSlice
 export const EVENT_ACTIONS = [
   'COMPLETE_JOB',
+  'DEFER_JOB',
   'RESOLVE_EVENT',
   'TRIGGER_EVENT',
   'START_STANDARD_JOB',

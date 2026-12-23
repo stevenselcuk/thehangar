@@ -182,7 +182,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
       <div
         className={`border-2 ${style} px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase inline-block`}
       >
-        {label} // LVL {level}
+        {label} // CLEARANCE {level}
       </div>
     );
   };
@@ -668,7 +668,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
                   <div className="border-l-2 border-emerald-700 pl-4">
                     <h3 className="font-bold text-emerald-200">PROTOCOL</h3>
                     <p className="mt-2 opacity-80">
-                      1. Accept jobs from Hanger/Apron tabs.
+                      1. Accept jobs from Hangar/Apron tabs.
                       <br />
                       2. Utilize Backshops for component repair.
                       <br />

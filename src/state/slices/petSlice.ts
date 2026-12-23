@@ -88,14 +88,14 @@ export const petReducer = produce((draft: PetSliceState, action: PetAction) => {
       } else {
         const roll = Math.random();
         if (roll < 0.6) {
-          addLog(draft, `You pet ${draft.pet.name}. His fur is coarse but warm.`, 'story');
+          addLog(draft, `You pet ${draft.pet.name}, and his fur is coarse but warm.`, 'story');
           draft.resources.sanity = Math.min(100, draft.resources.sanity + 5);
         } else if (roll < 0.9 && startPetEvent(draft, 'petInteraction')) {
           // The scene's choice carries the sanity and focus effects.
         } else if (roll < 0.9) {
           addLog(
             draft,
-            `You pet ${draft.pet.name}. He vibrates at a frequency that makes your teeth itch.`,
+            `You pet ${draft.pet.name}, and he vibrates at a frequency that makes your teeth itch.`,
             'story'
           );
           draft.resources.sanity = Math.max(0, draft.resources.sanity - 2);

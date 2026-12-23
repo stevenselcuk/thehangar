@@ -50,18 +50,21 @@ const OfficeTab: React.FC<{
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <ActionButton
+                actionId="SEARCH_MANUALS"
                 label="Search Manuals"
                 onClick={() => onAction('SEARCH_MANUALS')}
                 cost={{ label: 'FOCUS', value: 5 }}
                 description="Scavenge for vintage manuals or PC parts."
               />
               <ActionButton
+                actionId="CREATE_SRF"
                 label="Create SRF Form"
                 onClick={() => onAction('CREATE_SRF')}
                 cost={{ label: 'FOCUS', value: 10 }}
                 description="Log structural repairs for credits."
               />
               <ActionButton
+                actionId="ALTER_DOCUMENTS"
                 label="Alter Documents"
                 onClick={() => onAction('ALTER_DOCUMENTS')}
                 cost={{ label: 'FOCUS', value: 30 }}
@@ -69,6 +72,7 @@ const OfficeTab: React.FC<{
                 className="border-amber-800 text-amber-500"
               />
               <ActionButton
+                actionId="DESTROY_DOCUMENTS"
                 label="Destroy Documents"
                 onClick={() => onAction('DESTROY_DOCUMENTS')}
                 cost={{ label: 'FOCUS', value: 20 }}
@@ -77,6 +81,7 @@ const OfficeTab: React.FC<{
               />
               {state.inventory.hasAPLicense && (
                 <ActionButton
+                  actionId="CROSS_REFERENCE_MANIFESTS"
                   label="Cross-Reference Manifests"
                   onClick={() => onAction('CROSS_REFERENCE_MANIFESTS')}
                   cost={{ label: 'FOCUS', value: 50 }}
@@ -87,6 +92,7 @@ const OfficeTab: React.FC<{
             </div>
             <div className="mt-4 border-t border-emerald-900/20 pt-4">
               <ActionButton
+                actionId="MAINTAIN_LOW_PROFILE"
                 label="Maintain Low Profile"
                 onClick={() => onAction('MAINTAIN_LOW_PROFILE')}
                 cost={{ label: 'FOCUS', value: 40 }}
@@ -110,6 +116,7 @@ const OfficeTab: React.FC<{
               issue.
             </p>
             <ActionButton
+              actionId="OPEN_MAINTENANCE_TERMINAL"
               label="Access Maintenance Logs"
               onClick={() => onAction('OPEN_MAINTENANCE_TERMINAL')}
               description="Log into the Maintenance Log & Archive (MLA) to search for technical documents and past repair records."
@@ -122,6 +129,7 @@ const OfficeTab: React.FC<{
               Networked Laser Printer
             </h4>
             <ActionButton
+              actionId="INSPECT_PRINTER"
               label="Inspect Output Tray"
               onClick={() => onAction('INSPECT_PRINTER')}
               cost={{ label: 'FOCUS', value: 2 }}
@@ -130,6 +138,7 @@ const OfficeTab: React.FC<{
             />
             {state.resources.level >= 22 && (
               <ActionButton
+                actionId="PRINT_FORBIDDEN_PAGE"
                 label="Print [REDACTED] Page"
                 onClick={() => onAction('PRINT_FORBIDDEN_PAGE')}
                 cost={{ label: 'FOCUS', value: 15 }}
@@ -161,6 +170,7 @@ const OfficeTab: React.FC<{
                   </div>
                 </div>
                 <ActionButton
+                  actionId="ANALYZE_DATA"
                   label="Analyze Data Telemetry"
                   onClick={() => onAction('ANALYZE_DATA')}
                   cost={{ label: 'FOCUS', value: 20 }}
@@ -216,6 +226,7 @@ const OfficeTab: React.FC<{
                   Parts Found: {pcPartsCount}/4
                 </p>
                 <ActionButton
+                  actionId="ASSEMBLE_PC"
                   label="ASSEMBLY COMPUTER"
                   onClick={() => onAction('ASSEMBLE_PC')}
                   disabled={pcPartsCount < 4}
@@ -227,12 +238,14 @@ const OfficeTab: React.FC<{
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
                   <ActionButton
+                    actionId="DIGITAL_STUDY"
                     label="Search AMM"
                     onClick={() => onAction('DIGITAL_STUDY')}
                     cost={{ label: 'FOCUS', value: 5 }}
                     className="border-blue-900 text-blue-400"
                   />
                   <ActionButton
+                    actionId="BOEING_SUPPORT"
                     label="Boeing Support"
                     onClick={() => onAction('BOEING_SUPPORT')}
                     cost={{ label: 'FOCUS', value: 15 }}
@@ -240,6 +253,7 @@ const OfficeTab: React.FC<{
                   />
                   {state.resources.level >= 22 && (
                     <ActionButton
+                      actionId="DECRYPT_AMM"
                       label="Decrypt Encrypted Partition"
                       onClick={() => onAction('DECRYPT_AMM')}
                       cost={{ label: 'FOCUS', value: 40 }}
@@ -273,6 +287,7 @@ const OfficeTab: React.FC<{
                     System Maintenance
                   </h5>
                   <ActionButton
+                    actionId="REVIEW_SURVEILLANCE_LOGS"
                     label="Review Surveillance Logs"
                     onClick={() => onAction('REVIEW_SURVEILLANCE_LOGS')}
                     cost={{ label: 'FOCUS', value: 50 }}
@@ -280,6 +295,7 @@ const OfficeTab: React.FC<{
                     className="border-amber-800 text-amber-500"
                   />
                   <ActionButton
+                    actionId="DEEP_CLEAN_VENTS"
                     label="Deep Clean Server Vents"
                     onClick={() => onAction('DEEP_CLEAN_VENTS')}
                     cost={{ label: 'FOCUS', value: 15 }}
@@ -295,6 +311,7 @@ const OfficeTab: React.FC<{
                   <div className="grid grid-cols-1 gap-2">
                     {!inv.pcGpuUpgrade && (
                       <ActionButton
+                        actionId="UPGRADE_PC_GPU"
                         label="Upgrade GPU"
                         onClick={() => onAction('UPGRADE_PC_GPU')}
                         cost={{ label: 'CR', value: 250 }}
@@ -303,6 +320,7 @@ const OfficeTab: React.FC<{
                     )}
                     {!inv.pcHddUpgrade && (
                       <ActionButton
+                        actionId="UPGRADE_PC_HDD"
                         label="Upgrade HDD"
                         onClick={() => onAction('UPGRADE_PC_HDD')}
                         cost={{ label: 'CR', value: 150 }}

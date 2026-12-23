@@ -37,6 +37,7 @@ const HRFloorTab: React.FC<{
 
         <div className="grid grid-cols-2 gap-4">
           <ActionButton
+            actionId="GIVE_URINE_SAMPLE"
             label="Submit to Biometric Screening"
             onClick={() => onAction('GIVE_URINE_SAMPLE')}
             cost={{ label: 'FOCUS', value: 5 }}
@@ -49,6 +50,7 @@ const HRFloorTab: React.FC<{
             }
           />
           <ActionButton
+            actionId="FORGE_SAMPLE"
             label="Forge Biometric Sample"
             onClick={() => onAction('FORGE_SAMPLE')}
             cost={{ label: 'CR', value: 750 }}
@@ -70,11 +72,13 @@ const HRFloorTab: React.FC<{
         </h4>
         <div className="grid grid-cols-2 gap-4">
           <ActionButton
+            actionId="SHOW_ID_CARD"
             label="View Personal ID"
             onClick={() => onAction('SHOW_ID_CARD')}
             description="Review your corporate identification. Your face feels... unfamiliar."
           />
           <ActionButton
+            actionId="OPEN_ARCHIVE_TERMINAL"
             label="Access Archives Terminal"
             onClick={() => onAction('OPEN_ARCHIVE_TERMINAL')}
             description="Log into the HR archives terminal. Unauthorized queries will be flagged."
@@ -90,6 +94,7 @@ const HRFloorTab: React.FC<{
         </h4>
         <div className="grid grid-cols-1 gap-3">
           <ActionButton
+            actionId="REVIEW_COMPLIANCE"
             label="Consult Policy Archive"
             onClick={() => onAction('REVIEW_COMPLIANCE')}
             cost={{ label: 'FOCUS', value: 15 }}
@@ -101,6 +106,7 @@ const HRFloorTab: React.FC<{
             </h5>
             <div className="grid grid-cols-2 gap-3">
               <ActionButton
+                actionId="REPORT_MUNDANE"
                 label="Report Mundane Infraction"
                 onClick={() => onAction('REPORT_MUNDANE')}
                 cost={{ label: 'FOCUS', value: 10 }}
@@ -108,6 +114,7 @@ const HRFloorTab: React.FC<{
                 className="mb-0 text-xs"
               />
               <ActionButton
+                actionId="REPORT_ANOMALOUS"
                 label="Report Anomalous Event"
                 onClick={() => onAction('REPORT_ANOMALOUS')}
                 cost={{ label: 'SANITY', value: 20 }}
@@ -127,6 +134,7 @@ const HRFloorTab: React.FC<{
         </h4>
         <div className="grid grid-cols-1 gap-3">
           <ActionButton
+            actionId="PERFORMANCE_REVIEW"
             label={
               reviewTimer > 0
                 ? `Review available in ${reviewTimer}s`
@@ -139,6 +147,7 @@ const HRFloorTab: React.FC<{
             description="Your weekly performance is evaluated. Good work may be rewarded. Poor performance will be noted and disciplined."
           />
           <ActionButton
+            actionId="REQUEST_LEAVE"
             label="Request Unpaid Leave"
             onClick={() => onAction('REQUEST_LEAVE')}
             cost={{ label: 'CR', value: 300 }}

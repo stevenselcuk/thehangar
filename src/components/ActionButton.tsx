@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import React, { memo, useEffect, useState } from 'react';
-import { useFocusCostModifier } from './FocusCostContext.ts';
+import { getActionRequiredLevel } from '../data/featureRegistry.ts';
+import { useFocusCostModifier, usePlayerLevel } from './FocusCostContext.ts';
 import { Tooltip } from './common/Tooltip';
 
 export interface ActionButtonProps {
@@ -13,6 +14,11 @@ export interface ActionButtonProps {
   description?: string;
   className?: string;
   sanity?: number; // Added sanity prop
+  /**
+   * The action this button dispatches. With it, a button whose action the
+   * player's level has not unlocked shows as locked, with the level it needs.
+   */
+  actionId?: string;
 }
 
 const playClick = () => {
@@ -89,8 +95,13 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
   description,
   className = '',
   sanity = 100, // Default to 100 if not provided
+  actionId,
 }) => {
   const [active, setActive] = useState(false);
+  const playerLevel = usePlayerLevel();
+  const requiredLevel = actionId ? getActionRequiredLevel(actionId) : 0;
+  const isLevelLocked = playerLevel < requiredLevel;
+  disabled = disabled || isLevelLocked;
   const focusCostModifier = useFocusCostModifier();
   const { displayLabel, setIsHovered } = useHauntedLabel(label, sanity);
   const [isSpamLocked, setIsSpamLocked] = useState(() => {
@@ -201,7 +212,9 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
   const chargedCostValue =
     cost && isFocusCost ? Math.round(cost.value * focusCostModifier) : cost?.value;
   const costDescription = cost ? `[COST: ${chargedCostValue} ${cost.label}] ` : '';
-  const fullDescription = description || '';
+  const fullDescription = isLevelLocked
+    ? `Requires level ${requiredLevel}. ${description || ''}`
+    : description || '';
   const tooltipContent =
     costDescription || fullDescription ? (
       <p className="text-[10px] text-emerald-700 uppercase tracking-tighter">
@@ -233,6 +246,11 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
         >
           {isSpamLocked ? `LOCKED: ${spamLockRemaining}s` : active ? '...' : displayLabel}
         </span>
+        {isLevelLocked && (
+          <span className="absolute right-2 top-1/2 -translate-y-1/2 z-10 text-[9px] font-bold tracking-widest text-amber-400 border border-amber-700 px-1">
+            LVL {requiredLevel}
+          </span>
+        )}
       </button>
     </div>
   );
@@ -259,7 +277,8 @@ export default memo(ActionButtonComponent, (prevProps, nextProps) => {
     prevProps.cost?.label === nextProps.cost?.label &&
     prevProps.description === nextProps.description &&
     prevProps.className === nextProps.className &&
-    prevProps.sanity === nextProps.sanity
+    prevProps.sanity === nextProps.sanity &&
+    prevProps.actionId === nextProps.actionId
     // Note: onClick and onStart are intentionally not compared
   );
 });

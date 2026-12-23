@@ -73,7 +73,7 @@ const BulletinBoardModal: React.FC<BulletinBoardModalProps> = ({ state, onClose 
                   </div>
 
                   <p className="text-xs text-emerald-200/80 font-mono border-l-2 border-emerald-800/50 pl-3 py-1">
-                    "{mechanic.quote}"
+                    {mechanic.quote}
                   </p>
 
                   <div className="text-[10px] text-emerald-500 font-mono leading-relaxed bg-black/40 p-3 border border-emerald-900/30">

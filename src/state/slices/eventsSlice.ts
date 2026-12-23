@@ -57,6 +57,7 @@ export interface EventsSliceState {
 
 export type EventsAction =
   | { type: 'COMPLETE_JOB'; payload: Record<string, unknown> }
+  | { type: 'DEFER_JOB'; payload?: Record<string, unknown> }
   | { type: 'RESOLVE_EVENT'; payload: Record<string, unknown> }
   | { type: 'TRIGGER_EVENT'; payload: { type: string; id?: string } }
   | { type: 'START_STANDARD_JOB'; payload: Record<string, unknown> };
@@ -149,6 +150,9 @@ export const createComponentFailureEvent = (rotableId: string, rotableLabel: str
 /**
  * Creates a standard event from templates
  */
+/** Suspicion a player takes for handing an unworkable work order back. */
+export const JOB_DEFER_SUSPICION = 5;
+
 export const createEventFromTemplate = (
   eventType: string,
   specificId?: string
@@ -356,6 +360,18 @@ export const eventsReducer = produce((draft: EventsSliceState, action: EventsAct
       }
 
       // Clear active job
+      draft.activeJob = null;
+      break;
+    }
+
+    case 'DEFER_JOB': {
+      // Hand the card back to the lead. A new one is drawn on the next tick.
+      if (!draft.activeJob) break;
+      addLog(
+        `Work Order ${draft.activeJob.id} handed back to the lead. He writes your name down.`,
+        'warning'
+      );
+      draft.resources.suspicion = Math.min(100, draft.resources.suspicion + JOB_DEFER_SUSPICION);
       draft.activeJob = null;
       break;
     }

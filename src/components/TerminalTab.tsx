@@ -33,29 +33,34 @@ const TerminalTab: React.FC<{
 
         <div className="grid grid-cols-2 gap-4">
           <ActionButton
+            actionId="WATCH_BOARDS"
             label="Watch Departure Boards"
             onClick={() => onAction('WATCH_BOARDS')}
             cost={{ label: 'FOCUS', value: 5 }}
             description="The flickering green text is a river of souls, all flowing away from this place."
           />
           <ActionButton
+            actionId="GO_TERMINAL_RESTROOM"
             label="Go to Restroom"
             onClick={() => onAction('GO_TERMINAL_RESTROOM')}
             cooldown={30000}
             description="Splash some cold water on your face. Try not to look in the mirror for too long."
           />
           <ActionButton
+            actionId="EAT_TERMINAL_BURGER"
             label="Eat Terminal Burger"
             onClick={() => onAction('EAT_TERMINAL_BURGER')}
             description="It's grey but filling. Recovers Focus and Sanity."
           />
           <ActionButton
+            actionId="SMALL_TALK_PERSONNEL"
             label="Small Talk (Personnel)"
             onClick={() => onAction('SMALL_TALK_PERSONNEL')}
             cost={{ label: 'FOCUS', value: 5 }}
             description="Chat with gate agents or flight crews. They see things, too."
           />
           <ActionButton
+            actionId="OFFER_ASSISTANCE"
             label="Offer Assistance to Passenger"
             onClick={() => onAction('OFFER_ASSISTANCE')}
             cost={{ label: 'FOCUS', value: 10 }}
@@ -63,6 +68,7 @@ const TerminalTab: React.FC<{
             className="border-amber-800 text-amber-500"
           />
           <ActionButton
+            actionId="USE_PAYPHONE"
             label="Use Payphone"
             onClick={() => onAction('USE_PAYPHONE')}
             cost={{ label: 'CR', value: 5 }}
@@ -70,6 +76,7 @@ const TerminalTab: React.FC<{
             description="The dial tone changes sometimes. If you listen long enough, you might hear a meeting location."
           />
           <ActionButton
+            actionId="CHECK_DELAYED_GATE"
             label="Check 'Delayed' Gate"
             onClick={() => onAction('CHECK_DELAYED_GATE')}
             cost={{ label: 'SANITY', value: 25 }}
@@ -77,6 +84,7 @@ const TerminalTab: React.FC<{
             className="border-purple-800 text-purple-500"
           />
           <ActionButton
+            actionId="INSPECT_VENDING_MACHINE"
             label="Inspect Broken Vending Machine"
             onClick={() => onAction('INSPECT_VENDING_MACHINE')}
             cost={{ label: 'FOCUS', value: 10 }}
@@ -85,6 +93,7 @@ const TerminalTab: React.FC<{
         </div>
         <div className="mt-6 border-t border-emerald-900/30 pt-4">
           <ActionButton
+            actionId="SLEEP_AT_GATE"
             label="Sleep at Gate"
             onClick={() => onAction('SLEEP_AT_GATE')}
             cooldown={2000}

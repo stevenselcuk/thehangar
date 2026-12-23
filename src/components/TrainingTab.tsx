@@ -60,6 +60,7 @@ const TrainingTab: React.FC<{
           return (
             !hasCert && (
               <ActionButton
+                actionId="TAKE_MANDATORY_COURSE"
                 key={course.id}
                 label={`Take: ${course.label}`}
                 onClick={() => onAction('TAKE_MANDATORY_COURSE', course)}
@@ -86,6 +87,7 @@ const TrainingTab: React.FC<{
 
         {!inv.apWrittenPassed ? (
           <ActionButton
+            actionId="TAKE_AP_WRITTEN"
             label={trainingData.faaLicense.written.label}
             onClick={() => onAction('TAKE_AP_WRITTEN')}
             description={trainingData.faaLicense.written.description}
@@ -98,6 +100,7 @@ const TrainingTab: React.FC<{
           />
         ) : !inv.apPracticalPassed ? (
           <ActionButton
+            actionId="TAKE_AP_EXAM"
             label={trainingData.faaLicense.practical.label}
             onClick={() => onAction('TAKE_AP_EXAM', trainingData.faaLicense.practical)}
             description={trainingData.faaLicense.practical.description}
@@ -108,6 +111,7 @@ const TrainingTab: React.FC<{
           />
         ) : !inv.hasAPLicense ? (
           <ActionButton
+            actionId="TAKE_AP_EXAM"
             label={trainingData.faaLicense.license.label}
             onClick={() => onAction('TAKE_AP_EXAM', trainingData.faaLicense.license)}
             description={trainingData.faaLicense.license.description}
@@ -120,6 +124,7 @@ const TrainingTab: React.FC<{
 
         {inv.hasAPLicense && !inv.hasAvionicsCert && (
           <ActionButton
+            actionId="TAKE_AVIONICS_EXAM"
             label={trainingData.faaLicense.avionics.label}
             onClick={() => onAction('TAKE_AVIONICS_EXAM')}
             description={trainingData.faaLicense.avionics.description}
@@ -136,6 +141,7 @@ const TrainingTab: React.FC<{
           return (
             !hasCert && (
               <ActionButton
+                actionId="TAKE_NDT_EXAM"
                 key={level.id}
                 label={`Certify: ${level.label}`}
                 onClick={() => onAction('TAKE_NDT_EXAM', level)}
@@ -159,6 +165,7 @@ const TrainingTab: React.FC<{
                 return (
                   !hasCert && (
                     <ActionButton
+                      actionId="TAKE_NDT_SUBTASK_EXAM"
                       key={task.id}
                       label={task.label}
                       onClick={() => onAction('TAKE_NDT_SUBTASK_EXAM', task)}
@@ -202,6 +209,7 @@ const TrainingTab: React.FC<{
         {!inv.hasEasaB1_1 ? (
           <>
             <ActionButton
+              actionId="START_EASA_MODULE"
               label="Sit Next EASA Module Exam"
               onClick={() => onAction('START_EASA_MODULE')}
               description={`Take the exam for the next required module. Cost is per attempt.`}
@@ -209,6 +217,7 @@ const TrainingTab: React.FC<{
               disabled={res.credits < trainingData.easaLicense.examCost.costCredits}
             />
             <ActionButton
+              actionId="CERTIFY_EASA_LICENSE"
               label="Certify for EASA B1.1 License"
               onClick={() => onAction('CERTIFY_EASA_LICENSE')}
               description={`Requires all ${trainingData.easaLicense.modules.length} modules passed and ${trainingData.easaLicense.logbookB1} logbook hours.`}
@@ -235,6 +244,7 @@ const TrainingTab: React.FC<{
               (rating) =>
                 inv.typeRating737 < rating.id && (
                   <ActionButton
+                    actionId="TAKE_TYPE_RATING"
                     key={rating.id}
                     label={rating.label}
                     onClick={() => onAction('TAKE_TYPE_RATING', { family: '737', ...rating })}
@@ -256,6 +266,7 @@ const TrainingTab: React.FC<{
               (rating) =>
                 inv.typeRatingA330 < rating.id && (
                   <ActionButton
+                    actionId="TAKE_TYPE_RATING"
                     key={rating.id}
                     label={rating.label}
                     onClick={() => onAction('TAKE_TYPE_RATING', { family: 'A330', ...rating })}

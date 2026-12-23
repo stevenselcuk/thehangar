@@ -3,6 +3,7 @@ import { ENDINGS } from '../data/endings.ts';
 import { getEndingAvailability } from '../logic/storyState.ts';
 import { aircraftData } from '../data/aircraft.ts';
 import { DURABLE_KIT_IDS, itemsData } from '../data/items.ts';
+import { JOB_DEFER_SUSPICION } from '../state/slices/eventsSlice.ts';
 import { missingToolFor, ROOKIE_TASK_LIST } from '../data/rookieTasks.ts';
 import { AircraftType, GameState, Inventory, SuitType, TabType } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
@@ -26,7 +27,7 @@ import {
   type NdtAction,
 } from '../logic/ndtGating.ts';
 import { ROUTED_ACTIONS } from '../state/routedActions.ts';
-import { FocusCostModifierProvider } from './FocusCostContext.ts';
+import { FocusCostModifierProvider, PlayerLevelProvider } from './FocusCostContext.ts';
 import BackroomModal from './BackroomModal';
 import ComponentInspectionModal from './ComponentInspectionModal';
 import PetInteraction from './PetInteraction';
@@ -34,6 +35,16 @@ import ProcurementModal from './ProcurementModal';
 import ToolroomStatusWidget from './ToolroomStatusWidget';
 
 const PhotoModal = React.lazy(() => import('./PhotoModal.tsx'));
+
+/** Where to find each work-order material, for a card that is short of it. */
+const MATERIAL_SOURCES: Record<string, string> = {
+  rivets: 'Apron FOD Sweep (Apron), 15 a sweep',
+  alclad: 'Orbital Sanding (Structures Shop), or the night crew',
+  titanium: 'Scrap for Titanium on the Rotables Shelf (Toolroom)',
+  skydrol: 'the consumables bin (Toolroom)',
+  crystallineResonators: 'Backshops',
+  bioFilament: 'Backshops',
+};
 
 const ActionPanel: React.FC<{
   activeTab: TabType;
@@ -239,6 +250,7 @@ const ActionPanel: React.FC<{
               const disabled = choice.cost && state.resources[resourceKey] < choice.cost.amount;
               return (
                 <ActionButton
+                  actionId="RESOLVE_EVENT"
                   key={choice.id}
                   label={choice.label}
                   onClick={() => onAction('RESOLVE_EVENT', { choiceId: choice.id })}
@@ -279,6 +291,7 @@ const ActionPanel: React.FC<{
              through for the same reason. */
           <div className="mt-4">
             <ActionButton
+              actionId="RESOLVE_EVENT"
               label="DISCARD"
               onClick={() => onAction('RESOLVE_EVENT')}
               className="border-zinc-700 hover:bg-zinc-900/20 text-zinc-500 w-full"
@@ -311,6 +324,7 @@ const ActionPanel: React.FC<{
         <div className="grid grid-cols-1 gap-3 mt-4">
           {scenario.choices.map((choice, idx) => (
             <ActionButton
+              actionId="RESOLVE_SCENARIO"
               key={idx}
               label={choice.text}
               onClick={() => onAction('RESOLVE_SCENARIO', { choiceIndex: idx })}
@@ -368,13 +382,19 @@ const ActionPanel: React.FC<{
               (state.resources[r.key as keyof typeof state.resources] as number) || 0;
             const hasEnough = currentVal >= reqVal;
             return (
-              <div key={r.key} className={hasEnough ? 'text-emerald-700' : 'text-red-900'}>
-                {r.label}: {reqVal}
+              <div key={r.key} className={hasEnough ? 'text-emerald-700' : 'text-red-400'}>
+                {r.label}: {Math.floor(currentVal)}/{reqVal}
+                {!hasEnough && MATERIAL_SOURCES[r.key] && (
+                  <span className="block text-[9px] text-zinc-400 normal-case">
+                    Get more: {MATERIAL_SOURCES[r.key]}
+                  </span>
+                )}
               </div>
             );
           })}
         </div>
         <ActionButton
+          actionId="COMPLETE_JOB"
           label="Sign Off"
           onClick={() => onAction('COMPLETE_JOB')}
           className={
@@ -384,6 +404,13 @@ const ActionPanel: React.FC<{
           }
           cost={{ label: 'FOCUS', value: 15 }}
           disabled={state.resources.focus < 15}
+        />
+        <ActionButton
+          actionId="DEFER_JOB"
+          label="Defer to Lead"
+          onClick={() => onAction('DEFER_JOB')}
+          description={`Hand the card back and draw another. +${JOB_DEFER_SUSPICION} Suspicion.`}
+          className="border-zinc-700/50 hover:bg-zinc-900/40 text-zinc-400 mt-2"
         />
       </div>
     );
@@ -453,6 +480,7 @@ const ActionPanel: React.FC<{
             {petWidget}
             <div className="grid grid-cols-2 gap-4">
               <ActionButton
+                actionId="INSTALL_RIVETS"
                 label="Install Rivets"
                 onClick={() => onAction('INSTALL_RIVETS')}
                 cooldown={400}
@@ -461,6 +489,7 @@ const ActionPanel: React.FC<{
                 {...getLockedProps('INSTALL_RIVETS')}
               />
               <ActionButton
+                actionId="ORBITAL_SAND"
                 label="Orbital Sanding"
                 onClick={() => onAction('ORBITAL_SAND')}
                 cooldown={1000}
@@ -602,6 +631,7 @@ const ActionPanel: React.FC<{
             </div>
 
             <ActionButton
+              actionId="ASK_MASTER_LORE"
               label="Ask Master about the Old Days"
               onClick={() => onAction('ASK_MASTER_LORE')}
               disabled={state.flags.toolroomMasterPissed}
@@ -614,12 +644,50 @@ const ActionPanel: React.FC<{
             />
 
             <ActionButton
+              actionId="SORT_HARDWARE"
               label="Sort Hardware Bin"
               onClick={() => onAction('SORT_HARDWARE')}
               cost={{ label: 'FOCUS', value: 20 }}
               description="Organize the chaos. The Master values order."
               className="mb-0 text-sm border-zinc-700/50 hover:bg-zinc-900/20 text-zinc-400"
             />
+
+            {state.rotables.some((r) => !r.isInstalled) && (
+              <div className="p-4 border border-emerald-900 bg-zinc-950/40">
+                <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
+                  Rotables Shelf
+                </h4>
+                <p className="text-[9px] text-zinc-400 mb-3">
+                  Scrapping a unit strips it for titanium and fiberglass. Work orders that need that
+                  unit will not find it on the shelf afterwards.
+                </p>
+                <div className="grid grid-cols-1 gap-2">
+                  {state.rotables
+                    .filter((r) => !r.isInstalled)
+                    .map((r) => (
+                      <div
+                        key={r.id}
+                        className="flex items-center justify-between gap-3 p-2 border border-emerald-900/30 bg-black/40 text-[9px] uppercase"
+                      >
+                        <span className="text-emerald-400">
+                          {r.label}{' '}
+                          <span className="text-zinc-400">
+                            S/N {r.sn} // {Math.round(r.condition)}%
+                          </span>
+                        </span>
+                        <ActionButton
+                          actionId="HARVEST_ROTABLE"
+                          label="Scrap for Titanium"
+                          onClick={() => onAction('HARVEST_ROTABLE', { rotableId: r.id })}
+                          cost={{ label: 'FOCUS', value: 30 }}
+                          disabled={state.resources.focus < 30}
+                          className="mb-0 py-1 w-auto"
+                        />
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
 
             <div className="p-4 border border-emerald-900 bg-zinc-950/40">
               <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
@@ -666,6 +734,7 @@ const ActionPanel: React.FC<{
                             />
                             {tool.isCalibratable && (
                               <ActionButton
+                                actionId="START_CALIBRATION_MINIGAME"
                                 label="Calibrate"
                                 onClick={() => onAction('START_CALIBRATION_MINIGAME', tool)}
                                 cost={{ label: 'CR', value: 40 }}
@@ -710,6 +779,7 @@ const ActionPanel: React.FC<{
                         <span className="text-zinc-600">LOCKED</span>
                       </div>
                       <ActionButton
+                        actionId="GET_TOOLROOM_ITEM"
                         label={`Check Out`}
                         onClick={() => onAction('GET_TOOLROOM_ITEM', { ...tool })}
                         className="mb-0 py-1"
@@ -742,6 +812,7 @@ const ActionPanel: React.FC<{
                         </span>
                       </div>
                       <ActionButton
+                        actionId="DISPENSE_CONSUMABLE"
                         label={owned ? 'In your kit' : `Dispense (P/N: ${c.pn})`}
                         onClick={() => onAction('DISPENSE_CONSUMABLE', { ...c })}
                         cost={owned ? undefined : { label: 'CR', value: c.cost }}
@@ -760,6 +831,7 @@ const ActionPanel: React.FC<{
               </h4>
               <div className="grid grid-cols-2 gap-3">
                 <ActionButton
+                  actionId="MIX_PAINT"
                   label="Mix Touch-up Paint"
                   onClick={() => onAction('MIX_PAINT')}
                   description="Needs MEK. Hazardous fumes."
@@ -767,6 +839,7 @@ const ActionPanel: React.FC<{
                   className="border-red-900 text-red-400"
                 />
                 <ActionButton
+                  actionId="SONIC_CLEAN"
                   label="Sonic Cleaning"
                   onClick={() => onAction('SONIC_CLEAN')}
                   disabled={!state.inventory.sonicCleaner}
@@ -865,6 +938,7 @@ const ActionPanel: React.FC<{
                   Report to the line lead to get your next task.
                 </p>
                 <ActionButton
+                  actionId="GET_NEW_AIRCRAFT_TASK"
                   label="Get Next Assignment"
                   onClick={() => onAction('GET_NEW_AIRCRAFT_TASK')}
                   description="Receive a randomized aircraft and task for this shift."
@@ -903,6 +977,7 @@ const ActionPanel: React.FC<{
               </h4>
               <div className="grid grid-cols-2 gap-3">
                 <ActionButton
+                  actionId="MARSHALLING"
                   label="Marshal Aircraft"
                   onClick={() => onAction('MARSHALLING')}
                   cost={{ label: 'FOCUS', value: 15 }}
@@ -911,6 +986,7 @@ const ActionPanel: React.FC<{
                   {...getHazardLockedProps('MARSHALLING')}
                 />
                 <ActionButton
+                  actionId="FOD_SWEEP"
                   label="Apron FOD Sweep"
                   onClick={() => onAction('FOD_SWEEP')}
                   cost={{ label: 'FOCUS', value: 5 }}
@@ -918,6 +994,7 @@ const ActionPanel: React.FC<{
                   {...getHazardLockedProps('FOD_SWEEP')}
                 />
                 <ActionButton
+                  actionId="LISTEN_RADIO"
                   label="Listen to Radio"
                   onClick={() => onAction('LISTEN_RADIO')}
                   cost={{ label: 'FOCUS', value: 0 }}
@@ -930,6 +1007,7 @@ const ActionPanel: React.FC<{
                   {...getLockedProps('LISTEN_RADIO')}
                 />
                 <ActionButton
+                  actionId="SMOKE_CIGARETTE"
                   label={`Smoke A Cigarette ${state.personalInventory['winston_pack'] ? `(${state.personalInventory['winston_pack']})` : ''}`}
                   onClick={() => onAction('SMOKE_CIGARETTE')}
                   cooldown={120000}
@@ -942,6 +1020,7 @@ const ActionPanel: React.FC<{
                   {...getLockedProps('SMOKE_CIGARETTE')}
                 />
                 <ActionButton
+                  actionId="DRINK_GALLEY_COFFEE"
                   label="Drink Galley Coffee"
                   onClick={() => onAction('DRINK_GALLEY_COFFEE')}
                   cooldown={60000}
@@ -949,6 +1028,7 @@ const ActionPanel: React.FC<{
                   {...getLockedProps('DRINK_GALLEY_COFFEE')}
                 />
                 <ActionButton
+                  actionId="SCAVENGE_GALLEYS"
                   label="Scavenge Galleys"
                   onClick={() => onAction('SCAVENGE_GALLEYS')}
                   cost={{ label: 'FOC', value: 5 }}
@@ -958,6 +1038,7 @@ const ActionPanel: React.FC<{
                   {...getHazardLockedProps('SCAVENGE_GALLEYS')}
                 />
                 <ActionButton
+                  actionId="WATCH_RUNWAY"
                   label="Watch Runway Landings"
                   onClick={() => onAction('WATCH_RUNWAY')}
                   cost={{ label: 'FOC', value: 2 }}
@@ -967,12 +1048,14 @@ const ActionPanel: React.FC<{
                   {...getHazardLockedProps('WATCH_RUNWAY')}
                 />
                 <ActionButton
+                  actionId="SMALL_TALK_CABIN"
                   label="Small Talk (Cabin Crew)"
                   onClick={() => onAction('SMALL_TALK_CABIN')}
                   cost={{ label: 'FOCUS', value: 5 }}
                   description="Chat with flight attendants during turnaround. They notice things passengers don't."
                 />
                 <ActionButton
+                  actionId="SERVICE_LAVATORY"
                   label="Service Lavatory"
                   onClick={() => onAction('SERVICE_LAVATORY')}
                   cost={{ label: 'FOCUS', value: 15 }}
@@ -980,6 +1063,7 @@ const ActionPanel: React.FC<{
                   {...getHazardLockedProps('SERVICE_LAVATORY')}
                 />
                 <ActionButton
+                  actionId="OBSERVE_SEDAN"
                   label="Observe Sedan"
                   onClick={() => onAction('OBSERVE_SEDAN')}
                   cost={{ label: 'FOCUS', value: 10 }}
@@ -994,6 +1078,7 @@ const ActionPanel: React.FC<{
                 Corrosion Corner
               </h4>
               <ActionButton
+                actionId="OBSERVE_CORROSION_CORNER"
                 label="Observe from Corrosion Corner"
                 onClick={() => onAction('OBSERVE_CORROSION_CORNER')}
                 cost={{ label: 'FOCUS', value: 10 }}
@@ -1010,6 +1095,7 @@ const ActionPanel: React.FC<{
                 />
               )}
               <ActionButton
+                actionId="SCAVENGE_CORROSION_CORNER"
                 label="Scavenge Old Airframes"
                 onClick={() => onAction('SCAVENGE_CORROSION_CORNER')}
                 cost={{ label: 'FOCUS', value: 40 }}
@@ -1072,6 +1158,7 @@ const ActionPanel: React.FC<{
                   The hangar is quiet. Too quiet. Request a new job packet from the supervisor.
                 </p>
                 <ActionButton
+                  actionId="START_STANDARD_JOB"
                   label="Request Work Order"
                   onClick={() => onAction('START_STANDARD_JOB')}
                   cost={{ label: 'FOCUS', value: 5 }}
@@ -1094,6 +1181,7 @@ const ActionPanel: React.FC<{
                   const missing = missingToolFor(task, state.inventory);
                   return (
                     <ActionButton
+                      actionId="PERFORM_ROOKIE_TASK"
                       key={task.id}
                       label={task.label}
                       onClick={() => onAction('PERFORM_ROOKIE_TASK', { id: task.id })}
@@ -1128,6 +1216,7 @@ const ActionPanel: React.FC<{
                   </div>
                 ))}
                 <ActionButton
+                  actionId="ANALYZE_ANOMALY"
                   label="Analyze Anomaly"
                   onClick={() => onAction('ANALYZE_ANOMALY')}
                   cost={{ label: 'FOCUS/SAN', value: 60 }}
@@ -1143,12 +1232,14 @@ const ActionPanel: React.FC<{
               </h4>
               <div className="grid grid-cols-2 gap-3">
                 <ActionButton
+                  actionId="LISTEN_FUSELAGE"
                   label="Listen to the Fuselage"
                   onClick={() => onAction('LISTEN_FUSELAGE')}
                   cost={{ label: 'SANITY', value: 20 }}
                   description="Press your ear against the cold skin of an aircraft. Listen for its secrets."
                 />
                 <ActionButton
+                  actionId="CHECK_REDACTED_LOGS"
                   label="Check Redacted Log Entries"
                   onClick={() => onAction('CHECK_REDACTED_LOGS')}
                   cost={{ label: 'FOCUS', value: 30 }}
@@ -1164,6 +1255,7 @@ const ActionPanel: React.FC<{
               </h4>
               <div className="grid grid-cols-2 gap-3">
                 <ActionButton
+                  actionId="PERFORM_NDT"
                   label="NDT Ultrasonic Scan"
                   onClick={() => onAction('PERFORM_NDT')}
                   cost={{ label: 'FOCUS', value: 20 }}
@@ -1173,6 +1265,7 @@ const ActionPanel: React.FC<{
                   {...getLockedProps('PERFORM_NDT')}
                 />
                 <ActionButton
+                  actionId="PERFORM_HFEC_SCAN"
                   label="Perform HFEC Scan"
                   onClick={() => onAction('PERFORM_HFEC_SCAN')}
                   cost={{ label: 'FOCUS', value: 25 }}
@@ -1182,6 +1275,7 @@ const ActionPanel: React.FC<{
                   {...getLockedProps('PERFORM_HFEC_SCAN')}
                 />
                 <ActionButton
+                  actionId="PERFORM_BORESCOPE_INSPECTION"
                   label="Borescope Inspection"
                   onClick={() => onAction('PERFORM_BORESCOPE_INSPECTION')}
                   cost={{ label: 'FOCUS', value: 30 }}
@@ -1191,6 +1285,7 @@ const ActionPanel: React.FC<{
                   {...getLockedProps('PERFORM_BORESCOPE_INSPECTION')}
                 />
                 <ActionButton
+                  actionId="PERFORM_DYE_PENETRANT"
                   label="Dye Penetrant Check"
                   onClick={() => onAction('PERFORM_DYE_PENETRANT')}
                   cost={{ label: 'FOCUS', value: 15 }}
@@ -1205,6 +1300,7 @@ const ActionPanel: React.FC<{
                     refuses a second request, so the button stops offering it
                     rather than charging focus for the refusal. */}
                 <ActionButton
+                  actionId="QUALIFY_DYE_PENETRANT"
                   label="Request Dye Penetrant Sign-Off"
                   onClick={() => onAction('QUALIFY_DYE_PENETRANT')}
                   cost={{ label: 'FOCUS', value: 10 }}
@@ -1232,6 +1328,7 @@ const ActionPanel: React.FC<{
                   <p className="text-[10px] text-amber-400 mt-1">"{finding.description}"</p>
                 </div>
                 <ActionButton
+                  actionId="CREATE_NON_ROUTINE_REPORT"
                   label="File Non-Routine Report"
                   onClick={() => onAction('CREATE_NON_ROUTINE_REPORT')}
                   description="Log the finding and generate a non-routine work card. This will clear the finding and allow further NDT work."
@@ -1251,6 +1348,7 @@ const ActionPanel: React.FC<{
                   smells of rust and ozone. This place is not on any official schematic.
                 </p>
                 <ActionButton
+                  actionId="DESCEND_INTO_SLS3"
                   label="Descend into SLS-3"
                   onClick={() => onAction('DESCEND_INTO_SLS3')}
                   cost={{ label: 'FOC/SAN', value: 25 }}
@@ -1317,25 +1415,27 @@ const ActionPanel: React.FC<{
     <FocusCostModifierProvider
       value={calculateFocusModifier(state.hfStats?.fatigue, state.activeHazards || [])}
     >
-      <div ref={panelRef} className="w-full">
-        {renderActiveEvent()}
-        {renderActiveScenario()}
-        {renderContent()}
-        {(state.activeEvent?.id === 'FOUND_PHOTO_EVENT' || state.activeEvent?.imagePath) && (
-          <React.Suspense fallback={null}>
-            <PhotoModal
-              isOpen={isPhotoModalOpen}
-              onClose={() => setIsPhotoModalOpen(false)}
-              imagePath={state.activeEvent?.imagePath || '/images/found_photo.png'}
-              title={state.activeEvent?.title || 'RECOVERED ARCHIVE #770'}
-              description={
-                state.activeEvent?.description ||
-                'DATE: UNKNOWN // SUBJECT: UNKNOWN // STATUS: CLASSIFIED'
-              }
-            />
-          </React.Suspense>
-        )}
-      </div>
+      <PlayerLevelProvider value={state.resources.level}>
+        <div ref={panelRef} className="w-full">
+          {renderActiveEvent()}
+          {renderActiveScenario()}
+          {renderContent()}
+          {(state.activeEvent?.id === 'FOUND_PHOTO_EVENT' || state.activeEvent?.imagePath) && (
+            <React.Suspense fallback={null}>
+              <PhotoModal
+                isOpen={isPhotoModalOpen}
+                onClose={() => setIsPhotoModalOpen(false)}
+                imagePath={state.activeEvent?.imagePath || '/images/found_photo.png'}
+                title={state.activeEvent?.title || 'RECOVERED ARCHIVE #770'}
+                description={
+                  state.activeEvent?.description ||
+                  'DATE: UNKNOWN // SUBJECT: UNKNOWN // STATUS: CLASSIFIED'
+                }
+              />
+            </React.Suspense>
+          )}
+        </div>
+      </PlayerLevelProvider>
     </FocusCostModifierProvider>
   );
 };

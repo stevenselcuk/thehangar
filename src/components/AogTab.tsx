@@ -53,6 +53,7 @@ const AogTab: React.FC<AogTabProps> = ({ state, onAction }) => {
         </div>
 
         <ActionButton
+          actionId="ACCEPT_AOG_DEPLOYMENT"
           label="INITIATE DEPLOYMENT SEQUENCE"
           onClick={() => onAction('ACCEPT_AOG_DEPLOYMENT')}
           className="border-emerald-600 text-emerald-400 hover:bg-emerald-900/20 active:bg-emerald-800/30 px-8 py-4 text-sm"
@@ -73,6 +74,7 @@ const AogTab: React.FC<AogTabProps> = ({ state, onAction }) => {
           Lost contact with mission control. Invalid deployment parameters.
         </p>
         <ActionButton
+          actionId="COMPLETE_AOG_DEPLOYMENT"
           label="Emergency Abort"
           onClick={() => onAction('COMPLETE_AOG_DEPLOYMENT')}
           className="mt-4 border-red-600 text-red-400"
@@ -168,6 +170,7 @@ const AogTab: React.FC<AogTabProps> = ({ state, onAction }) => {
                 )}
 
                 <ActionButton
+                  actionId="START_AOG_ACTION"
                   label={label}
                   onClick={() => onAction('START_AOG_ACTION', { actionId: action.id })}
                   cost={
@@ -249,6 +252,7 @@ const AogTab: React.FC<AogTabProps> = ({ state, onAction }) => {
             : 'Stabilize the situation before returning to base.'}
         </p>
         <ActionButton
+          actionId="COMPLETE_AOG_DEPLOYMENT"
           label={isMissionComplete ? 'Return to Base' : 'Incomplete (Stabilize First)'}
           onClick={() => onAction('COMPLETE_AOG_DEPLOYMENT')}
           disabled={!isMissionComplete}

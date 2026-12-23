@@ -66,6 +66,7 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
                 <div className="space-y-2">
                   {itemsData.consumables.map((item) => (
                     <ActionButton
+                      actionId="BUY_VENDING_ITEM"
                       key={item.id}
                       label={`Requisition ${item.label}`}
                       onClick={() => onAction('BUY_VENDING_ITEM', { item: item })}
@@ -75,6 +76,7 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
                     />
                   ))}
                   <ActionButton
+                    actionId="RUMMAGE_SHELVES"
                     label="Rummage Shelves"
                     onClick={() => onAction('RUMMAGE_SHELVES')}
                     cost={{ label: 'FOCUS', value: 5 }}
