@@ -21,7 +21,14 @@ export interface RookieTask {
   focus: number;
   /** Optional tool gate, checked against inventory at the point of use. */
   requires?: (keyof Inventory)[];
+  /** What the log says the first time the card is worked. */
   log: string;
+  /**
+   * What it says on later runs, picked at random. The first-run line is a
+   * story beat and loses its effect on repeat; these keep the card from
+   * reading the same every time.
+   */
+  repeatLogs?: string[];
   /** Log styling for `log`. Defaults to 'info'; 'vibration' is for the cards
    *  whose log ends on an uncanny beat rather than a routine completion. */
   logType?: 'info' | 'vibration';
@@ -36,6 +43,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     xp: 40,
     focus: 5,
     log: 'Lockwire, two washers, a shirt button. The button goes down as debris of unknown origin, which is the correct entry.',
+    repeatLogs: [
+      'Bay 7 walked end to end. A rivet stem, a zip tie, half a cable clamp. Bucket emptied, sheet signed.',
+      'Clean line tonight. Nothing in the bucket at all, which the lead says has never happened, and he makes you walk it again.',
+      'A washer, a nut, a split pin. And a second shirt button, same as the first one. It goes in the book as debris of unknown origin.',
+    ],
   },
   ROOKIE_SHADOW_BOARD: {
     id: 'ROOKIE_SHADOW_BOARD',
@@ -45,6 +57,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     xp: 50,
     focus: 5,
     log: 'Board full, count agrees, sheet initialled. One outline has nothing to fill it and no stencil number under it. You leave it empty.',
+    repeatLogs: [
+      'Every outline filled, count agrees, sheet initialled. The lead checks it twice and grunts.',
+      'One 10mm short. It turns up in your own pocket, warm. Board full, sheet initialled.',
+      'Board full, count agrees. The empty outline is still there. Someone has written a stencil number under it in pencil: yours.',
+    ],
   },
   ROOKIE_FUEL_STRAINER: {
     id: 'ROOKIE_FUEL_STRAINER',
@@ -55,6 +72,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     focus: 10,
     requires: ['flashlight'],
     log: 'Element clean, seal renewed, no leaks at pressure. The sediment in the bowl is fine and grey and does not smell of anything at all.',
+    repeatLogs: [
+      'Bowl off, element washed, new O-ring, lockwired. No leaks at pressure. Routine.',
+      'Element clean, seal renewed. The sediment is ordinary brown grit this time. You notice that you are relieved.',
+      'Strainer serviced and safetied. The grey sediment is back, fine as ash, and settles in the bowl in a perfect ring.',
+    ],
   },
   ROOKIE_NAV_LIGHT: {
     id: 'ROOKIE_NAV_LIGHT',
@@ -66,6 +88,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     requires: ['flashlight'],
     log: 'Fitted, bonded, tested serviceable. It was already burning red on the bench, before you connected it. You connected it anyway.',
     logType: 'vibration',
+    repeatLogs: [
+      'Lens changed, connector reseated, continuity good. Port light tested serviceable.',
+      'Fitted and tested. The old assembly goes in the scrap bin, and it is still faintly warm an hour later.',
+      'Fitted, bonded, tested. You disconnect it on the bench to check the spare. It keeps burning red for a second after.',
+    ],
   },
   ROOKIE_LOGBOOK: {
     id: 'ROOKIE_LOGBOOK',
@@ -77,6 +104,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     requires: ['pencil'],
     log: 'Fourteen entries carried across, no abbreviations, no erasures. Two of them are in your handwriting. You have never worked a night shift.',
     logType: 'vibration',
+    repeatLogs: [
+      'Night entries carried into the day book, block capitals, no erasures. Your wrist aches.',
+      'Eleven entries transcribed. One references a work order you closed yourself. You do not remember closing it, but the signature is right.',
+      'Entries carried across. There is a blank line where an entry should be. You leave it blank. The pencil will not write on it.',
+    ],
   },
   ROOKIE_TIRE_PRESSURE: {
     id: 'ROOKIE_TIRE_PRESSURE',
@@ -87,6 +119,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     focus: 8,
     log: 'Four mains and the nose, all within limits, two topped to spec. The nose tire is warm. Nothing has moved this airframe in eleven days.',
     logType: 'vibration',
+    repeatLogs: [
+      'All positions read cold and corrected to the chart. Two mains topped up. Card filed.',
+      'Pressures in limits, every position recorded. The hangar is cold enough tonight that your breath fogs over the gauge.',
+      'All within limits. The nose tire is warm again. The tow log says it has not moved. You stop writing the temperature down.',
+    ],
   },
   ROOKIE_OIL_CHECK: {
     id: 'ROOKIE_OIL_CHECK',
@@ -97,6 +134,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     focus: 6,
     log: 'Both within limits, no uplift required. The book says check within fifteen minutes of shutdown. Nothing has been shut down since Tuesday. The cowlings are warm.',
     logType: 'vibration',
+    repeatLogs: [
+      'Both engines in the band, no uplift. Sight glasses clean, cowlings closed.',
+      'Number two needed a quart. Uplift recorded, caps torqued and checked.',
+      'Both within limits. The oil in the sight glass is moving, slow, like something is breathing on the other side of it.',
+    ],
   },
   ROOKIE_SUMP_DRAIN: {
     id: 'ROOKIE_SUMP_DRAIN',
@@ -107,6 +149,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     focus: 10,
     requires: ['flashlight'],
     log: 'Nine drain points, nine cups, all clear and returned to the waste drum. The last cup was clear too, and heavier than the others.',
+    repeatLogs: [
+      'Every drain point sampled. Clear, bright, no water. Cups emptied into the waste drum.',
+      'One cup showed water. Drained again until clear, as per the card. Logged and reported to the lead.',
+      'Nine cups, all clear. The waste drum is fuller than nine cups should make it. You do not look inside.',
+    ],
   },
   ROOKIE_STATIC_WICKS: {
     id: 'ROOKIE_STATIC_WICKS',
@@ -117,6 +164,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     focus: 12,
     log: 'Eleven changed, all within resistance limits. The card says twelve. You walk the trailing edges twice and find eleven.',
     logType: 'vibration',
+    repeatLogs: [
+      'Wicks renewed, bases cleaned, resistance within limits on every one. Card closed.',
+      'Twelve changed, twelve measured, twelve on the card. You count them three times anyway.',
+      'All changed and measured. When you walk away, one of the old wicks in the bin is humming. They are not powered.',
+    ],
   },
   ROOKIE_SEAT_TRACKS: {
     id: 'ROOKIE_SEAT_TRACKS',
@@ -126,6 +178,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     xp: 85,
     focus: 10,
     log: 'Coins, a pen, hair, and a boarding pass for a flight number the company does not operate. Standard yield. Bagged and handed to the lead.',
+    repeatLogs: [
+      'Rows 14 to 22 vacuumed, scraped and lubricated. Coins and crumbs, bagged and handed over.',
+      'Tracks cleaned and function checked. A wedding ring in row 19. The lead logs it without looking up.',
+      'Rows done. Another boarding pass for the flight number the company does not operate. Same seat. Same name, smudged.',
+    ],
   },
   ROOKIE_PLACARDS: {
     id: 'ROOKIE_PLACARDS',
@@ -135,6 +192,11 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     xp: 55,
     focus: 6,
     log: 'Nine placards renewed, part numbers checked against the catalogue. The old ones were correct too, in a typeface this manufacturer stopped using in 1971.',
+    repeatLogs: [
+      'Placards renewed and checked against the catalogue. Old ones peeled and binned.',
+      'Exit and life-vest placards replaced. The adhesive on the old ones has gone the colour of tea.',
+      'Placards renewed. Under one of the old ones is another, older one, in a language you do not recognise.',
+    ],
   },
   ROOKIE_COCKPIT_GLASS: {
     id: 'ROOKIE_COCKPIT_GLASS',
@@ -145,7 +207,24 @@ export const ROOKIE_TASKS: Record<string, RookieTask> = {
     focus: 5,
     log: "The captain's side clears. The first officer's side keeps one handprint on the outside, at forty feet, and you clean around it.",
     logType: 'vibration',
+    repeatLogs: [
+      'Both sides clean, straight strokes, no circles. The cloth goes in the laundry bin.',
+      "Windows cleaned and inspected. No pitting, no crazing. A good night's work.",
+      "Both sides clear. In the morning there is a handprint on the inside, on the first officer's side, at shoulder height.",
+    ],
   },
+};
+
+/** Story flag marking that a rookie card has been worked once. */
+export const rookieSeenFlag = (id: string) => `rookieSeen_${id}`;
+
+/**
+ * The log line for working a card: its own line the first time, then one
+ * of its repeat lines.
+ */
+export const rookieTaskLog = (task: RookieTask, seenBefore: boolean): string => {
+  if (!seenBefore || !task.repeatLogs?.length) return task.log;
+  return task.repeatLogs[Math.floor(Math.random() * task.repeatLogs.length)];
 };
 
 /** Display order for the apprentice task board. */

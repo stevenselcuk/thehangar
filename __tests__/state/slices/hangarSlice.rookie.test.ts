@@ -194,4 +194,19 @@ describe('hangarSlice - PERFORM_NDT certification gate', () => {
     expect(result.resources.experience).toBe(0);
     expect(result.logs[0].text).toContain('NDT Level I');
   });
+
+  it("tells each card's own story once, then varies it", () => {
+    for (const task of ROOKIE_TASK_LIST) {
+      expect(task.repeatLogs?.length).toBeGreaterThanOrEqual(3);
+      const first = perform(createHangarState(), task.id);
+      expect(first.logs.map((l) => l.text)).toContain(task.log);
+
+      const again = perform({ ...first, logs: [] }, task.id);
+      const text = again.logs.map((l) => l.text);
+      expect(text).not.toContain(task.log);
+      expect(task.repeatLogs?.some((line) => text.includes(line))).toBe(true);
+      // Still pays in full on repeat.
+      expect(again.resources.technicalLogbookHours).toBe(task.hours * 2);
+    }
+  });
 });

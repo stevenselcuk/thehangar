@@ -46,6 +46,15 @@ const addNotification = (
   });
 };
 
+/** What the log says when a milestone flag opens something, in the game's voice. */
+const UNLOCK_FLAG_LOGS: Record<string, string> = {
+  officeUnlocked: 'Unlocked: the Office. Someone has put your name on a desk.',
+  nightCrewUnlocked: 'Unlocked: night crew delegation. The night shift will work under your name.',
+  kardexActive: 'Unlocked: KARDEX cross-referencing. Some of the index cards are still warm.',
+  sls3Unlocked:
+    'Unlocked: SLS-3 access. There is a hatch in the hangar floor you are now cleared to open.',
+};
+
 export const processTick = (
   draft: GameState,
   delta: number,
@@ -170,7 +179,7 @@ export const processTick = (
             (draft.flags as unknown as Record<string, boolean | number | string | null | object>)[
               key
             ] = true;
-            addLog(`Unlocked: ${flagKey}`, 'levelup');
+            addLog(UNLOCK_FLAG_LOGS[flagKey] ?? `Unlocked: ${flagKey}`, 'levelup');
           }
         });
       }

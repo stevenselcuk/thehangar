@@ -7,7 +7,12 @@ import {
   SYSTEM_LOGS,
   VOID_BROADCASTS,
 } from '../../data/flavor.ts';
-import { missingToolFor, ROOKIE_TASKS } from '../../data/rookieTasks.ts';
+import {
+  missingToolFor,
+  ROOKIE_TASKS,
+  rookieSeenFlag,
+  rookieTaskLog,
+} from '../../data/rookieTasks.ts';
 import { canPerformNdt, hasDyePenetrantQualification } from '../../logic/ndtGating.ts';
 import { hasSkill } from '../../services/CostCalculator.ts';
 import { applySignoffReward } from '../../services/RewardCalculator.ts';
@@ -174,7 +179,10 @@ export const hangarReducer = (state: HangarSliceState, action: HangarAction): Ha
         draft.resources.experience += reward.xp;
         draft.resources.technicalLogbookHours += reward.hours;
 
-        addLog(task.log, task.logType ?? 'info');
+        const seenFlag = rookieSeenFlag(task.id);
+        const seenBefore = Boolean(draft.flags.storyFlags?.[seenFlag]);
+        addLog(rookieTaskLog(task, seenBefore), seenBefore ? 'info' : (task.logType ?? 'info'));
+        if (!seenBefore) draft.flags.storyFlags = { ...draft.flags.storyFlags, [seenFlag]: true };
         addLog(`Logged ${reward.hours} technical hour(s): ${task.label}.`, 'info');
         break;
       }
