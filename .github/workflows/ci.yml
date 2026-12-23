@@ -111,7 +111,7 @@ jobs:
   # Job 4: E2E Tests
   e2e:
     name: E2E Tests (Playwright)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.57 cannot install browsers on ubuntu-latest (26.04)
     needs: install
     steps:
       - name: Checkout code
