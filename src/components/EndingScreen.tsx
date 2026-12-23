@@ -1,53 +1,24 @@
 import React from 'react';
+import { ENDINGS } from '../data/endings.ts';
+import { EndingId } from '../logic/storyState.ts';
 
 interface EndingScreenProps {
-  endingType: 'ALIEN' | 'GOVT' | 'CRAZY' | 'TRY_AGAIN';
+  endingType: EndingId | 'TRY_AGAIN';
+  /** One line per choice that shaped the run (logic/storyState). */
+  epilogue?: string[];
   onReset: () => void;
 }
 
-const EndingScreen: React.FC<EndingScreenProps> = ({ endingType, onReset }) => {
-  const getEndingContent = () => {
-    switch (endingType) {
-      case 'ALIEN':
-        return {
-          title: 'THE STARWARD ASCENSION',
-          color: 'text-purple-500',
-          borderColor: 'border-purple-600',
-          description:
-            "You weren't crazy. The patterns in the static, the hum of the pylons... it was all real. As you board the craft you helped maintain, you realize your shift is finally over. You are going home, to a place you've never been.",
-          bgColor: 'bg-purple-950/20',
-        };
-      case 'GOVT':
-        return {
-          title: 'CLEARANCE GRANTED',
-          color: 'text-blue-500',
-          borderColor: 'border-blue-600',
-          description:
-            "The Suits approach you, not with handcuffs, but with a dossier. You've passed the test. The things you've seen are a matter of national security, and now, so are you. Welcome to the other side of the fence.",
-          bgColor: 'bg-blue-950/20',
-        };
-      case 'CRAZY':
-        return {
-          title: 'INSTITUTIONALIZED',
-          color: 'text-emerald-500',
-          borderColor: 'border-emerald-600',
-          description:
-            "They say it was stress. Fatigue. The fumes. You spend your days in a white room now. It's quiet. But sometimes, when the AC hums just right, you can still hear the machine calling your name.",
-          bgColor: 'bg-emerald-950/20',
-        };
-      case 'TRY_AGAIN':
-      default:
-        return {
-          title: 'SIMULATION RESET',
-          color: 'text-zinc-500',
-          borderColor: 'border-zinc-600',
-          description: 'The timeline has collapsed. Attempting restoration...',
-          bgColor: 'bg-zinc-950/20',
-        };
-    }
-  };
+const TRY_AGAIN = {
+  title: 'SIMULATION RESET',
+  color: 'text-zinc-500',
+  borderColor: 'border-zinc-600',
+  description: 'The timeline has collapsed. Attempting restoration...',
+  bgColor: 'bg-zinc-950/20',
+};
 
-  const content = getEndingContent();
+const EndingScreen: React.FC<EndingScreenProps> = ({ endingType, epilogue = [], onReset }) => {
+  const content = endingType === 'TRY_AGAIN' ? TRY_AGAIN : ENDINGS[endingType];
 
   return (
     <div className="fixed inset-0 z-[3000] bg-black flex items-center justify-center p-8 animate-[fadeIn_2s]">
@@ -68,6 +39,16 @@ const EndingScreen: React.FC<EndingScreenProps> = ({ endingType, onReset }) => {
           <p className={`text-lg md:text-xl leading-relaxed ${content.color} opacity-90`}>
             "{content.description}"
           </p>
+
+          {epilogue.length > 0 && (
+            <ul
+              className={`pt-6 border-t border-white/10 space-y-2 text-sm ${content.color} opacity-70`}
+            >
+              {epilogue.map((line) => (
+                <li key={line}>· {line}</li>
+              ))}
+            </ul>
+          )}
 
           <div className="pt-8 border-t border-white/10">
             <button

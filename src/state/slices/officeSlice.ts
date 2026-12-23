@@ -1,4 +1,6 @@
 import { produce } from 'immer';
+import { ENDINGS } from '../../data/endings.ts';
+import { EndingId, getEndingAvailability } from '../../logic/storyState.ts';
 import { GAME_CONSTANTS } from '../../data/constants.ts';
 import {
   ACTION_LOGS,
@@ -37,6 +39,12 @@ import { GameState } from '../../types.ts';
  */
 
 // ==================== TYPE DEFINITIONS ====================
+
+const ENDING_BY_ACTION: Record<string, EndingId> = {
+  TRIGGER_ALIEN_ENDING: 'ALIEN',
+  TRIGGER_GOVT_ENDING: 'GOVT',
+  TRIGGER_CRAZY_ENDING: 'CRAZY',
+};
 
 export interface OfficeSliceState {
   flags: GameState['flags'];
@@ -400,19 +408,18 @@ export const officeReducer = (state: OfficeSliceState, action: OfficeAction): Of
       }
 
       case 'TRIGGER_CRAZY_ENDING':
-        addLog('You stop fighting the noise. It welcomes you.', 'story');
-        draft.flags.endingTriggered = 'CRAZY';
-        break;
-
       case 'TRIGGER_GOVT_ENDING':
-        addLog('You shake the hand of the man in the suit. His skin is cold.', 'story');
-        draft.flags.endingTriggered = 'GOVT';
+      case 'TRIGGER_ALIEN_ENDING': {
+        const id = ENDING_BY_ACTION[action.type];
+        const availability = getEndingAvailability(draft)[id];
+        if (!availability.available) {
+          addLog(availability.reason ?? 'Not yet.', 'warning');
+          break;
+        }
+        addLog(ENDINGS[id].log, 'story');
+        draft.flags.endingTriggered = id;
         break;
-
-      case 'TRIGGER_ALIEN_ENDING':
-        addLog('The sphere opens. It is not empty.', 'story');
-        draft.flags.endingTriggered = 'ALIEN';
-        break;
+      }
     }
   });
 };

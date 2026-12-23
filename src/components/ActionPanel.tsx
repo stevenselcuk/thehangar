@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { ENDINGS } from '../data/endings.ts';
+import { getEndingAvailability } from '../logic/storyState.ts';
 import { aircraftData } from '../data/aircraft.ts';
 import { itemsData } from '../data/items.ts';
 import { missingToolFor, ROOKIE_TASK_LIST } from '../data/rookieTasks.ts';
@@ -992,13 +994,13 @@ const ActionPanel: React.FC<{
                 cost={{ label: 'FOCUS', value: 10 }}
                 description="Use the derelict airframes as cover to observe the tarmac for unusual activity."
               />
-              {state.inventory.metallicSphere && (
+              {getEndingAvailability(state).ALIEN.available && (
                 <ActionButton
-                  label="Activate Sphere"
-                  onClick={() => onAction('TRIGGER_ALIEN_ENDING')}
+                  label={ENDINGS.ALIEN.label}
+                  onClick={() => onAction(ENDINGS.ALIEN.action)}
                   cost={{ label: 'FOCUS', value: 100 }}
                   disabled={state.resources.focus < 100}
-                  description="The sphere hums. It wants to go home. So do you."
+                  description={ENDINGS.ALIEN.prompt}
                   className="mt-4 border-purple-500 text-purple-400 glow-pulse-border"
                 />
               )}

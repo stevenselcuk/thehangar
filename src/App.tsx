@@ -40,6 +40,7 @@ import { loadState } from './state/initialState.ts';
 import NotificationContainer from './components/common/NotificationContainer.tsx';
 import { NotificationProvider } from './context/NotificationContext.tsx';
 import { useNotification } from './hooks/useNotification.ts';
+import { getEndingEpilogue } from './logic/storyState.ts';
 
 import ReloadPrompt from './components/ReloadPrompt.tsx';
 
@@ -360,7 +361,11 @@ const AppContent: React.FC = () => {
   if (state.flags.endingTriggered) {
     return (
       <Suspense fallback={<div className="bg-black h-screen w-screen" />}>
-        <EndingScreen endingType={state.flags.endingTriggered} onReset={handleAppReset} />
+        <EndingScreen
+          endingType={state.flags.endingTriggered}
+          epilogue={getEndingEpilogue(state)}
+          onReset={handleAppReset}
+        />
       </Suspense>
     );
   }

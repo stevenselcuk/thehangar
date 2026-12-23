@@ -1474,13 +1474,14 @@ export const eventsData: Record<string, EventTemplates[]> = {
         {
           id: 'witness',
           label: 'Witness the End',
+          // No sanity cost: this scene opens the endings, it must not end the run first.
           log: 'You stand on the apron line. The wind does not blow. The world is silent. You are ready.',
-          effects: { experience: 5000, sanity: -50 },
+          effects: { experience: 5000 },
         },
       ],
       failureOutcome: {
-        log: 'The void consumes all.',
-        effects: { sanity: -100 },
+        log: 'The void waits. It has always waited.',
+        effects: {},
       },
     },
     {

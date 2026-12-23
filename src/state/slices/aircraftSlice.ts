@@ -279,12 +279,14 @@ export const aircraftReducer = (
         draft.resources.experience += 80;
         draft.resources.sanity -= 5;
         const lavRoll = Math.random();
-        if (lavRoll < 0.05 && !draft.inventory.foundRetiredIDCard) {
-          addLog(ACTION_LOGS.SERVICE_LAVATORY_FIND_ID, 'story');
-          draft.inventory.foundRetiredIDCard = true;
-        } else if (lavRoll < 0.1 && !draft.inventory.metallicSphere) {
+        // The sphere is not luck. It waits in the waste tank for whoever
+        // stared back at the Suit on the payphone line.
+        if (draft.flags.storyFlags?.payphoneSuit && !draft.inventory.metallicSphere) {
           addLog(ACTION_LOGS.SERVICE_LAVATORY_FIND_SPHERE, 'vibration');
           draft.inventory.metallicSphere = true;
+        } else if (lavRoll < 0.05 && !draft.inventory.foundRetiredIDCard) {
+          addLog(ACTION_LOGS.SERVICE_LAVATORY_FIND_ID, 'story');
+          draft.inventory.foundRetiredIDCard = true;
         } else {
           addLog(ACTION_LOGS.SERVICE_LAVATORY_SUCCESS, 'info');
         }
