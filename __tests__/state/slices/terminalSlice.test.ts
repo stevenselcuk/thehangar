@@ -171,13 +171,13 @@ describe('terminalSlice', () => {
         expect(result.resources.suspicion).toBe(10); // No change
       });
 
-      it('should query special file 9M-MRO-PILOT', () => {
+      it('should query special file N407WM-PILOT', () => {
         const state = createBaseState();
         const mockTriggerEvent = vi.fn();
 
         const result = terminalReducer(state, {
           type: 'ARCHIVE_COMMAND',
-          payload: { command: 'query 9M-MRO-PILOT', triggerEvent: mockTriggerEvent },
+          payload: { command: 'query N407WM-PILOT', triggerEvent: mockTriggerEvent },
         });
 
         expect(result.archiveTerminal.output).toContain('Retrieving file for: [REDACTED]');
@@ -194,7 +194,7 @@ describe('terminalSlice', () => {
 
         const result = terminalReducer(state, {
           type: 'ARCHIVE_COMMAND',
-          payload: { command: 'access INCIDENT_9M-MRO', triggerEvent: mockTriggerEvent },
+          payload: { command: 'access INCIDENT_N407WM', triggerEvent: mockTriggerEvent },
         });
 
         expect(result.archiveTerminal.output).toContain(
@@ -217,7 +217,7 @@ describe('terminalSlice', () => {
 
         const result = terminalReducer(state, {
           type: 'ARCHIVE_COMMAND',
-          payload: { command: 'access INCIDENT_9M-MRO', triggerEvent: mockTriggerEvent },
+          payload: { command: 'access INCIDENT_N407WM', triggerEvent: mockTriggerEvent },
         });
 
         expect(result.archiveTerminal.output).toContain(
@@ -236,10 +236,10 @@ describe('terminalSlice', () => {
 
         const result = terminalReducer(state, {
           type: 'ARCHIVE_COMMAND',
-          payload: { command: 'access INCIDENT_9M-MRO', triggerEvent: mockTriggerEvent },
+          payload: { command: 'access INCIDENT_N407WM', triggerEvent: mockTriggerEvent },
         });
 
-        expect(result.archiveTerminal.output).toContain('ACCESSING: INCIDENT REPORT: 9M-MRO');
+        expect(result.archiveTerminal.output).toContain('ACCESSING: INCIDENT REPORT: N407WM');
         expect(result.archiveTerminal.output).toContain(
           'FLIGHT DATA RECORDER -- PARTIAL RECOVERY:'
         );
@@ -525,15 +525,15 @@ describe('terminalSlice', () => {
         expect(result.resources.experience).toBe(50);
       });
 
-      it('should search for special part 9M-MRO', () => {
+      it('should search for special part N407WM', () => {
         const state = createBaseState();
 
         const result = terminalReducer(state, {
           type: 'MAINTENANCE_COMMAND',
-          payload: { command: 'search 9M-MRO' },
+          payload: { command: 'search N407WM' },
         });
 
-        expect(result.maintenanceTerminal.output).toContain('DATABASE HIT FOR: 9M-MRO');
+        expect(result.maintenanceTerminal.output).toContain('DATABASE HIT FOR: N407WM');
         expect(result.maintenanceTerminal.output).toContain(
           'DESCRIPTION: B777-200ER, Last known registration.'
         );

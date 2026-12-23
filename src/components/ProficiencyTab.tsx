@@ -388,7 +388,7 @@ const PersonnelFileView: React.FC<{ state: GameState }> = ({ state }) => {
   return (
     <div className="space-y-6">
       <h3 className="text-sm text-emerald-400 uppercase tracking-[0.2em] border-b border-emerald-900/30 pb-2">
-        Personnel File: 770-M-9M-MRO
+        Personnel File: 770-M-N407WM
       </h3>
       <div className="w-full bg-zinc-300 p-6 rounded-lg shadow-2xl flex space-x-6">
         <div className="flex-shrink-0 w-32 h-40 relative border-4 border-zinc-400 bg-zinc-500">

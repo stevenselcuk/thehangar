@@ -333,7 +333,7 @@ export const complianceReducer = (
         );
         if (Math.random() < 0.25) {
           addLog(
-            "As the last page is destroyed, you catch a fragment of text: '...all copies must be cross-referenced with KARDEX entry 9M-MRO...'. The rest turns to confetti.",
+            "As the last page is destroyed, you catch a fragment of text: '...all copies must be cross-referenced with KARDEX entry N407WM...'. The rest turns to confetti.",
             'vibration'
           );
           draft.resources.kardexFragments += 1;

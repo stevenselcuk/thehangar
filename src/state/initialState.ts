@@ -320,7 +320,7 @@ export const createInitialState = (): GameState => {
         '                      | [ .] [ 0] [<-] [ D] |',
         "                      '---------------------'",
         '',
-        '      Logged in as: Tech 770-M-9M-MRO',
+        '      Logged in as: Tech 770-M-N407WM',
         '      STATUS: Connected to Hangar Bay 4 Local Network.',
         '',
         "      Type 'help' for a list of available commands.",

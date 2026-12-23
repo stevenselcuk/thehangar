@@ -13,12 +13,12 @@ export const employeeFiles: Record<
       'Final Entry: [REDACTED]. Subject retired due to health concerns. See Medical File #HEM-003.',
     ],
   },
-  '9M-MRO-PILOT': {
+  'N407WM-PILOT': {
     name: '[REDACTED]',
     id: '[REDACTED]',
     status: '[ACTIVE_MISSING]',
     notes: [
-      'File content has been migrated to [REDACTED_ARCHIVE: INCIDENT_9M-MRO].',
+      'File content has been migrated to [REDACTED_ARCHIVE: INCIDENT_N407WM].',
       'No further entries permitted.',
     ],
   },
@@ -33,8 +33,8 @@ export const redactedArchives: Record<
     content: string[];
   }
 > = {
-  'INCIDENT_9M-MRO': {
-    title: 'INCIDENT REPORT: 9M-MRO',
+  INCIDENT_N407WM: {
+    title: 'INCIDENT REPORT: N407WM',
     clearance: 2,
     cost: { type: 'kardexFragments', amount: 1 },
     content: [

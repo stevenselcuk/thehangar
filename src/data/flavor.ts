@@ -138,7 +138,7 @@ export const ACTION_LOGS: Record<string, string> = {
   REVIEW_SURVEILLANCE_NOTHING:
     "It's just grainy footage of an empty office. The hum of the servers is the only sound.",
   REVIEW_SURVEILLANCE_CAUGHT:
-    "An alert flashes on your screen: 'UNAUTHORIZED ACCESS DETECTED - LOGGING USER ID 770-M-9M-MRO'. The feed cuts out.",
+    "An alert flashes on your screen: 'UNAUTHORIZED ACCESS DETECTED - LOGGING USER ID 770-M-N407WM'. The feed cuts out.",
   LISTEN_FUSELAGE_NORMAL: 'You hear the settling of the airframe. Typical thermal contraction.',
   LISTEN_FUSELAGE_HEARTBEAT:
     "There's a sound. A slow, rhythmic thumping, like a massive heart beating deep within the aircraft's structure.",
@@ -471,7 +471,7 @@ export const ACTION_LOGS: Record<string, string> = {
   SLEEP_GATE_3:
     "You're jolted awake by a security guard. He gives you a suspicious look before moving on.",
   SMALL_TALK_PERSONNEL_1:
-    'You chat with a gate agent. She complains about a passenger who checked in for a flight to Kuala Lumpur but never boarded.',
+    'You chat with a gate agent. She complains about a passenger who checked in for Flight 407 but never boarded.',
   SMALL_TALK_PERSONNEL_2:
     "A pilot tells you about the weird magnetic deviation over the Pacific. Says it's getting worse and the 'suits' are interested.",
   TERMINAL_RESTROOM_1:
@@ -480,8 +480,7 @@ export const ACTION_LOGS: Record<string, string> = {
     "You find strange geometric graffiti scrawled on a stall door. It seems to shift when you're not looking directly at it.",
   WATCH_BOARDS_1:
     'The departure board is a cascade of green text. So many destinations. So many people leaving.',
-  WATCH_BOARDS_2:
-    "A flight to Kuala Lumpur is listed as 'INDEFINITELY DELAYED'. Your stomach churns.",
+  WATCH_BOARDS_2: "Flight 407 is listed as 'INDEFINITELY DELAYED'. Your stomach churns.",
   WATCH_BOARDS_3:
     "You watch the arrivals. A flight from a city that doesn't exist just landed at gate B12. No one gets off.",
   OFFER_ASSISTANCE_NORMAL:

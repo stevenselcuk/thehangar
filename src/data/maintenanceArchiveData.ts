@@ -39,7 +39,7 @@ export const maintenanceLogs: Record<string, { title: string; content: string[] 
 };
 
 export const partInfo: Record<string, { description: string; notes: string[] }> = {
-  '9M-MRO': {
+  N407WM: {
     description: 'B777-200ER, Last known registration.',
     notes: [
       'MAINTENANCE RECORD: [LOCKED - CLEARANCE 3 REQUIRED]',
