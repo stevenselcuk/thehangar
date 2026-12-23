@@ -15,7 +15,7 @@ import { PAGE_TITLE_FEEDS } from './data/flavor.ts';
 import { useDevMode } from './hooks/useDevMode.ts';
 
 import { useMobileNotifications } from './hooks/useMobileNotifications.ts';
-import { GameState, TabType } from './types.ts';
+import { TabType } from './types.ts';
 import { isDead } from './logic/deathConditions.ts';
 
 const AboutModal = React.lazy(() => import('./components/AboutModal.tsx'));
@@ -55,10 +55,7 @@ const LoadingFallback = () => (
 );
 
 const AppContent: React.FC = () => {
-  const [state, dispatch] = useReducer<React.Reducer<GameState, GameReducerAction>>(
-    gameReducer,
-    loadState(SAVE_KEY)
-  );
+  const [state, dispatch] = useReducer(gameReducer, loadState(SAVE_KEY));
 
   const [activeTab, setActiveTab] = useState<TabType>(() => {
     const savedTab = localStorage.getItem(`${SAVE_KEY}_tab`);
@@ -138,18 +135,7 @@ const AppContent: React.FC = () => {
       // Calculate logs
       const newLogs = generateNightShiftLogs(hoursAway, state.resources.sanity);
 
-      // Add them to state
-      newLogs.forEach((log) => {
-        // We use a custom action type here or standard existing ones.
-        // Since we have a 'ADD_LOG' reducer case usually, we can use that if we expose it or use 'ACTION' dispatch.
-        // Looking at gameReducer (I haven't seen it but App.tsx lines 51-54 use it), I'll assume I can dispatch generic actions or need to wrap it.
-        // But wait, App.tsx doesn't show 'ADD_LOG' action directly handled in the snippets I saw.
-        // It shows dispatch({ type: 'ACTION' ... }) wrapper or specific types.
-        // Let's assume there is a way to add logs.
-        // A safer bet is to use the `onAction` pattern if possible or just dispatch if I knew the reducer.
-        // Since I can't verify the reducer right now, I'll use a direct dispatch type 'ADD_LOG' which is standard in this project's Redux-like setup.
-        dispatch({ type: 'ADD_LOG', payload: log as unknown as import('./types').LogMessage }); // Using unknown casting to avoid any
-      });
+      dispatch({ type: 'APPEND_LOGS', payload: newLogs });
 
       // Notify user
       addNotification({

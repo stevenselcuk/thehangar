@@ -1,7 +1,8 @@
 import { produce } from 'immer';
 
 import { getMilestoneForLevel } from '../data/levelMilestones.ts';
-import { GameState } from '../types.ts';
+import { GameState, LogMessage } from '../types.ts';
+import { addLogToDraft } from '../services/logService.ts';
 
 // Service layer imports
 import { composeAction, composeTick, ROUTED_ACTIONS } from './reducerComposer.ts';
@@ -53,7 +54,9 @@ export type GameReducerAction =
   | { type: 'UPDATE_STATE'; payload: Partial<GameState> }
   // Import/Export Actions
   | { type: 'IMPORT_STATE'; payload: { state: GameState } }
-  | { type: 'CLEAR_NOTIFICATIONS' };
+  | { type: 'CLEAR_NOTIFICATIONS' }
+  // Logs written while the player was away (the night shift report)
+  | { type: 'APPEND_LOGS'; payload: LogMessage[] };
 
 export const gameReducer = (state: GameState, action: GameReducerAction): GameState => {
   return produce(state, (draft) => {
@@ -183,6 +186,12 @@ export const gameReducer = (state: GameState, action: GameReducerAction): GameSt
       }
       case 'UPDATE_PROFICIENCY': {
         Object.assign(draft.proficiency, action.payload);
+        break;
+      }
+      case 'APPEND_LOGS': {
+        for (const log of action.payload) {
+          addLogToDraft(draft.logs, log.text, log.type, log.timestamp);
+        }
         break;
       }
       case 'UPDATE_STATS': {
