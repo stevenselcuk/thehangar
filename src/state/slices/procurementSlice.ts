@@ -1,3 +1,4 @@
+import { blackMarketPrice } from '../../logic/reputation.ts';
 import { produce } from 'immer';
 import { addLogToDraft } from '../../services/logService.ts';
 import { Inventory, LogMessage, ProcurementState, ResourceState } from '../../types.ts';
@@ -18,7 +19,13 @@ export interface ProcurementSliceState {
 export type ProcurementAction =
   | {
       type: 'PLACE_ORDER';
-      payload: { itemId: string; itemLabel: string; cost: number; etaSeconds: number };
+      payload: {
+        itemId: string;
+        itemLabel: string;
+        cost: number;
+        etaSeconds: number;
+        isBlackMarket?: boolean;
+      };
     }
   | { type: 'CANCEL_ORDER'; payload: { orderId: string } }
   | { type: 'DELIVER_ORDER'; payload: { orderId: string } }
@@ -38,11 +45,17 @@ export const procurementReducer = produce(
 
     switch (action.type) {
       case 'PLACE_ORDER': {
-        const { itemId, itemLabel, cost, etaSeconds } = action.payload;
+        const { itemId, itemLabel, etaSeconds } = action.payload;
 
         // Black Market Check
         const isBlackMarket =
-          itemId.startsWith('black_market_') || itemLabel.includes('Untraceable');
+          action.payload.isBlackMarket === true ||
+          itemId.startsWith('black_market_') ||
+          itemLabel.includes('Untraceable');
+        // The Syndicate's price, for a player it trusts (logic/reputation.ts).
+        const cost = isBlackMarket
+          ? blackMarketPrice(action.payload.cost, draft.resources)
+          : action.payload.cost;
         if (isBlackMarket && draft.procurement.catalogueUnlockLevel < 2) {
           addLog('ACCESS DENIED: Black Market clearance required.', 'error');
           break;

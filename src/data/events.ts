@@ -16,6 +16,7 @@ import { aircraftEvents } from './aircraftEvents';
 import { srfEvents } from './srfEvents';
 
 import { photoEvents } from './photoEvents';
+import { reputationEvents } from './reputationEvents';
 import { managementEvents } from './managementEvents';
 type EventTemplates = Omit<GameEvent, 'timeLeft'>;
 
@@ -1440,6 +1441,7 @@ export const eventsData: Record<string, EventTemplates[]> = {
   ],
   story_event: [
     ...(photoEvents || []),
+    ...reputationEvents,
     ...srfEvents.filter((e) => e.type === 'story_event'),
     {
       id: 'TRUTH_PROXIMATE_REVELATION',

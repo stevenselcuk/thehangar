@@ -123,7 +123,7 @@ export const resourcesReducer = (
         // Night crew passive income (from tick processor, lines 142-150)
         if (flags.nightCrewActive) {
           const nightCrewIncome = calculateNightCrewIncome(
-            { flags, hfStats, proficiency } as GameState,
+            { flags, hfStats, proficiency, resources: draft.resources } as GameState,
             deltaSeconds
           );
           draft.resources.alclad += nightCrewIncome.alclad;

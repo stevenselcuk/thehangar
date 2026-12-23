@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { describeItem, itemsData } from '../data/items.ts';
+import { blackMarketPrice } from '../logic/reputation.ts';
 import { GameState, Inventory } from '../types.ts';
 
 interface ProcurementModalProps {
@@ -209,49 +210,53 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
 
           {activeTab === 'black_market' && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {blackMarketItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="relative group bg-red-950/20 border border-red-900/30 p-4 hover:border-red-500/50 transition-all hover:bg-red-900/10"
-                >
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="text-xs font-bold text-red-400 uppercase">{item.label}</span>
-                    <span className="text-[10px] text-red-800 font-mono">P/N: {item.pn}</span>
-                  </div>
-
-                  <p className="text-[10px] text-red-900/80 mb-4 h-8 overflow-hidden">
-                    {describeItem(item.description, resources.sanity)}
-                  </p>
-
-                  <div className="flex justify-between items-end mt-4">
-                    <div className="text-xs text-zinc-500">
-                      Cost:{' '}
-                      <span
-                        className={
-                          resources.credits >= item.cost ? 'text-amber-400' : 'text-red-500'
-                        }
-                      >
-                        {item.cost} CR
-                      </span>
+              {blackMarketItems.map((item) => {
+                const price = blackMarketPrice(item.cost ?? 0, resources);
+                return (
+                  <div
+                    key={item.id}
+                    className="relative group bg-red-950/20 border border-red-900/30 p-4 hover:border-red-500/50 transition-all hover:bg-red-900/10"
+                  >
+                    <div className="flex justify-between items-start mb-2">
+                      <span className="text-xs font-bold text-red-400 uppercase">{item.label}</span>
+                      <span className="text-[10px] text-red-800 font-mono">P/N: {item.pn}</span>
                     </div>
-                    <button
-                      onClick={() =>
-                        onAction('PLACE_ORDER', {
-                          itemId: item.id,
-                          itemLabel: item.label,
-                          cost: item.cost,
-                          etaSeconds: 120 + Math.random() * 180,
-                          isBlackMarket: true,
-                        })
-                      }
-                      disabled={resources.credits < item.cost}
-                      className="px-3 py-1.5 bg-red-900/30 border border-red-700/50 text-red-300 text-[10px] font-bold uppercase hover:bg-red-700/30 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      [ACQUIRE]
-                    </button>
+
+                    <p className="text-[10px] text-red-900/80 mb-4 h-8 overflow-hidden">
+                      {describeItem(item.description, resources.sanity)}
+                    </p>
+
+                    <div className="flex justify-between items-end mt-4">
+                      <div className="text-xs text-zinc-500">
+                        Cost:{' '}
+                        <span
+                          className={resources.credits >= price ? 'text-amber-400' : 'text-red-500'}
+                        >
+                          {price} CR
+                          {price !== item.cost && (
+                            <span className="ml-1 text-zinc-500 line-through">{item.cost}</span>
+                          )}
+                        </span>
+                      </div>
+                      <button
+                        onClick={() =>
+                          onAction('PLACE_ORDER', {
+                            itemId: item.id,
+                            itemLabel: item.label,
+                            cost: item.cost,
+                            etaSeconds: 120 + Math.random() * 180,
+                            isBlackMarket: true,
+                          })
+                        }
+                        disabled={resources.credits < price}
+                        className="px-3 py-1.5 bg-red-900/30 border border-red-700/50 text-red-300 text-[10px] font-bold uppercase hover:bg-red-700/30 disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        [ACQUIRE]
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
 
               {blackMarketItems.length === 0 && (
                 <div className="col-span-full text-center py-12 text-red-900">

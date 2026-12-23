@@ -1,3 +1,4 @@
+import { isUnionTrusted, NIGHT_CREW_UNION_SUSPICION_FACTOR } from '../logic/reputation.ts';
 import { GameState, Inventory, ResourceState } from '../types.ts';
 
 /**
@@ -195,6 +196,11 @@ export const calculateNightCrewIncome = (
     alcladGain *= 1.1;
     rivetGain *= 1.1;
     suspicionGain *= 0.85;
+  }
+
+  // A crew that trusts you covers for you.
+  if (state.resources && isUnionTrusted(state.resources)) {
+    suspicionGain *= NIGHT_CREW_UNION_SUSPICION_FACTOR;
   }
 
   return {

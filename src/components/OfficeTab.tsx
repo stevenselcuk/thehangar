@@ -1,4 +1,5 @@
 import React from 'react';
+import { isUnionTrusted } from '../logic/reputation.ts';
 import { ENDINGS } from '../data/endings.ts';
 import { getEndingAvailability } from '../logic/storyState.ts';
 import { useSound } from '../context/SoundContext.tsx';
@@ -357,6 +358,11 @@ const OfficeTab: React.FC<{
                     <p className="text-[8px] text-emerald-700 uppercase mt-1">
                       +4.0 Alclad/s | +9.0 Rivets/s
                     </p>
+                    {isUnionTrusted(state.resources) && (
+                      <p className="text-[8px] text-emerald-400 uppercase mt-1">
+                        The crew covers for you: half the suspicion
+                      </p>
+                    )}
                   </div>
                   <button
                     onClick={() => {

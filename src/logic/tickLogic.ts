@@ -1,4 +1,10 @@
 import { GAME_CONSTANTS, NOTIFICATION_DURATIONS } from '../data/constants.ts';
+import {
+  DOUBLE_DEALING_EVENT,
+  DOUBLE_DEALING_FLAG,
+  DOUBLE_DEALING_RATE,
+  isDoubleDealing,
+} from './reputation.ts';
 import { JANITOR_ARC_FINAL } from '../data/arcs.ts';
 import { eventsData } from '../data/events.ts';
 import { SYSTEM_LOGS } from '../data/flavor.ts';
@@ -183,7 +189,15 @@ export const processTick = (
     addNotification(draft, {
       id: `levelup-${draft.resources.level}`,
       title: 'LEVEL UP',
-      message: `Reached Level ${draft.resources.level}: ${currentMilestone?.name || 'Unknown'}`,
+      message: [
+        `Reached Level ${draft.resources.level}: ${currentMilestone?.name || 'Unknown'}.`,
+        currentMilestone?.unlocks.tabs?.length
+          ? `${currentMilestone.unlocks.tabs.map((t) => t.replace(/_/g, ' ')).join(', ')} unlocked.`
+          : '',
+        `+1 skill point (${draft.proficiency.skillPoints} to spend in your personnel file).`,
+      ]
+        .filter(Boolean)
+        .join(' '),
       variant: 'levelup',
       duration: NOTIFICATION_DURATIONS.DEFAULT,
     });
@@ -310,6 +324,16 @@ export const processTick = (
       Math.random() < GAME_CONSTANTS.EVENT_PROBABILITIES.SYNDICATE_ACTIVITY * (delta / 1000)
     ) {
       triggerRandomEvent('syndicate');
+    }
+
+    // A player trusted by both the Union and the Syndicate gets found out,
+    // once (logic/reputation.ts).
+    if (
+      isDoubleDealing(draft.resources) &&
+      !draft.flags.storyFlags?.[DOUBLE_DEALING_FLAG] &&
+      Math.random() < DOUBLE_DEALING_RATE * (delta / 1000)
+    ) {
+      triggerEvent('story_event', DOUBLE_DEALING_EVENT);
     }
 
     // Categories with authored content and, until now, no spawn path.
