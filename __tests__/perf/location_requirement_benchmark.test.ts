@@ -46,6 +46,8 @@ describe('Performance Benchmark: Location Requirement Check', () => {
     floppyDrive: false,
     metallicSphere: false,
     earmuffs: false,
+    pressureStandard: false,
+    referenceTransducer: false,
     hasTruckLockbox: false,
     hasHfInitial: false,
     hasHfRecurrent: false,

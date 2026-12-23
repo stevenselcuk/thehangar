@@ -684,6 +684,59 @@ describe('inventorySlice - Reducer', () => {
     });
   });
 
+  describe('calibration kit', () => {
+    const finish = (state: InventorySliceState, result: 'perfect' | 'good' | 'fail') =>
+      inventoryReducer(state, {
+        type: 'FINISH_CALIBRATION_MINIGAME',
+        payload: { toolId: 'torquemeter', result },
+      });
+    const base = () =>
+      createInventoryState({
+        calibrationMinigame: { active: true, toolId: 'torquemeter', toolLabel: 'Torque Meter' },
+        toolConditions: { torquemeter: 80 },
+      });
+
+    it('calibration gas turns a good reading into a perfect one, and is used up', () => {
+      const state = base();
+      state.resources = { ...state.resources, calibrationGas: 1 };
+      const result = finish(state, 'good');
+      expect(result.hfStats.efficiencyBoost).toBe(30000);
+      expect(result.resources.calibrationGas).toBe(0);
+    });
+
+    it('the pressure standard limits the damage of a failed calibration', () => {
+      const state = base();
+      state.inventory = { ...state.inventory, pressureStandard: true };
+      expect(finish(state, 'fail').toolConditions.torquemeter).toBe(70);
+    });
+
+    it('the reference transducer keeps the Master calm after a failure', () => {
+      const state = base();
+      state.inventory = { ...state.inventory, referenceTransducer: true };
+      expect(finish(state, 'fail').flags.toolroomMasterPissed).toBe(false);
+    });
+  });
+
+  describe('DISPENSE_CONSUMABLE kit', () => {
+    const earmuffs = { id: 'earmuffs', label: 'Earmuffs', unit: 'Set', cost: 75 };
+
+    it('earmuffs go into the kit the noise check reads', () => {
+      const state = createInventoryState();
+      state.resources = { ...state.resources, credits: 100 };
+      const result = inventoryReducer(state, { type: 'DISPENSE_CONSUMABLE', payload: earmuffs });
+      expect(result.inventory.earmuffs).toBe(true);
+      expect(result.resources.credits).toBe(25);
+    });
+
+    it('will not sell a second pair', () => {
+      const state = createInventoryState();
+      state.resources = { ...state.resources, credits: 100 };
+      state.inventory = { ...state.inventory, earmuffs: true };
+      const result = inventoryReducer(state, { type: 'DISPENSE_CONSUMABLE', payload: earmuffs });
+      expect(result.resources.credits).toBe(100);
+    });
+  });
+
   describe('ASK_MASTER_LORE', () => {
     it('should provide lore when Master is not pissed', () => {
       const state = createInventoryState({

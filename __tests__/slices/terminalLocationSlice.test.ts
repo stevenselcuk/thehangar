@@ -68,6 +68,7 @@ describe('terminalLocationSlice', () => {
         naproxen: 0,
         ketamine: 0,
         firstAidKit: 0,
+        calibrationGas: 0,
       },
       flags: {
         foundSnapon: false,

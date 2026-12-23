@@ -302,6 +302,7 @@ describe('initialState', () => {
           naproxen: 0,
           ketamine: 0,
           firstAidKit: 0,
+          calibrationGas: 0,
         },
         hfStats: {
           fatigue: 0,
@@ -367,6 +368,8 @@ describe('initialState', () => {
           floppyDrive: false,
           metallicSphere: false,
           earmuffs: false,
+          pressureStandard: false,
+          referenceTransducer: false,
           hasTruckLockbox: false,
           hasHfInitial: false,
           hasHfRecurrent: false,

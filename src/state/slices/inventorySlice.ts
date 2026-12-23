@@ -3,6 +3,7 @@ import { produce } from 'immer';
 import { getReaction } from '../../data/chemicalInteractions.ts';
 import { MASTER_ARC_LOGS, MASTER_ARC_NOTES_STAGE, MASTER_FLAGS } from '../../data/arcs.ts';
 import { ACTION_LOGS, MASTER_LORE, TOOLROOM_MASTER_DIALOUGE } from '../../data/flavor.ts';
+import { DURABLE_KIT_IDS } from '../../data/items.ts';
 import { addLogToDraft } from '../../services/logService.ts';
 import { Inventory, LogMessage, ResourceState, RotableItem } from '../../types.ts';
 
@@ -243,6 +244,19 @@ export const inventoryReducer = produce((draft: InventorySliceState, action: Inv
 
     case 'DISPENSE_CONSUMABLE': {
       const { id, label, unit, cost } = action.payload;
+      if (DURABLE_KIT_IDS.has(id)) {
+        const kit = draft.inventory as unknown as Record<string, boolean>;
+        if (kit[id]) {
+          addLog(`You already have ${label}.`, 'warning');
+        } else if (draft.resources.credits >= cost) {
+          draft.resources.credits -= cost;
+          kit[id] = true;
+          addLog(`DISPENSED: ${label}. Added to your kit.`, 'info');
+        } else {
+          addLog('CREDIT LIMIT EXCEEDED.', 'error');
+        }
+        break;
+      }
       if (draft.resources.credits >= cost) {
         draft.resources.credits -= cost;
         const currentAmount =
@@ -387,18 +401,39 @@ export const inventoryReducer = produce((draft: InventorySliceState, action: Inv
         toolLabel: null,
       };
 
-      if (result === 'perfect') {
+      // A cylinder of calibration gas turns a good reading into a perfect one.
+      let reading = result;
+      if (reading === 'good' && (draft.resources.calibrationGas || 0) > 0) {
+        draft.resources.calibrationGas -= 1;
+        addLog(
+          'You bleed the calibration gas through the line. The reading settles dead on.',
+          'info'
+        );
+        reading = 'perfect';
+      }
+
+      if (reading === 'perfect') {
         addLog(ACTION_LOGS.CALIBRATION_PERFECT, 'levelup');
         draft.toolConditions[toolId] = 100;
         draft.hfStats.efficiencyBoost = 30000;
-      } else if (result === 'good') {
+      } else if (reading === 'good') {
         addLog(ACTION_LOGS.CALIBRATION_GOOD, 'info');
         draft.toolConditions[toolId] = 100;
       } else {
         addLog(ACTION_LOGS.CALIBRATION_FAIL, 'error');
-        draft.toolConditions[toolId] = Math.max(0, draft.toolConditions[toolId] - 25);
-        draft.flags.toolroomMasterPissed = true;
-        draft.hfStats.toolroomMasterCooldown = 300000; // 5 minutes
+        // The pressure standard catches the drift early: less damage.
+        const damage = draft.inventory.pressureStandard ? 10 : 25;
+        draft.toolConditions[toolId] = Math.max(0, draft.toolConditions[toolId] - damage);
+        if (draft.inventory.referenceTransducer) {
+          // A reference reading shows the Master the tool was off before you touched it.
+          addLog(
+            "You show the Master the reference transducer's reading. He grunts. Not your fault, this time.",
+            'info'
+          );
+        } else {
+          draft.flags.toolroomMasterPissed = true;
+          draft.hfStats.toolroomMasterCooldown = 300000; // 5 minutes
+        }
       }
       break;
     }

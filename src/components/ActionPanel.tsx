@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { ENDINGS } from '../data/endings.ts';
 import { getEndingAvailability } from '../logic/storyState.ts';
 import { aircraftData } from '../data/aircraft.ts';
-import { itemsData } from '../data/items.ts';
+import { DURABLE_KIT_IDS, itemsData } from '../data/items.ts';
 import { missingToolFor, ROOKIE_TASK_LIST } from '../data/rookieTasks.ts';
 import { AircraftType, GameState, Inventory, SuitType, TabType } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
@@ -729,23 +729,28 @@ const ActionPanel: React.FC<{
                 Consumables Bin
               </h4>
               <div className="grid grid-cols-2 gap-3">
-                {itemsData.consumables.map((c) => (
-                  <div key={c.id} className="p-2 border border-emerald-900/30 bg-black/40">
-                    <div className="flex justify-between text-[9px] mb-2 uppercase">
-                      <span className="text-emerald-700">{c.label}</span>
-                      <span className="text-emerald-400">
-                        Qty: {state.resources[c.id as keyof typeof state.resources]}
-                      </span>
+                {itemsData.consumables.map((c) => {
+                  const isKit = DURABLE_KIT_IDS.has(c.id);
+                  const owned = isKit && Boolean(state.inventory[c.id as keyof Inventory]);
+                  const qty = Number(state.resources[c.id as keyof typeof state.resources] ?? 0);
+                  return (
+                    <div key={c.id} className="p-2 border border-emerald-900/30 bg-black/40">
+                      <div className="flex justify-between text-[9px] mb-2 uppercase">
+                        <span className="text-emerald-700">{c.label}</span>
+                        <span className="text-emerald-400">
+                          {isKit ? (owned ? 'OWNED' : 'NOT OWNED') : `Qty: ${qty}`}
+                        </span>
+                      </div>
+                      <ActionButton
+                        label={owned ? 'In your kit' : `Dispense (P/N: ${c.pn})`}
+                        onClick={() => onAction('DISPENSE_CONSUMABLE', { ...c })}
+                        cost={owned ? undefined : { label: 'CR', value: c.cost }}
+                        disabled={owned || state.resources.credits < (c.cost ?? 0)}
+                        className="mb-0 py-1"
+                      />
                     </div>
-                    <ActionButton
-                      label={`Dispense (P/N: ${c.pn})`}
-                      onClick={() => onAction('DISPENSE_CONSUMABLE', { ...c })}
-                      cost={{ label: 'CR', value: c.cost }}
-                      disabled={state.resources.credits < c.cost}
-                      className="mb-0 py-1"
-                    />
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

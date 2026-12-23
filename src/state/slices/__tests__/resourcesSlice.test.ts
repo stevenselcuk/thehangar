@@ -63,6 +63,7 @@ describe('resourcesSlice', () => {
     naproxen: 0,
     ketamine: 0,
     firstAidKit: 0,
+    calibrationGas: 0,
     level: 1,
   };
 

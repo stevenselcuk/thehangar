@@ -69,6 +69,7 @@ export const initialGameState: GameState = {
     naproxen: 0,
     ketamine: 0,
     firstAidKit: 0,
+    calibrationGas: 0,
   },
   inventory: {
     snaponToolbox: false,
@@ -113,6 +114,8 @@ export const initialGameState: GameState = {
     floppyDrive: false,
     metallicSphere: false,
     earmuffs: false,
+    pressureStandard: false,
+    referenceTransducer: false,
     hasTruckLockbox: false,
     hasHfInitial: false,
     hasHfRecurrent: false,

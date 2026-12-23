@@ -58,6 +58,7 @@ export interface ResourceState {
   naproxen: number;
   ketamine: number;
   firstAidKit: number;
+  calibrationGas: number;
 }
 
 export enum SuitType {
@@ -218,6 +219,8 @@ export interface Inventory {
   floppyDrive: boolean;
   metallicSphere: boolean;
   earmuffs: boolean;
+  pressureStandard: boolean;
+  referenceTransducer: boolean;
   hasTruckLockbox: boolean;
   hasHfInitial: boolean;
   hasHfRecurrent: boolean;

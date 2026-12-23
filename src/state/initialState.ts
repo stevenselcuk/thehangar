@@ -104,6 +104,7 @@ export const createInitialState = (): GameState => {
       naproxen: 0,
       ketamine: 0,
       firstAidKit: 0,
+      calibrationGas: 0,
       // New items
       hardwareBolts: 0,
       threadlocker: 0,
@@ -165,6 +166,8 @@ export const createInitialState = (): GameState => {
       floppyDrive: false,
       metallicSphere: false,
       earmuffs: false,
+      pressureStandard: false,
+      referenceTransducer: false,
       hasTruckLockbox: false,
       hasHfInitial: false,
       hasHfRecurrent: false,
@@ -418,6 +421,12 @@ export const loadState = (saveKey: string): GameState => {
       if (typeof parsed !== 'object' || parsed === null || !parsed.resources || !parsed.inventory) {
         console.warn('Saved data is corrupted or in an old format. Loading default state.');
         return defaults;
+      }
+
+      // Old saves kept earmuffs (bought from the consumables bin) as a count
+      // in resources, where nothing read them. They are worn kit.
+      if (parsed.resources?.earmuffs > 0 && parsed.inventory) {
+        parsed.inventory.earmuffs = true;
       }
 
       const sanitized = sanitizeGameState({

@@ -19,6 +19,13 @@ export interface Item {
   description: ItemDescription;
 }
 
+/**
+ * Bin items that are kit, not stock: bought once, kept in inventory as
+ * owned, never counted. The rest of the consumables bin is counted stock
+ * in resources.
+ */
+export const DURABLE_KIT_IDS = new Set(['earmuffs', 'pressureStandard', 'referenceTransducer']);
+
 export const itemsData: Record<string, Item[]> = {
   blackMarket: [
     {

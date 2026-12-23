@@ -13,6 +13,13 @@ interface DevModeContextType {
   closeDevMode: () => void;
 }
 
+/**
+ * Dev tools are on in production builds too, for now, so a deployed build
+ * can be driven for playtesting. Set back to `import.meta.env.DEV` to hide
+ * them from players again.
+ */
+export const DEV_TOOLS_ENABLED: boolean = true;
+
 const DevModeContext = createContext<DevModeContextType | undefined>(undefined);
 
 // Export context for use in hooks
@@ -34,7 +41,7 @@ export const DevModeProvider: React.FC<DevModeProviderProps> = ({ children }) =>
   };
 
   useEffect(() => {
-    if (!import.meta.env.DEV) return;
+    if (!DEV_TOOLS_ENABLED) return;
 
     // Expose dev mode activation to window object for console access
     window.enableDevMode = () => {
@@ -55,7 +62,7 @@ export const DevModeProvider: React.FC<DevModeProviderProps> = ({ children }) =>
       'color: #10b981; font-size: 16px; font-weight: bold;'
     );
     console.log(
-      '%cType window.enableDevMode() to activate developer tools or Shift + Command + P to toggle it.',
+      '%cType window.enableDevMode() to activate developer tools or Shift + Cmd/Ctrl + P to toggle it.',
       'color: #6ee7b7; font-size: 12px;'
     );
 
@@ -65,11 +72,15 @@ export const DevModeProvider: React.FC<DevModeProviderProps> = ({ children }) =>
   }, []);
 
   useEffect(() => {
-    if (!import.meta.env.DEV) return;
+    if (!DEV_TOOLS_ENABLED) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      // Check for Shift + Command + P
-      if (event.shiftKey && event.metaKey && (event.key === 'p' || event.key === 'P')) {
+      // Shift + Command + P (Mac) or Shift + Ctrl + P (Windows / Linux)
+      if (
+        event.shiftKey &&
+        (event.metaKey || event.ctrlKey) &&
+        (event.key === 'p' || event.key === 'P')
+      ) {
         event.preventDefault(); // Prevent default browser action (like print or command palette)
         setIsDevModeActive((prev) => {
           if (!prev) {

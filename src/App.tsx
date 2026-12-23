@@ -43,8 +43,9 @@ import { useNotification } from './hooks/useNotification.ts';
 import { getEndingEpilogue } from './logic/storyState.ts';
 
 import ReloadPrompt from './components/ReloadPrompt.tsx';
+import ErrorBoundary from './components/ErrorBoundary.tsx';
+import { eraseSave, pickLoadableKey, SAVE_KEY, TAB_KEY } from './services/saveService.ts';
 
-const SAVE_KEY = 'the_hangar_save__build_206';
 const WIP_WARNING_KEY = 'hasSeenWipWarning__build_206';
 
 const LoadingFallback = () => (
@@ -56,10 +57,13 @@ const LoadingFallback = () => (
 );
 
 const AppContent: React.FC = () => {
-  const [state, dispatch] = useReducer(gameReducer, loadState(SAVE_KEY));
+  const [state, dispatch] = useReducer(gameReducer, undefined, () =>
+    loadState(pickLoadableKey() ?? SAVE_KEY)
+  );
+  const [panelResets, setPanelResets] = useState(0);
 
   const [activeTab, setActiveTab] = useState<TabType>(() => {
-    const savedTab = localStorage.getItem(`${SAVE_KEY}_tab`);
+    const savedTab = localStorage.getItem(TAB_KEY);
     if (savedTab === 'APRON' || savedTab === 'LINE_MAINT') return TabType.APRON_LINE;
     if (savedTab === 'TRAINING_DEPT') return TabType.TRAINING;
     if (savedTab && Object.values(TabType).includes(savedTab as TabType))
@@ -89,7 +93,6 @@ const AppContent: React.FC = () => {
   // Custom hook for auto-saving
   useAutoSave(
     state,
-    SAVE_KEY,
     activeTab,
     () => setIsSaving(true),
     () => setIsSaving(false),
@@ -344,8 +347,7 @@ const AppContent: React.FC = () => {
 
   const handleAppReset = () => {
     isRebootingRef.current = true;
-    localStorage.removeItem(SAVE_KEY);
-    localStorage.removeItem(`${SAVE_KEY}_tab`);
+    eraseSave();
     window.location.reload();
   };
 
@@ -379,9 +381,9 @@ const AppContent: React.FC = () => {
         </p>
         <button
           onClick={() => {
+            // The shift ended: this run is over. eraseSave keeps a copy.
             isRebootingRef.current = true;
-            localStorage.removeItem(SAVE_KEY);
-            localStorage.removeItem(`${SAVE_KEY}_tab`);
+            eraseSave();
             window.location.reload();
           }}
           className="px-10 py-5 border-2 border-red-600 font-bold hover:bg-red-600 hover:text-white transition-all focus:outline-none focus:ring-4 focus:ring-red-500"
@@ -410,41 +412,51 @@ const AppContent: React.FC = () => {
       />
 
       {isAboutModalOpen && (
-        <Suspense fallback={<LoadingFallback />}>
-          <AboutModal
-            state={state}
-            onAction={onAction}
-            onClose={() => setIsAboutModalOpen(false)}
-          />
-        </Suspense>
+        <ErrorBoundary scope="panel" onClose={() => setIsAboutModalOpen(false)}>
+          <Suspense fallback={<LoadingFallback />}>
+            <AboutModal
+              state={state}
+              onAction={onAction}
+              onClose={() => setIsAboutModalOpen(false)}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
       {isIdCardOpen && (
-        <Suspense fallback={<LoadingFallback />}>
-          <PersonalIdCardModal state={state} onClose={() => setIsIdCardOpen(false)} />
-        </Suspense>
+        <ErrorBoundary scope="panel" onClose={() => setIsIdCardOpen(false)}>
+          <Suspense fallback={<LoadingFallback />}>
+            <PersonalIdCardModal state={state} onClose={() => setIsIdCardOpen(false)} />
+          </Suspense>
+        </ErrorBoundary>
       )}
       {isArchiveTerminalOpen && (
-        <Suspense fallback={<LoadingFallback />}>
-          <ArchiveTerminalModal
-            state={state}
-            onAction={onAction}
-            onClose={() => setIsArchiveTerminalOpen(false)}
-          />
-        </Suspense>
+        <ErrorBoundary scope="panel" onClose={() => setIsArchiveTerminalOpen(false)}>
+          <Suspense fallback={<LoadingFallback />}>
+            <ArchiveTerminalModal
+              state={state}
+              onAction={onAction}
+              onClose={() => setIsArchiveTerminalOpen(false)}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
       {isMaintenanceTerminalOpen && (
-        <Suspense fallback={<LoadingFallback />}>
-          <MaintenanceTerminalModal
-            state={state}
-            onAction={onAction}
-            onClose={() => setIsMaintenanceTerminalOpen(false)}
-          />
-        </Suspense>
+        <ErrorBoundary scope="panel" onClose={() => setIsMaintenanceTerminalOpen(false)}>
+          <Suspense fallback={<LoadingFallback />}>
+            <MaintenanceTerminalModal
+              state={state}
+              onAction={onAction}
+              onClose={() => setIsMaintenanceTerminalOpen(false)}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
       {isBulletinBoardOpen && (
-        <Suspense fallback={<LoadingFallback />}>
-          <BulletinBoardModal state={state} onClose={() => setIsBulletinBoardOpen(false)} />
-        </Suspense>
+        <ErrorBoundary scope="panel" onClose={() => setIsBulletinBoardOpen(false)}>
+          <Suspense fallback={<LoadingFallback />}>
+            <BulletinBoardModal state={state} onClose={() => setIsBulletinBoardOpen(false)} />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {state.calibrationMinigame.active && (
@@ -604,12 +616,18 @@ const AppContent: React.FC = () => {
         <div
           className={`w-full md:w-1/2 p-4 md:p-6 overflow-y-auto border-r border-emerald-900/20 bg-[#0d0d0d] ${mobileView === 'ACTIONS' ? 'block' : 'hidden md:block'}`}
         >
-          <ActionPanel
-            activeTab={activeTab}
-            state={state}
-            onAction={onAction}
-            onOpenBulletinBoard={() => setIsBulletinBoardOpen(true)}
-          />
+          <ErrorBoundary
+            key={`${activeTab}-${panelResets}`}
+            scope="panel"
+            onClose={() => setPanelResets((n) => n + 1)}
+          >
+            <ActionPanel
+              activeTab={activeTab}
+              state={state}
+              onAction={onAction}
+              onOpenBulletinBoard={() => setIsBulletinBoardOpen(true)}
+            />
+          </ErrorBoundary>
         </div>
         <div
           className={`w-full md:w-1/2 p-4 md:p-6 bg-[#0a0a0a] overflow-y-auto ${mobileView === 'LOGS' ? 'block' : 'hidden md:block'}`}
