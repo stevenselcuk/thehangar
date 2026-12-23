@@ -34,7 +34,14 @@ export const ASCII_ART = {
 
 export const TERMINAL_FILES: Record<
   string,
-  { type: 'text' | 'encrypted'; content: string[]; reqFlags?: string[] }
+  {
+    type: 'text' | 'encrypted';
+    content: string[];
+    /** Story flags (flags.storyFlags) that must all be set to read the file. */
+    reqStoryFlags?: string[];
+    /** Inventory items the player must hold. An encrypted file's key. */
+    reqItems?: 'foundRetiredIDCard'[];
+  }
 > = {
   'manifest_407.txt': {
     type: 'text',
@@ -64,7 +71,7 @@ export const TERMINAL_FILES: Record<
       'STATUS: ACTIVE',
       'NOTE: Keep under surveillance. Efficiency exceeds parameters.',
     ],
-    reqFlags: ['foundRetiredIDCard'],
+    reqItems: ['foundRetiredIDCard'],
   },
   'project_blue_truth.txt': {
     type: 'text',
@@ -76,7 +83,7 @@ export const TERMINAL_FILES: Record<
       'Don not trust the suits. Don not trust the voices.',
       'Trust the machine.',
     ],
-    reqFlags: ['revealedTruth'],
+    reqStoryFlags: ['revealedTruth'],
   },
   'conspiracy.log': {
     type: 'text',
@@ -99,3 +106,17 @@ export const HELP_TEXT = [
   '  whoami                - Display user info',
   '  exit                  - Close terminal',
 ];
+
+type TerminalFile = (typeof TERMINAL_FILES)[string];
+
+/**
+ * The one gate for archive files, shared by `ls` (the [LOCKED] marker) and
+ * `open` (whether the content is shown), so the two cannot disagree.
+ */
+export const isTerminalFileUnlocked = (
+  file: TerminalFile,
+  storyFlags: Record<string, boolean> | undefined,
+  inventory: { foundRetiredIDCard: boolean }
+): boolean =>
+  (file.reqStoryFlags ?? []).every((flag) => storyFlags?.[flag] === true) &&
+  (file.reqItems ?? []).every((item) => inventory[item] === true);

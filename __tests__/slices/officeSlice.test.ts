@@ -604,7 +604,7 @@ describe('officeSlice', () => {
         payload: { triggerEvent },
       } as OfficeAction);
 
-      expect(triggerEvent).toHaveBeenCalledWith('canteen_incident', 'THE_ARCHIVIST');
+      expect(triggerEvent).toHaveBeenCalledWith('eldritch_manifestation', 'THE_ARCHIVIST');
     });
 
     it('uses the normal outcomes when the player is holding together', () => {
@@ -617,7 +617,7 @@ describe('officeSlice', () => {
         payload: { triggerEvent },
       } as OfficeAction);
 
-      expect(triggerEvent).not.toHaveBeenCalledWith('canteen_incident', 'THE_ARCHIVIST');
+      expect(triggerEvent).not.toHaveBeenCalledWith('eldritch_manifestation', 'THE_ARCHIVIST');
     });
 
     it('does not summon the Archivist when suspicion is high but sanity is not low', () => {
@@ -630,7 +630,7 @@ describe('officeSlice', () => {
         payload: { triggerEvent },
       } as OfficeAction);
 
-      expect(triggerEvent).not.toHaveBeenCalledWith('canteen_incident', 'THE_ARCHIVIST');
+      expect(triggerEvent).not.toHaveBeenCalledWith('eldritch_manifestation', 'THE_ARCHIVIST');
     });
 
     it('does not summon the Archivist when sanity is low but suspicion is not high', () => {
@@ -643,7 +643,7 @@ describe('officeSlice', () => {
         payload: { triggerEvent },
       } as OfficeAction);
 
-      expect(triggerEvent).not.toHaveBeenCalledWith('canteen_incident', 'THE_ARCHIVIST');
+      expect(triggerEvent).not.toHaveBeenCalledWith('eldritch_manifestation', 'THE_ARCHIVIST');
     });
   });
 

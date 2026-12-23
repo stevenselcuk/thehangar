@@ -177,34 +177,6 @@ export const eventsData: Record<string, EventTemplates[]> = {
     },
     // NEW EVENTS
     {
-      id: 'EVENT_SUIT_OBSERVATION',
-      type: 'canteen_incident',
-      title: 'SILENT OBSERVATION',
-      description:
-        "A group of Suits enters the canteen. They don't eat. They occupy a table in the center and stare at everyone simultaneously.",
-      totalTime: 45000,
-      choices: [
-        {
-          id: 'leave',
-          label: 'Leave Immediately',
-          cost: { resource: 'focus', amount: 10 },
-          log: 'You abandon your meal and walk out. You feel their eyes on your back until you reach the hangar floor.',
-          effects: { sanity: -5, focus: -10 },
-        },
-        {
-          id: 'eat',
-          label: 'Continue Eating',
-          cost: { resource: 'sanity', amount: 15 },
-          log: 'You force yourself to finish your meal. The silence is deafening. You taste ash.',
-          effects: { sanity: -10, experience: 100 },
-        },
-      ],
-      failureOutcome: {
-        log: 'You froze. One of them approached and whispered your employee ID number before leaving.',
-        effects: { sanity: -20, suspicion: 10 },
-      },
-    },
-    {
       id: 'EVENT_EASA_AUDIT',
       type: 'audit',
       suitType: 'EASA_AUDITOR',
@@ -231,110 +203,6 @@ export const eventsData: Record<string, EventTemplates[]> = {
       failureOutcome: {
         log: "He marks you down for 'Temporal Incompetence'.",
         effects: { suspicion: 15, credits: -100 },
-      },
-    },
-    {
-      id: 'EVENT_KARDEX_GLITCH',
-      type: 'canteen_incident',
-      title: 'MEMORY LEAK',
-      description:
-        'The digital menu board glitches, replaced by a KARDEX file. It details your employment history, including your termination date... next week.',
-      totalTime: 30000,
-      choices: [
-        {
-          id: 'memorize',
-          label: 'Memorize the Reason',
-          cost: { resource: 'sanity', amount: 20 },
-          log: "Reason: 'Unauthorized interaction with the Grey'. You now know what to avoid. Maybe.",
-          effects: { experience: 400, sanity: -20 },
-        },
-        {
-          id: 'look_away',
-          label: 'Look Away',
-          cost: { resource: 'focus', amount: 5 },
-          log: 'You stare at your coffee until the glitch passes. Ignorance is bliss.',
-          effects: { sanity: 5 },
-        },
-      ],
-      failureOutcome: {
-        log: 'The screen burns the image into your retinas. You see the termination date every time you blink.',
-        effects: { sanity: -10, focus: -10 },
-      },
-    },
-    {
-      id: 'EVENT_VOID_LEAK',
-      type: 'canteen_incident',
-      title: 'REALITY LEAK',
-      description:
-        'Black, viscous oil starts dripping from the ceiling tiles onto your table. It rises instead of pooling.',
-      totalTime: 25000,
-      choices: [
-        {
-          id: 'collect',
-          label: 'Collect Sample',
-          cost: { resource: 'sanity', amount: 25 },
-          log: 'You catch a drop in a napkin. It sings a faint melody. This is valuable material.',
-          effects: { bioFilament: 1, experience: 200 },
-        },
-        {
-          id: 'move',
-          label: 'Move Table',
-          cost: { resource: 'focus', amount: 5 },
-          log: 'You move your tray. The oil eats through the table where you were sitting.',
-          effects: { focus: -5 },
-        },
-      ],
-      failureOutcome: {
-        log: 'The oil touches your uniform. It spreads, turning the fabric into glass. You have to discard the shirt.',
-        effects: { credits: -50, sanity: -10 },
-      },
-    },
-    {
-      id: 'EVENT_LOST_PASSENGER_ITEM',
-      type: 'canteen_incident',
-      title: 'LOST & FOUND',
-      description: "You find a child's backpack under a table. It's pulsating gently.",
-      totalTime: 40000,
-      choices: [
-        {
-          id: 'open',
-          label: 'Open It',
-          cost: { resource: 'sanity', amount: 20 },
-          log: 'Inside is a snow globe containing a model of the hangar. You see yourself inside, looking at the backpack.',
-          effects: { experience: 500, sanity: -30 },
-        },
-        {
-          id: 'turn_in',
-          label: 'Turn It In',
-          cost: { resource: 'focus', amount: 10 },
-          log: "You hand it to the Lost & Found. The clerk recoils. 'Not another one,' they whisper.",
-          effects: { suspicion: -5 },
-        },
-      ],
-      failureOutcome: {
-        log: 'The backpack vanishes when you look away, leaving a burn mark on the floor.',
-        effects: { sanity: -5 },
-      },
-    },
-    {
-      id: 'EVENT_RARE_POSTCARD',
-      type: 'story_event',
-      title: 'A MESSAGE FROM ELSEWHERE',
-      description:
-        "Buried at the bottom of the Lost & Found box, beneath layers of dust and forgotten gloves, you find a postcard. It depicts a place that is impossibly bright. It's addressed to you.",
-      totalTime: 0, // Instant resolution via checking it out
-      imagePath: '/images/postcard.png',
-      choices: [
-        {
-          id: 'keep',
-          label: 'Keep It',
-          log: "As you touch the card, a flood of memories that aren't yours washes over you. You understand everything. You are ready for what comes next.",
-          effects: { sanity: 100, experience: 5000 }, // XP will be overridden by custom logic
-        },
-      ],
-      failureOutcome: {
-        log: 'You lost it.',
-        effects: {},
       },
     },
     {
@@ -1120,6 +988,120 @@ export const eventsData: Record<string, EventTemplates[]> = {
     },
   ],
   eldritch_manifestation: [
+    {
+      id: 'THE_ARCHIVIST',
+      type: 'eldritch_manifestation',
+      title: 'THE ARCHIVIST',
+      description:
+        'A figure in a heavy, dust-covered coat is rifling through your filing cabinets. They move with jerky, unnatural speed.',
+      totalTime: 30000,
+      choices: [
+        {
+          id: 'confront',
+          label: 'Confront the Intruder',
+          cost: { resource: 'focus', amount: 30 },
+          log: 'You shout. The figure snaps its head 180 degrees to look at you. Its face is a flat LCD screen displaying static. It vanishes in a burst of ozone.',
+          effects: { sanity: -30, suspicion: 10 },
+          storyFlag: { key: 'metArchivist', value: true },
+        },
+        {
+          id: 'hide',
+          label: 'Hide and Watch',
+          cost: { resource: 'sanity', amount: 5 },
+          log: "You watch as it pulls a specific file, 'eats' the paper, and then dissolves into the shadows. You check the cabinet: The '[REDACTED]' file is gone.",
+          effects: { experience: 300, suspicion: -5 },
+        },
+      ],
+      failureOutcome: {
+        log: "The figure turns to you, placing a finger to where its mouth should be. 'Shhh.' You black out.",
+        effects: { sanity: -50 },
+      },
+    },
+    {
+      id: 'TIMELINE_CORRUPTION',
+      type: 'eldritch_manifestation',
+      title: 'TIMELINE CORRUPTION',
+      description:
+        "The maintenance logs on your terminal are updating themselves. They show work being completed on aircraft that haven't been manufactured yet.",
+      totalTime: 60000,
+      choices: [
+        {
+          id: 'sync',
+          label: 'Sync with Reality',
+          cost: { resource: 'focus', amount: 50 },
+          log: 'You frantically manually override the system, forcing it back to the current date. The terminal smokes, but the data is corrected.',
+          effects: { experience: 600, credits: 100 },
+        },
+        {
+          id: 'observe',
+          label: 'Study the Future',
+          cost: { resource: 'sanity', amount: 20 },
+          log: "You read the logs. You learn about the 'Great Silence' of 2030 and the new 'flesh-metal' alloys. Fascinating.",
+          effects: { experience: 1000, sanity: -40 },
+        },
+      ],
+      failureOutcome: {
+        log: 'The future data overwrites your current work. You have lost hours of progress and your memories of the last shift are... wrong.',
+        effects: { sanity: -30, experience: -200 },
+      },
+    },
+    {
+      id: 'PAYPHONE_SUIT_OBSERVATION',
+      type: 'eldritch_manifestation',
+      title: 'The Listener',
+      description:
+        'As you hold the receiver, you realize the dial tone is matching your heartbeat. Across the terminal, a Suit lowers a newspaper and looks directly at you.',
+      totalTime: 30000,
+      choices: [
+        {
+          id: 'stare',
+          label: 'Stare Back',
+          cost: { resource: 'sanity', amount: 20 },
+          log: 'You lock eyes. You hear a high-pitched whine in the earpiece until your nose bleeds. The Suit nods and vanishes behind a pillar.',
+          effects: { experience: 500, sanity: -10 },
+          storyFlag: { key: 'payphoneSuit', value: true },
+        },
+        {
+          id: 'look_away',
+          label: 'Look Away',
+          cost: { resource: 'focus', amount: 10 },
+          log: 'You drop the phone and pretend to tie your shoe. When you look up, the seat is empty.',
+          effects: { suspicion: 5 },
+        },
+      ],
+      failureOutcome: {
+        log: "You were frozen in fear. The Suit walked right up to the glass and fogged it with his breath. It said 'RUN'.",
+        effects: { sanity: -40 },
+      },
+    },
+    {
+      id: 'THE_ARCHIVIST_TIME_CLOCK',
+      type: 'eldritch_manifestation',
+      title: 'THE ARCHIVIST',
+      description:
+        'A figure made of paper and old microfiche is standing by the time clock. It wants to collect "overdue time" from you.',
+      totalTime: 50000,
+      choices: [
+        {
+          id: 'pay',
+          label: 'Give it 5 Minutes',
+          cost: { resource: 'sanity', amount: 30 },
+          log: 'You stand still for five minutes. The figure absorbs the time. You feel older.',
+          effects: { experience: 600, sanity: -10 },
+        },
+        {
+          id: 'deny',
+          label: 'Clock Out',
+          cost: { resource: 'focus', amount: 30 },
+          log: 'You punch your card. The mechanical sound shatters the figure into confetti.',
+          effects: { suspicion: 10 },
+        },
+      ],
+      failureOutcome: {
+        log: 'It took hours. Or days. You are not sure what year it is.',
+        effects: { sanity: -50, experience: -500 },
+      },
+    },
     ...(aircraftEvents.eldritch_manifestation || []),
     {
       id: 'MARSHALLING_GHOST_PLANE',
@@ -1472,11 +1454,13 @@ export const eventsData: Record<string, EventTemplates[]> = {
           label: 'Acknowledge the Truth',
           log: "You write it down in your personal log. 'They are feeding the machine.'",
           effects: { sanity: -10, experience: 1000 },
+          storyFlag: { key: 'revealedTruth', value: true },
         },
       ],
       failureOutcome: {
         log: 'You try to deny it, but the truth is already in your blood.',
         effects: { sanity: -20 },
+        storyFlag: { key: 'revealedTruth', value: true },
       },
     },
     {
@@ -1511,6 +1495,117 @@ export const eventsData: Record<string, EventTemplates[]> = {
     },
   ],
   canteen_incident: [
+    {
+      id: 'EVENT_SUIT_OBSERVATION',
+      type: 'canteen_incident',
+      title: 'SILENT OBSERVATION',
+      description:
+        "A group of Suits enters the canteen. They don't eat. They occupy a table in the center and stare at everyone simultaneously.",
+      totalTime: 45000,
+      choices: [
+        {
+          id: 'leave',
+          label: 'Leave Immediately',
+          cost: { resource: 'focus', amount: 10 },
+          log: 'You abandon your meal and walk out. You feel their eyes on your back until you reach the hangar floor.',
+          effects: { sanity: -5, focus: -10 },
+        },
+        {
+          id: 'eat',
+          label: 'Continue Eating',
+          cost: { resource: 'sanity', amount: 15 },
+          log: 'You force yourself to finish your meal. The silence is deafening. You taste ash.',
+          effects: { sanity: -10, experience: 100 },
+        },
+      ],
+      failureOutcome: {
+        log: 'You froze. One of them approached and whispered your employee ID number before leaving.',
+        effects: { sanity: -20, suspicion: 10 },
+      },
+    },
+    {
+      id: 'EVENT_KARDEX_GLITCH',
+      type: 'canteen_incident',
+      title: 'MEMORY LEAK',
+      description:
+        'The digital menu board glitches, replaced by a KARDEX file. It details your employment history, including your termination date... next week.',
+      totalTime: 30000,
+      choices: [
+        {
+          id: 'memorize',
+          label: 'Memorize the Reason',
+          cost: { resource: 'sanity', amount: 20 },
+          log: "Reason: 'Unauthorized interaction with the Grey'. You now know what to avoid. Maybe.",
+          effects: { experience: 400, sanity: -20 },
+        },
+        {
+          id: 'look_away',
+          label: 'Look Away',
+          cost: { resource: 'focus', amount: 5 },
+          log: 'You stare at your coffee until the glitch passes. Ignorance is bliss.',
+          effects: { sanity: 5 },
+        },
+      ],
+      failureOutcome: {
+        log: 'The screen burns the image into your retinas. You see the termination date every time you blink.',
+        effects: { sanity: -10, focus: -10 },
+      },
+    },
+    {
+      id: 'EVENT_VOID_LEAK',
+      type: 'canteen_incident',
+      title: 'REALITY LEAK',
+      description:
+        'Black, viscous oil starts dripping from the ceiling tiles onto your table. It rises instead of pooling.',
+      totalTime: 25000,
+      choices: [
+        {
+          id: 'collect',
+          label: 'Collect Sample',
+          cost: { resource: 'sanity', amount: 25 },
+          log: 'You catch a drop in a napkin. It sings a faint melody. This is valuable material.',
+          effects: { bioFilament: 1, experience: 200 },
+        },
+        {
+          id: 'move',
+          label: 'Move Table',
+          cost: { resource: 'focus', amount: 5 },
+          log: 'You move your tray. The oil eats through the table where you were sitting.',
+          effects: { focus: -5 },
+        },
+      ],
+      failureOutcome: {
+        log: 'The oil touches your uniform. It spreads, turning the fabric into glass. You have to discard the shirt.',
+        effects: { credits: -50, sanity: -10 },
+      },
+    },
+    {
+      id: 'EVENT_LOST_PASSENGER_ITEM',
+      type: 'canteen_incident',
+      title: 'LOST & FOUND',
+      description: "You find a child's backpack under a table. It's pulsating gently.",
+      totalTime: 40000,
+      choices: [
+        {
+          id: 'open',
+          label: 'Open It',
+          cost: { resource: 'sanity', amount: 20 },
+          log: 'Inside is a snow globe containing a model of the hangar. You see yourself inside, looking at the backpack.',
+          effects: { experience: 500, sanity: -30 },
+        },
+        {
+          id: 'turn_in',
+          label: 'Turn It In',
+          cost: { resource: 'focus', amount: 10 },
+          log: "You hand it to the Lost & Found. The clerk recoils. 'Not another one,' they whisper.",
+          effects: { suspicion: -5 },
+        },
+      ],
+      failureOutcome: {
+        log: 'The backpack vanishes when you look away, leaving a burn mark on the floor.',
+        effects: { sanity: -5 },
+      },
+    },
     {
       id: 'CANTEEN_SUITS_LUNCH',
       type: 'canteen_incident',
@@ -1620,120 +1715,6 @@ export const eventsData: Record<string, EventTemplates[]> = {
         effects: { credits: -100, suspicion: 30 },
       },
     },
-    {
-      id: 'THE_ARCHIVIST',
-      type: 'eldritch_manifestation',
-      title: 'THE ARCHIVIST',
-      description:
-        'A figure in a heavy, dust-covered coat is rifling through your filing cabinets. They move with jerky, unnatural speed.',
-      totalTime: 30000,
-      choices: [
-        {
-          id: 'confront',
-          label: 'Confront the Intruder',
-          cost: { resource: 'focus', amount: 30 },
-          log: 'You shout. The figure snaps its head 180 degrees to look at you. Its face is a flat LCD screen displaying static. It vanishes in a burst of ozone.',
-          effects: { sanity: -30, suspicion: 10 },
-          storyFlag: { key: 'metArchivist', value: true },
-        },
-        {
-          id: 'hide',
-          label: 'Hide and Watch',
-          cost: { resource: 'sanity', amount: 5 },
-          log: "You watch as it pulls a specific file, 'eats' the paper, and then dissolves into the shadows. You check the cabinet: The '[REDACTED]' file is gone.",
-          effects: { experience: 300, suspicion: -5 },
-        },
-      ],
-      failureOutcome: {
-        log: "The figure turns to you, placing a finger to where its mouth should be. 'Shhh.' You black out.",
-        effects: { sanity: -50 },
-      },
-    },
-    {
-      id: 'TIMELINE_CORRUPTION',
-      type: 'eldritch_manifestation',
-      title: 'TIMELINE CORRUPTION',
-      description:
-        "The maintenance logs on your terminal are updating themselves. They show work being completed on aircraft that haven't been manufactured yet.",
-      totalTime: 60000,
-      choices: [
-        {
-          id: 'sync',
-          label: 'Sync with Reality',
-          cost: { resource: 'focus', amount: 50 },
-          log: 'You frantically manually override the system, forcing it back to the current date. The terminal smokes, but the data is corrected.',
-          effects: { experience: 600, credits: 100 },
-        },
-        {
-          id: 'observe',
-          label: 'Study the Future',
-          cost: { resource: 'sanity', amount: 20 },
-          log: "You read the logs. You learn about the 'Great Silence' of 2030 and the new 'flesh-metal' alloys. Fascinating.",
-          effects: { experience: 1000, sanity: -40 },
-        },
-      ],
-      failureOutcome: {
-        log: 'The future data overwrites your current work. You have lost hours of progress and your memories of the last shift are... wrong.',
-        effects: { sanity: -30, experience: -200 },
-      },
-    },
-    {
-      id: 'PAYPHONE_SUIT_OBSERVATION',
-      type: 'eldritch_manifestation',
-      title: 'The Listener',
-      description:
-        'As you hold the receiver, you realize the dial tone is matching your heartbeat. Across the terminal, a Suit lowers a newspaper and looks directly at you.',
-      totalTime: 30000,
-      choices: [
-        {
-          id: 'stare',
-          label: 'Stare Back',
-          cost: { resource: 'sanity', amount: 20 },
-          log: 'You lock eyes. You hear a high-pitched whine in the earpiece until your nose bleeds. The Suit nods and vanishes behind a pillar.',
-          effects: { experience: 500, sanity: -10 },
-          storyFlag: { key: 'payphoneSuit', value: true },
-        },
-        {
-          id: 'look_away',
-          label: 'Look Away',
-          cost: { resource: 'focus', amount: 10 },
-          log: 'You drop the phone and pretend to tie your shoe. When you look up, the seat is empty.',
-          effects: { suspicion: 5 },
-        },
-      ],
-      failureOutcome: {
-        log: "You were frozen in fear. The Suit walked right up to the glass and fogged it with his breath. It said 'RUN'.",
-        effects: { sanity: -40 },
-      },
-    },
-    {
-      id: 'THE_ARCHIVIST_TIME_CLOCK',
-      type: 'eldritch_manifestation',
-      title: 'THE ARCHIVIST',
-      description:
-        'A figure made of paper and old microfiche is standing by the time clock. It wants to collect "overdue time" from you.',
-      totalTime: 50000,
-      choices: [
-        {
-          id: 'pay',
-          label: 'Give it 5 Minutes',
-          cost: { resource: 'sanity', amount: 30 },
-          log: 'You stand still for five minutes. The figure absorbs the time. You feel older.',
-          effects: { experience: 600, sanity: -10 },
-        },
-        {
-          id: 'deny',
-          label: 'Clock Out',
-          cost: { resource: 'focus', amount: 30 },
-          log: 'You punch your card. The mechanical sound shatters the figure into confetti.',
-          effects: { suspicion: 10 },
-        },
-      ],
-      failureOutcome: {
-        log: 'It took hours. Or days. You are not sure what year it is.',
-        effects: { sanity: -50, experience: -500 },
-      },
-    },
   ],
 
   component_failure: [
@@ -1759,28 +1740,5 @@ export const eventsData: Record<string, EventTemplates[]> = {
   ],
   syndicate: syndicateEvents,
   union: unionEvents,
-  story: [
-    {
-      id: 'EVENT_RARE_POSTCARD',
-      type: 'story_event',
-      title: 'A MESSAGE FROM ELSEWHERE',
-      description:
-        "Buried at the bottom of the Lost & Found box, beneath layers of dust and forgotten gloves, you find a postcard. It depicts a place that is impossibly bright. It's addressed to you.",
-      totalTime: 0,
-      imagePath: '/images/postcard.png',
-      choices: [
-        {
-          id: 'keep',
-          label: 'Keep It',
-          log: "As you touch the card, a flood of memories that aren't yours washes over you. You understand everything. You are ready for what comes next.",
-          effects: { sanity: 100, experience: 5000 },
-        },
-      ],
-      failureOutcome: {
-        log: 'You lost it.',
-        effects: {},
-      },
-    },
-  ],
   management: [...managementEvents],
 };

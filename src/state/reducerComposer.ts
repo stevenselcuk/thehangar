@@ -614,7 +614,8 @@ const routeAction = (state: GameState, action: ReducerAction): GameState => {
         },
         logs: draft.logs,
         activeAircraft: draft.activeAircraft,
-        flags: draft.flags, // Added
+        flags: draft.flags,
+        inventory: { foundRetiredIDCard: draft.inventory.foundRetiredIDCard },
       };
 
       const terminalAction =

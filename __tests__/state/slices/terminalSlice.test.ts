@@ -37,7 +37,14 @@ describe('terminalSlice', () => {
     logs: [],
     activeAircraft: null,
     flags: createInitialState().flags,
+    inventory: { foundRetiredIDCard: false },
   });
+
+  const run = (state: TerminalSliceState, command: string) =>
+    terminalReducer(state, {
+      type: 'ARCHIVE_COMMAND',
+      payload: { command, triggerEvent: vi.fn() },
+    });
 
   describe('ARCHIVE_COMMAND', () => {
     describe('help command', () => {
@@ -280,6 +287,49 @@ describe('terminalSlice', () => {
           'ERR: Missing argument. Usage: access <archive_id>'
         );
         expect(result.resources.suspicion).toBe(10);
+      });
+    });
+
+    describe('file gates', () => {
+      const listingLine = (state: TerminalSliceState, file: string) =>
+        run(state, 'ls').archiveTerminal.output.find((l) => l.startsWith(file));
+
+      it('lists personnel_log.db as locked until the retired ID card is found', () => {
+        expect(listingLine(createBaseState(), 'personnel_log.db')).toContain('[LOCKED]');
+
+        const withCard = createBaseState();
+        withCard.inventory.foundRetiredIDCard = true;
+        expect(listingLine(withCard, 'personnel_log.db')).not.toContain('[LOCKED]');
+      });
+
+      it('refuses personnel_log.db without the card', () => {
+        const result = run(createBaseState(), 'open personnel_log.db');
+        expect(result.archiveTerminal.output).toContain('ERR: FILE ENCRYPTED. KEYCARD REQUIRED.');
+        expect(result.archiveTerminal.output).not.toContain('USER: YOU');
+      });
+
+      it('decrypts personnel_log.db with the retired ID card', () => {
+        const state = createBaseState();
+        state.inventory.foundRetiredIDCard = true;
+        const result = run(state, 'open personnel_log.db');
+        expect(result.archiveTerminal.output).toContain('USER: YOU');
+      });
+
+      it('refuses project_blue_truth.txt before the truth is revealed, at no cost', () => {
+        const state = createBaseState();
+        const result = run(state, 'open project_blue_truth.txt');
+        expect(result.archiveTerminal.output).toContain('ERR: ACCESS DENIED.');
+        expect(result.archiveTerminal.output).not.toContain('PROJECT BLUE TRUTH');
+        expect(result.resources.sanity).toBe(state.resources.sanity);
+      });
+
+      it('opens project_blue_truth.txt once revealedTruth is set', () => {
+        const state = createBaseState();
+        state.flags = { ...state.flags, storyFlags: { revealedTruth: true } };
+        expect(listingLine({ ...state }, 'project_blue_truth.txt')).not.toContain('[LOCKED]');
+        const result = run(state, 'open project_blue_truth.txt');
+        expect(result.archiveTerminal.output).toContain('PROJECT BLUE TRUTH');
+        expect(result.resources.sanity).toBe(state.resources.sanity - 5);
       });
     });
 

@@ -270,7 +270,7 @@ export const officeReducer = (state: OfficeSliceState, action: OfficeAction): Of
           const incidentRoll = Math.random();
           if (incidentRoll < 0.5 && action.payload?.triggerEvent) {
             addLog('A suit-clad figure watches you from the shadows.', 'warning');
-            action.payload.triggerEvent('audit', 'EVENT_SUIT_OBSERVATION');
+            action.payload.triggerEvent('canteen_incident', 'EVENT_SUIT_OBSERVATION');
           } else if (action.payload?.triggerEvent) {
             addLog('You wake up to an urgent notification.', 'warning');
             action.payload.triggerEvent('audit', 'AUDIT_INTERNAL');
@@ -300,7 +300,7 @@ export const officeReducer = (state: OfficeSliceState, action: OfficeAction): Of
 
       case 'REVIEW_SURVEILLANCE_LOGS': {
         // Ported from the retired actionProcessor.ts:437-440. Category
-        // corrected: THE_ARCHIVIST lives in the canteen_incident pool.
+        // corrected: THE_ARCHIVIST lives in the eldritch_manifestation pool.
         if (
           draft.resources.suspicion > 75 &&
           draft.resources.sanity < 40 &&
@@ -308,7 +308,7 @@ export const officeReducer = (state: OfficeSliceState, action: OfficeAction): Of
         ) {
           draft.resources.suspicion = Math.min(100, draft.resources.suspicion + 15);
           addLog('The playback shows a figure cataloguing the shelves. It looks up.', 'vibration');
-          action.payload.triggerEvent('canteen_incident', 'THE_ARCHIVIST');
+          action.payload.triggerEvent('eldritch_manifestation', 'THE_ARCHIVIST');
           break;
         }
 

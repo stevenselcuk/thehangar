@@ -549,6 +549,23 @@ describe('eventsSlice', () => {
 
       expect(next.flags.storyFlags.acceptedTheOffer).toBe(true);
     });
+
+    it('reveals the truth at level 36 whichever way the player answers', () => {
+      const truth = eventsData.story_event.find((e) => e.id === 'TRUTH_PROXIMATE_REVELATION');
+      expect(truth).toBeDefined();
+
+      const state = createMinimalGameState();
+      state.flags.storyFlags = {};
+      state.activeEvent = { ...truth!, timeLeft: 10000, totalTime: 10000 };
+      const next = eventsReducer(state as unknown as EventsSliceState, {
+        type: 'RESOLVE_EVENT',
+        payload: { choiceId: truth!.choices![0].id },
+      });
+      expect(next.flags.storyFlags.revealedTruth).toBe(true);
+
+      // Denial still leaves the truth in the player's blood.
+      expect(truth!.failureOutcome.storyFlag).toEqual({ key: 'revealedTruth', value: true });
+    });
   });
 
   describe('event chaining', () => {

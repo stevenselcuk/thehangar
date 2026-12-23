@@ -2,7 +2,7 @@ import { produce } from 'immer';
 import { aircraftData } from '../../data/aircraft.ts';
 import { employeeFiles, redactedArchives } from '../../data/archiveData.ts';
 import { maintenanceLogs, partInfo } from '../../data/maintenanceArchiveData.ts';
-import { HELP_TEXT, TERMINAL_FILES } from '../../data/terminalContent.ts';
+import { HELP_TEXT, isTerminalFileUnlocked, TERMINAL_FILES } from '../../data/terminalContent.ts';
 import { addLogToDraft } from '../../services/logService.ts';
 import {
   ActiveAircraft,
@@ -35,6 +35,7 @@ export interface TerminalSliceState {
   logs: Array<LogMessage>;
   activeAircraft: ActiveAircraft | null;
   flags: GameFlags;
+  inventory: { foundRetiredIDCard: boolean };
 }
 
 type TerminalAction =
@@ -94,9 +95,11 @@ export const terminalReducer = (
               '------------------',
               ...Object.keys(TERMINAL_FILES).map((f) => {
                 const file = TERMINAL_FILES[f];
-                const isLocked =
-                  file.reqFlags &&
-                  !file.reqFlags.every((flag) => draft.flags?.[flag as keyof GameFlags]);
+                const isLocked = !isTerminalFileUnlocked(
+                  file,
+                  draft.flags?.storyFlags,
+                  draft.inventory
+                );
                 return `${f.padEnd(20)} ${file.type.toUpperCase()} ${isLocked ? '[LOCKED]' : ''}`;
               }),
               '------------------'
@@ -119,33 +122,27 @@ export const terminalReducer = (
             }
             const file = TERMINAL_FILES[filename];
 
-            // Check flags (Assuming GameState flags are accessible via reducerComposer mapping?)
-            // reducerComposer maps: `resources: { ... }`. It does NOT map generic `flags`.
-            // Wait, reducerComposer implementation for terminal does NOT pass `flags`!
-            // It passes `resources`, `hfStats`, `logs`, `activeAircraft`.
-            // It maps `suspicion` etc.
-
-            // I need to update `reducerComposer.ts` to pass `flags` to terminalReducer if I want to check flags!
-            // For now, I'll comment out flag check or default unlocked.
-            // Actually, `personnel_log.db` requires `foundRetiredIDCard`.
-
-            // Flag-based file access check is handled by reducerComposer.ts
-            // which passes the full state context when needed.
-
-            if (file.type === 'encrypted') {
-              draft.archiveTerminal.output.push('ERR: FILE ENCRYPTED. KEYCARD REQUIRED.');
-            } else {
+            if (!isTerminalFileUnlocked(file, draft.flags?.storyFlags, draft.inventory)) {
               draft.archiveTerminal.output.push(
-                '---------------------------------',
-                `OPENING ${filename}...`,
-                '---------------------------------',
-                ...file.content,
-                '---------------------------------'
+                file.type === 'encrypted'
+                  ? 'ERR: FILE ENCRYPTED. KEYCARD REQUIRED.'
+                  : 'ERR: ACCESS DENIED.'
               );
-              if (filename === 'project_blue_truth.txt') {
-                draft.resources.sanity -= 5;
-                draft.resources.suspicion += 5;
-              }
+              break;
+            }
+
+            draft.archiveTerminal.output.push(
+              '---------------------------------',
+              file.type === 'encrypted'
+                ? `DECRYPTING ${filename} WITH RETIRED ID...`
+                : `OPENING ${filename}...`,
+              '---------------------------------',
+              ...file.content,
+              '---------------------------------'
+            );
+            if (filename === 'project_blue_truth.txt') {
+              draft.resources.sanity -= 5;
+              draft.resources.suspicion = Math.min(100, draft.resources.suspicion + 5);
             }
             break;
           }

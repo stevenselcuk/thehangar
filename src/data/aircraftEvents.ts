@@ -1152,7 +1152,7 @@ export const aircraftEvents: Record<string, EventTemplate[]> = {
       },
     },
     {
-      id: 'AUDIT_SUITS',
+      id: 'AUDIT_FEDERAL_DEVICE_SEIZURE',
       type: 'audit',
       suitType: SuitType.FEDERAL,
       title: 'FEDERAL INSPECTION - DEVICE REMOVAL',
