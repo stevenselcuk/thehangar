@@ -750,6 +750,7 @@ const routeAction = (state: GameState, action: ReducerAction): GameState => {
       draft.logs = updated.logs;
       draft.journal = updated.journal;
       draft.eventTimestamps = updated.eventTimestamps;
+      draft.rotables = updated.rotables;
     });
   }
 
@@ -847,6 +848,7 @@ const routeAction = (state: GameState, action: ReducerAction): GameState => {
       draft.personalInventory = updated.personalInventory;
       draft.flags = updated.flags as typeof draft.flags;
       draft.activeScenario = updated.activeScenario; // Map back
+      draft.rotables = updated.rotables;
     });
   }
 

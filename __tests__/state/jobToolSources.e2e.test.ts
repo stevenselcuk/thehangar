@@ -192,10 +192,11 @@ describe('IDG Swap resolves its rotable line against state.rotables', () => {
     expect(next.stats.jobsCompleted).toBe(1);
   });
 
-  it('leaves the rotable on the shelf and writes it no toolConditions entry', () => {
+  it('fits the rotable (it leaves the shelf) and writes it no toolConditions entry', () => {
     const next = composeAction(withIdg([idgRotable()]), { type: 'COMPLETE_JOB' });
 
-    expect(next.rotables).toHaveLength(1);
+    // The IDG is the part being swapped in, so one IDG closes one card.
+    expect(next.rotables).toHaveLength(0);
     // A toolConditions row for a rotable is exactly the second source of
     // truth the rotable lookup exists to avoid.
     expect(next.toolConditions.idg).toBeUndefined();

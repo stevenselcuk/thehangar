@@ -675,14 +675,28 @@ const ActionPanel: React.FC<{
                             S/N {r.sn} // {Math.round(r.condition)}%
                           </span>
                         </span>
-                        <ActionButton
-                          actionId="HARVEST_ROTABLE"
-                          label="Scrap for Titanium"
-                          onClick={() => onAction('HARVEST_ROTABLE', { rotableId: r.id })}
-                          cost={{ label: 'FOCUS', value: 30 }}
-                          disabled={state.resources.focus < 30}
-                          className="mb-0 py-1 w-auto"
-                        />
+                        <div className="flex gap-2">
+                          {state.activeAircraft && (
+                            <ActionButton
+                              actionId="INSTALL_ROTABLE"
+                              label="Fit to Aircraft"
+                              onClick={() => onAction('INSTALL_ROTABLE', { rotableId: r.id })}
+                              cost={{ label: 'FOCUS', value: 15 }}
+                              disabled={
+                                state.resources.focus < 15 || r.isRedTagged || r.condition <= 0
+                              }
+                              className="mb-0 py-1 w-auto"
+                            />
+                          )}
+                          <ActionButton
+                            actionId="HARVEST_ROTABLE"
+                            label="Scrap for Titanium"
+                            onClick={() => onAction('HARVEST_ROTABLE', { rotableId: r.id })}
+                            cost={{ label: 'FOCUS', value: 30 }}
+                            disabled={state.resources.focus < 30}
+                            className="mb-0 py-1 w-auto"
+                          />
+                        </div>
                       </div>
                     ))}
                 </div>

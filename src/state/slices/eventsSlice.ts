@@ -3,7 +3,11 @@ import { anomaliesData } from '../../data/anomalies.ts';
 import { eventsData } from '../../data/events.ts';
 import { ACTION_LOGS, EVENT_RESOLUTION_TEMPLATES, SYSTEM_LOGS } from '../../data/flavor.ts';
 import { selectJobPool } from '../../data/jobs.ts';
-import { hasServiceableRotable, isRotableRequirement } from '../../logic/rotableIdentity.ts';
+import {
+  hasServiceableRotable,
+  isRotableRequirement,
+  findServiceableRotableIndex,
+} from '../../logic/rotableIdentity.ts';
 import { hasSkill } from '../../services/CostCalculator.ts';
 import { applySignoffReward } from '../../services/RewardCalculator.ts';
 import { canSpawnEventCategory } from '../../services/LevelManager.ts';
@@ -314,6 +318,19 @@ export const eventsReducer = produce((draft: EventsSliceState, action: EventsAct
           const resourceKey = key as keyof GameState['resources'];
           draft.resources[resourceKey] -= reqValue;
         }
+      }
+
+      // A rotable named on the card is the part being fitted: it leaves the
+      // shelf with the aircraft.
+      for (const toolId of requiredTools) {
+        if (!isRotableRequirement(toolId)) continue;
+        const index = findServiceableRotableIndex(draft.rotables, toolId);
+        if (index === -1) continue;
+        const [fitted] = draft.rotables.splice(index, 1);
+        addLog(
+          `${fitted.label} (S/N ${fitted.sn}) fitted and signed for. It leaves with the aircraft.`,
+          'info'
+        );
       }
 
       // Degrade tool conditions

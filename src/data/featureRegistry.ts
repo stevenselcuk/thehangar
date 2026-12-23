@@ -114,6 +114,8 @@ export const ACTION_FEATURES: Record<string, FeatureDefinition> = {
   DEEP_CLEAN_VENTS: { id: 'DEEP_CLEAN_VENTS', type: 'action', requiredLevel: 4 },
   INSTALL_RIVETS: { id: 'INSTALL_RIVETS', type: 'action', requiredLevel: 4 },
   HARVEST_ROTABLE: { id: 'HARVEST_ROTABLE', type: 'action', requiredLevel: 4 },
+  INSTALL_ROTABLE: { id: 'INSTALL_ROTABLE', type: 'action', requiredLevel: 4 },
+  REMOVE_ROTABLE: { id: 'REMOVE_ROTABLE', type: 'action', requiredLevel: 4 },
 
   // Level 0 - F.O.D. is there from the first shift: tuna is on sale from
   // level 0, so feeding him has to be too.

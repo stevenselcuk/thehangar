@@ -86,6 +86,8 @@ export interface RotableItem {
   sn: string;
   condition: number;
   isInstalled: boolean;
+  /** The aircraft type it is fitted to while isInstalled. */
+  installedOn?: string;
   isUntraceable: boolean;
   isRedTagged?: boolean;
   // Provenance

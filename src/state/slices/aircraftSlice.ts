@@ -2,6 +2,7 @@ import { produce } from 'immer';
 import { AIRFRAME_CHECK_TASKS, aircraftData } from '../../data/aircraft.ts';
 import { aircraftScenarios } from '../../data/aircraftScenarios.ts'; // Added import
 import { ACTION_LOGS } from '../../data/flavor.ts';
+import { checkComponentSynergy } from '../../logic/componentLogic.ts';
 import { addLogToDraft } from '../../services/logService.ts';
 import { ActiveAircraft, AircraftType, ChemicalProcess, GameState } from '../../types.ts';
 
@@ -59,6 +60,14 @@ export type AircraftAction =
       payload: { rotableId: string; triggerEvent?: (type: string, id?: string) => void };
     }
   | {
+      type: 'INSTALL_ROTABLE';
+      payload: { rotableId: string };
+    }
+  | {
+      type: 'REMOVE_ROTABLE';
+      payload: { rotableId: string };
+    }
+  | {
       type: 'DOWNLOAD_DATA';
       payload: { type: 'FDR' | 'AIMS'; triggerEvent?: (type: string, id?: string) => void };
     }
@@ -66,6 +75,35 @@ export type AircraftAction =
       type: 'ANALYZE_DATA';
       payload: { triggerEvent?: (type: string, id?: string) => void };
     };
+
+// ==================== HELPERS ====================
+
+export const ROTABLE_INSTALL_FOCUS = 15;
+export const ROTABLE_INSTALL_XP = 150;
+/** Fitting a part with no paperwork to a live aircraft is noticed. */
+export const UNTRACEABLE_INSTALL_SUSPICION = 8;
+
+/**
+ * Release the aircraft on the stand. Parts fitted to it go with it: they
+ * are its parts now, not the shelf's.
+ */
+export const releaseActiveAircraft = (
+  draft: AircraftSliceState,
+  addLog: (text: string, type?: 'info' | 'story' | 'vibration') => void
+) => {
+  const tail = draft.activeAircraft?.id;
+  draft.activeAircraft = null;
+  if (!tail || !draft.rotables) return;
+  const leaving = draft.rotables.filter((r) => r.isInstalled && r.installedOn === tail);
+  if (leaving.length === 0) return;
+  draft.rotables = draft.rotables.filter((r) => !(r.isInstalled && r.installedOn === tail));
+  for (const r of leaving) {
+    addLog(
+      `${r.label} (S/N ${r.sn}) leaves with the aircraft. It is not your part any more.`,
+      'info'
+    );
+  }
+};
 
 // ==================== REDUCER ====================
 
@@ -217,7 +255,7 @@ export const aircraftReducer = (
                 triggerEvent(eventChoice.type, eventChoice.id);
               }
             }
-            draft.activeAircraft = null; // Task finishes if NO scenario
+            releaseActiveAircraft(draft, addLog); // Task finishes if NO scenario
             addLog(
               `Task complete. The ${aircraft.name} is released. Report back for your next assignment.`,
               'story'
@@ -268,7 +306,7 @@ export const aircraftReducer = (
         if (draft.activeAircraft) {
           // Assuming scenario happened during task, task is now effectively done or interrupted.
           // Let's release the aircraft.
-          draft.activeAircraft = null;
+          releaseActiveAircraft(draft, addLog);
           addLog('With the situation handled, you clear the aircraft for release.', 'info');
         }
         break;
@@ -545,6 +583,70 @@ export const aircraftReducer = (
             addLog('This component already has valid paperwork.', 'info');
           }
         }
+        break;
+      }
+
+      case 'INSTALL_ROTABLE': {
+        const aircraft = draft.activeAircraft;
+        const rotable = draft.rotables?.find((r) => r.id === action.payload.rotableId);
+        if (!rotable) break;
+        if (!aircraft) {
+          addLog('There is no aircraft on the stand to fit it to.', 'warning');
+          break;
+        }
+        if (rotable.isInstalled) break;
+        if (rotable.isRedTagged || rotable.condition <= 0) {
+          addLog(`The ${rotable.label} is tagged unserviceable. It stays on the shelf.`, 'warning');
+          break;
+        }
+        if (draft.resources.focus < ROTABLE_INSTALL_FOCUS) {
+          addLog('You are too tired to fit a component safely.', 'warning');
+          break;
+        }
+
+        draft.resources.focus -= ROTABLE_INSTALL_FOCUS;
+        draft.resources.experience += ROTABLE_INSTALL_XP;
+        rotable.isInstalled = true;
+        rotable.installedOn = aircraft.id;
+        rotable.history.push({
+          date: Date.now(),
+          event: 'INSTALLED',
+          description: `Fitted to ${aircraft.id}.`,
+        });
+        addLog(
+          `${rotable.label} (S/N ${rotable.sn}) fitted, torqued and lockwired. Function check good.`,
+          'info'
+        );
+
+        if (rotable.isUntraceable) {
+          draft.resources.suspicion += UNTRACEABLE_INSTALL_SUSPICION;
+          addLog(
+            'The tech log asks for the Form 1. There is no Form 1. You write the serial number in anyway.',
+            'warning'
+          );
+        }
+
+        const fitted = draft.rotables.filter((r) => r.isInstalled && r.installedOn === aircraft.id);
+        const synergy = checkComponentSynergy(fitted);
+        if (synergy) {
+          addLog(synergy.logMessage, 'vibration');
+          if (synergy.sanityDrain) draft.resources.sanity -= synergy.sanityDrain;
+          if (synergy.suspicionIncrease) draft.resources.suspicion += synergy.suspicionIncrease;
+        }
+        break;
+      }
+
+      case 'REMOVE_ROTABLE': {
+        const rotable = draft.rotables?.find((r) => r.id === action.payload.rotableId);
+        if (!rotable?.isInstalled) break;
+        rotable.isInstalled = false;
+        rotable.installedOn = undefined;
+        rotable.history.push({
+          date: Date.now(),
+          event: 'REMOVED',
+          description: 'Removed and returned to the shelf.',
+        });
+        addLog(`${rotable.label} removed, capped and put back on the shelf.`, 'info');
         break;
       }
 

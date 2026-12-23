@@ -64,7 +64,16 @@ export const isRotableOfType = (rotable: RotableItem, templateId: string): boole
  * bar isToolServiceable holds tools to.
  */
 export const hasServiceableRotable = (rotables: RotableItem[], templateId: string): boolean =>
-  (rotables || []).some((r) => isRotableOfType(r, templateId) && r.condition > 0 && !r.isRedTagged);
+  findServiceableRotableIndex(rotables, templateId) !== -1;
+
+/**
+ * Where the serviceable, unfitted rotable of this type sits on the shelf,
+ * or -1. A part already fitted to an aircraft is not on the shelf.
+ */
+export const findServiceableRotableIndex = (rotables: RotableItem[], templateId: string): number =>
+  (rotables || []).findIndex(
+    (r) => isRotableOfType(r, templateId) && r.condition > 0 && !r.isRedTagged && !r.isInstalled
+  );
 
 /**
  * Where the red-tagged rotable an overhaul would work on sits, or -1.

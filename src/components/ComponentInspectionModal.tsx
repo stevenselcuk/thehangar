@@ -15,7 +15,10 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
 }) => {
   const [selectedRotable, setSelectedRotable] = useState<RotableItem | null>(null);
 
-  const rotables = state.activeAircraft ? state.rotables.filter((r) => r.isInstalled) : [];
+  const aircraftId = state.activeAircraft?.id;
+  const rotables = aircraftId
+    ? state.rotables.filter((r) => r.isInstalled && r.installedOn === aircraftId)
+    : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
@@ -120,6 +123,15 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
                     }
                     cost={{ label: 'FOCUS', value: 5 }}
                     description="Dig into the archives. Verify the chain of custody."
+                  />
+                  <ActionButton
+                    actionId="REMOVE_ROTABLE"
+                    label="Remove to Shelf"
+                    onClick={() => {
+                      onAction('REMOVE_ROTABLE', { rotableId: selectedRotable.id });
+                      setSelectedRotable(null);
+                    }}
+                    description="Unfit it and put it back on the shelf before the aircraft leaves."
                   />
                   {selectedRotable.isUntraceable && (
                     <ActionButton
