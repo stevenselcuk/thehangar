@@ -130,3 +130,28 @@ export const skillsData: { mechanic: Skill[]; watcher: Skill[] } = {
     },
   ],
 };
+
+/**
+ * A tree's skills as chains: each root, then what it unlocks, then what that
+ * unlocks. Render each chain as one column so the line drawn between two
+ * cards is a real prerequisite, not just the next card in the list.
+ */
+export const skillChains = (skills: Skill[]): Skill[][] => {
+  const byPrereq = new Map<string, Skill[]>();
+  for (const s of skills) {
+    if (s.prereq) byPrereq.set(s.prereq, [...(byPrereq.get(s.prereq) || []), s]);
+  }
+  const chains: Skill[][] = [];
+  const walk = (skill: Skill, chain: Skill[]) => {
+    const next = byPrereq.get(skill.id) || [];
+    if (next.length === 0) chains.push([...chain, skill]);
+    // A second child starts its own chain; its card names the prerequisite.
+    next.forEach((child, i) => walk(child, i === 0 ? [...chain, skill] : []));
+  };
+  skills.filter((s) => !s.prereq).forEach((root) => walk(root, []));
+  return chains;
+};
+
+/** The name of the skill another one needs, for its "Requires" line. */
+export const skillName = (id: string): string =>
+  [...skillsData.mechanic, ...skillsData.watcher].find((s) => s.id === id)?.name ?? id;

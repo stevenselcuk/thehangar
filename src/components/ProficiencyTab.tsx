@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Skill, skillsData } from '../data/skills.ts';
+import { Skill, skillChains, skillName, skillsData } from '../data/skills.ts';
 import { trainingData } from '../data/training.ts';
 import { GameState } from '../types.ts';
 
@@ -46,6 +46,13 @@ const SkillNode: React.FC<{
     <div className={`p-4 border ${buttonClass} transition-all duration-300`}>
       <h5 className="font-bold uppercase tracking-wider text-sm">{skill.name}</h5>
       <p className="text-[10px] mt-2 leading-relaxed opacity-80">{skill.description}</p>
+      {skill.prereq && !isUnlocked && (
+        <p
+          className={`text-[9px] mt-2 uppercase tracking-widest ${isPrereqMet ? 'text-emerald-500' : 'text-amber-400'}`}
+        >
+          Requires: {skillName(skill.prereq)}
+        </p>
+      )}
       <button
         onClick={handleClick}
         disabled={isUnlocked || !canUnlock}
@@ -71,9 +78,11 @@ const ProficiencyMatrixView: React.FC<{
           Industrial Operations
         </h4>
         <div className="space-y-4">
-          {skillsData.mechanic.map((skill) => (
-            <SkillNode key={skill.id} skill={skill} state={state} onAction={onAction} />
-          ))}
+          {skillChains(skillsData.mechanic)
+            .flat()
+            .map((skill) => (
+              <SkillNode key={skill.id} skill={skill} state={state} onAction={onAction} />
+            ))}
         </div>
       </div>
       <div>
@@ -81,9 +90,11 @@ const ProficiencyMatrixView: React.FC<{
           Anomaly Observation
         </h4>
         <div className="space-y-4">
-          {skillsData.watcher.map((skill) => (
-            <SkillNode key={skill.id} skill={skill} state={state} onAction={onAction} />
-          ))}
+          {skillChains(skillsData.watcher)
+            .flat()
+            .map((skill) => (
+              <SkillNode key={skill.id} skill={skill} state={state} onAction={onAction} />
+            ))}
         </div>
       </div>
     </div>

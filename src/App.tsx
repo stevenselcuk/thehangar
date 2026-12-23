@@ -488,13 +488,26 @@ const AppContent: React.FC = () => {
               play('CLICK');
               setIsAboutModalOpen(true);
             }}
+            title="Open your personnel file (skills, profile)"
+            aria-label={
+              state.proficiency.skillPoints > 0
+                ? `Open your personnel file: ${state.proficiency.skillPoints} skill points to spend`
+                : 'Open your personnel file'
+            }
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-sm flex-shrink-0 md:ml-4 md:mr-4 flex items-center text-left"
           >
-            <img
-              src="/images/logo.png"
-              alt="THE HANGAR logo"
-              className="h-6 w-6 md:h-8 md:w-8 transition-all duration-300"
-            />
+            <span className="relative">
+              <img
+                src="/images/logo.png"
+                alt="THE HANGAR logo"
+                className="h-6 w-6 md:h-8 md:w-8 transition-all duration-300"
+              />
+              {state.proficiency.skillPoints > 0 && (
+                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center animate-pulse">
+                  {state.proficiency.skillPoints}
+                </span>
+              )}
+            </span>
             <div className="hidden md:flex flex-col ml-3 justify-center">
               <span className="text-emerald-500 font-bold uppercase tracking-widest text-xs leading-none">
                 WALKER & MORLEY

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSound } from '../context/SoundContext.tsx';
 import { describeItem, itemsData } from '../data/items.ts';
-import { Skill, skillsData } from '../data/skills.ts';
+import { Skill, skillChains, skillName, skillsData } from '../data/skills.ts';
 import { GameState } from '../types.ts';
 import ImportExportView from './ImportExportView.tsx';
 
@@ -39,7 +39,9 @@ const SkillNode: React.FC<{
   skill: Skill;
   state: GameState;
   onAction: (t: string, p?: Record<string, unknown>) => void;
-}> = ({ skill, state, onAction }) => {
+  /** Draw the line to the card above: it is this card's prerequisite. */
+  joinsAbove?: boolean;
+}> = ({ skill, state, onAction, joinsAbove = false }) => {
   const { play } = useSound();
   const isUnlocked = state.proficiency.unlocked.includes(skill.id);
   const isPrereqMet = !skill.prereq || state.proficiency.unlocked.includes(skill.prereq);
@@ -69,9 +71,9 @@ const SkillNode: React.FC<{
 
   return (
     <div onClick={canUnlock ? handleClick : undefined} className={containerClass}>
-      {/* Connector Line Logic (Visual only, ideally SVG lines for real tree) */}
-      {skill.prereq && (
-        <div className="absolute -top-4 left-1/2 w-0.5 h-4 bg-zinc-800 -translate-x-1/2"></div>
+      {/* The line above a card joins it to the card it needs: chains render in order. */}
+      {joinsAbove && (
+        <div className="absolute -top-6 left-1/2 w-0.5 h-6 bg-emerald-800 -translate-x-1/2"></div>
       )}
 
       <div className="flex justify-between items-start mb-2">
@@ -84,9 +86,38 @@ const SkillNode: React.FC<{
       <p className="text-[10px] leading-relaxed opacity-80 font-mono text-zinc-400">
         {skill.description}
       </p>
+      {skill.prereq && !isUnlocked && (
+        <p
+          className={`text-[9px] mt-2 uppercase tracking-widest ${isPrereqMet ? 'text-emerald-500' : 'text-amber-400'}`}
+        >
+          Requires: {skillName(skill.prereq)}
+        </p>
+      )}
     </div>
   );
 };
+
+const SkillChains: React.FC<{
+  skills: Skill[];
+  state: GameState;
+  onAction: (t: string, p?: Record<string, unknown>) => void;
+}> = ({ skills, state, onAction }) => (
+  <div className="space-y-10">
+    {skillChains(skills).map((chain) => (
+      <div key={chain.map((s) => s.id).join('>')} className="space-y-6">
+        {chain.map((skill, i) => (
+          <SkillNode
+            key={skill.id}
+            skill={skill}
+            state={state}
+            onAction={onAction}
+            joinsAbove={i > 0}
+          />
+        ))}
+      </div>
+    ))}
+  </div>
+);
 
 // ================= MATRIX VIEW (TECH TREE) =================
 const ProficiencyMatrixView: React.FC<{
@@ -113,10 +144,7 @@ const ProficiencyMatrixView: React.FC<{
           Ops // Industrial
         </h4>
         <div className="space-y-6 relative border-l border-dashed border-emerald-900/30 ml-4 pl-8">
-          {/* Simple linear rendering for now, but styled as nodes */}
-          {skillsData.mechanic.map((skill) => (
-            <SkillNode key={skill.id} skill={skill} state={state} onAction={onAction} />
-          ))}
+          <SkillChains skills={skillsData.mechanic} state={state} onAction={onAction} />
         </div>
       </div>
 
@@ -126,9 +154,7 @@ const ProficiencyMatrixView: React.FC<{
           Ops // Analysis
         </h4>
         <div className="space-y-6 relative border-l border-dashed border-purple-900/30 ml-4 pl-8">
-          {skillsData.watcher.map((skill) => (
-            <SkillNode key={skill.id} skill={skill} state={state} onAction={onAction} />
-          ))}
+          <SkillChains skills={skillsData.watcher} state={state} onAction={onAction} />
         </div>
       </div>
     </div>
@@ -617,7 +643,8 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
         </div>
 
         {/* MAIN CONTENT AREA */}
-        <div className="flex-grow p-4 md:p-8 overflow-hidden relative">
+        {/* md:pt-16 keeps the content clear of the absolute CLOSE TERMINAL button. */}
+        <div className="flex-grow p-4 md:p-8 md:pt-16 overflow-hidden relative">
           {/* CRT Scanline Overlay Effect (CSS only) */}
           <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-10 bg-[length:100%_2px,3px_100%]"></div>
 
