@@ -38,12 +38,12 @@ describe('getEndingAvailability', () => {
   describe('GOVT', () => {
     it('recruits a player the Syndicate trusts, who kept their head down and stayed clean', () => {
       expect(
-        getEndingAvailability(at40({}, { syndicateReputation: 40, suspicion: 29 })).GOVT.available
+        getEndingAvailability(at40({}, { syndicateReputation: 25, suspicion: 29 })).GOVT.available
       ).toBe(true);
     });
 
     it('needs Syndicate standing', () => {
-      expect(getEndingAvailability(at40({}, { syndicateReputation: 39 })).GOVT.available).toBe(
+      expect(getEndingAvailability(at40({}, { syndicateReputation: 24 })).GOVT.available).toBe(
         false
       );
     });

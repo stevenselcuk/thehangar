@@ -23,7 +23,7 @@ export interface StoryStateView {
 
 export const ENDING_LEVEL = 40;
 /** The Suits recruit from people the Syndicate already vouches for. */
-export const GOVT_MIN_SYNDICATE = 40;
+export const GOVT_MIN_SYNDICATE = 25;
 /** ...who have kept their record clean enough to be useful. */
 export const GOVT_MAX_SUSPICION = 30;
 /** The Suits do not recruit the union's people. */

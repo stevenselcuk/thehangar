@@ -127,6 +127,26 @@ const ResourceBarComponent: React.FC<Props> = ({
               [ UNDER OBSERVATION ]
             </div>
           )}
+          {(resources.unionReputation || 0) > 0 && (
+            <Tooltip content={resourceTooltips.unionReputation}>
+              <div className="flex items-center space-x-2">
+                <span className="text-[7px] text-emerald-700 uppercase">UNION:</span>
+                <span className="text-[7px] text-emerald-300 font-bold px-1 bg-emerald-900/30 border border-emerald-400/20">
+                  {Math.floor(resources.unionReputation)}
+                </span>
+              </div>
+            </Tooltip>
+          )}
+          {(resources.syndicateReputation || 0) > 0 && (
+            <Tooltip content={resourceTooltips.syndicateReputation}>
+              <div className="flex items-center space-x-2">
+                <span className="text-[7px] text-zinc-500 uppercase">SYNDICATE:</span>
+                <span className="text-[7px] text-zinc-200 font-bold px-1 bg-zinc-800/60 border border-zinc-400/20">
+                  {Math.floor(resources.syndicateReputation)}
+                </span>
+              </div>
+            </Tooltip>
+          )}
           {resources.kardexFragments > 0 && (
             <Tooltip content={resourceTooltips.kardexFragments}>
               <div className="flex items-center space-x-2">
@@ -245,6 +265,7 @@ export default memo(ResourceBarComponent, (prevProps, nextProps) => {
   // Check core vitals that are always displayed
   const resourcesUnchanged =
     prevProps.resources.sanity === nextProps.resources.sanity &&
+    prevProps.resources.health === nextProps.resources.health &&
     prevProps.resources.suspicion === nextProps.resources.suspicion &&
     prevProps.resources.focus === nextProps.resources.focus &&
     prevProps.resources.experience === nextProps.resources.experience &&
@@ -257,6 +278,8 @@ export default memo(ResourceBarComponent, (prevProps, nextProps) => {
   // Check optional displayed resources
   const optionalResourcesUnchanged =
     prevProps.resources.kardexFragments === nextProps.resources.kardexFragments &&
+    prevProps.resources.unionReputation === nextProps.resources.unionReputation &&
+    prevProps.resources.syndicateReputation === nextProps.resources.syndicateReputation &&
     prevProps.resources.crystallineResonators === nextProps.resources.crystallineResonators &&
     prevProps.resources.bioFilament === nextProps.resources.bioFilament;
 

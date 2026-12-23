@@ -9,6 +9,10 @@ export const resourceTooltips: Record<string, string> = {
     'C-RES: Anomalous crystals that hum with a strange energy. Used in advanced, non-standard retrofits.',
   bioFilament:
     'B-FIL: Organic, self-repairing fibers. Harvested from anomalous sources. Used for advanced reinforcement.',
+  unionReputation:
+    'UNION: How much the night crew trusts you. They look after their own, and the Suits do not recruit their own.',
+  syndicateReputation:
+    'SYNDICATE: How far the people with the cracked black gear will vouch for you. Someone upstairs reads that number.',
   kardexFragments:
     'K-FRAGS: Encrypted data fragments related to Project Kardex. A key to unlocking the truth.',
   fatigue:
