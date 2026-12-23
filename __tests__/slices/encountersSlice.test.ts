@@ -6,6 +6,8 @@ import {
 import seedrandom from 'seedrandom';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { JANITOR_ARC_FINAL, JANITOR_ARC_LOGS } from '@/data/arcs.ts';
+import { ACTION_LOGS } from '@/data/flavor.ts';
 import { createInitialState } from '@/state/initialState';
 
 describe('encountersSlice', () => {
@@ -47,85 +49,59 @@ describe('encountersSlice', () => {
       expect(result.flags.janitorPresent).toBe(false);
       expect(result.logs).toHaveLength(1);
     });
+  });
 
-    it('should cause extreme fear 20% of time', () => {
-      Math.random = seedrandom('janitor-stares');
+  describe('the Janitor arc', () => {
+    const meet = (state: EncountersSliceState) =>
+      encountersReducer(state, { type: 'JANITOR_INTERACTION', payload: {} });
 
-      const action: EncountersAction = {
-        type: 'JANITOR_INTERACTION',
-        payload: {},
-      };
+    it('walks hint, card, his eyes, farewell', () => {
+      let s = meet(initialState);
+      expect(s.logs[0].text).toBe(ACTION_LOGS.JANITOR_GIVES_HINT);
+      expect(s.flags.janitorArcStage).toBe(1);
 
-      const result = encountersReducer(initialState, action);
+      s = meet(s);
+      expect(s.inventory.foundRetiredIDCard).toBe(true);
+      expect(s.flags.janitorArcStage).toBe(2);
 
-      if (result.flags.isAfraid && result.hfStats.fearTimer === 45000) {
-        expect(result.resources.sanity).toBe(75);
-        expect(result.logs[0].type).toBe('vibration');
-        expect(result.logs[0].text).toContain('eyes');
-      }
+      // He waits until the player has read the personnel log.
+      s = meet(s);
+      expect(s.logs[0].text).toBe(JANITOR_ARC_LOGS.WAITING);
+      expect(s.flags.janitorArcStage).toBe(2);
+
+      s = { ...s, flags: { ...s.flags, storyFlags: { readPersonnelLog: true } } };
+      const sanityBefore = s.resources.sanity;
+      s = meet(s);
+      expect(s.logs[0].text).toBe(ACTION_LOGS.JANITOR_STARES);
+      expect(s.flags.isAfraid).toBe(true);
+      expect(s.resources.sanity).toBe(sanityBefore - 25);
+      expect(s.flags.janitorArcStage).toBe(3);
+
+      s = meet(s);
+      expect(s.logs[0].text).toBe(JANITOR_ARC_LOGS.FAREWELL);
+      expect(s.flags.storyFlags.janitorFarewell).toBe(true);
+      expect(s.flags.janitorArcStage).toBe(JANITOR_ARC_FINAL);
     });
 
-    it('should give ID card 20-40% if not already owned', () => {
-      Math.random = seedrandom('janitor-gives-item');
-
-      const action: EncountersAction = {
-        type: 'JANITOR_INTERACTION',
-        payload: {},
-      };
-
-      const result = encountersReducer(initialState, action);
-
-      if (result.inventory.foundRetiredIDCard) {
-        expect(result.logs[0].type).toBe('story');
-        expect(result.logs[0].text).toContain('ID card');
-      }
+    it('knows when the card already came from somewhere else', () => {
+      const s = { ...initialState, flags: { ...initialState.flags, janitorArcStage: 1 } };
+      s.inventory = { ...s.inventory, foundRetiredIDCard: true };
+      const result = meet(s);
+      expect(result.logs[0].text).toBe(JANITOR_ARC_LOGS.KNOWS_CARD);
+      expect(result.flags.janitorArcStage).toBe(2);
     });
 
-    it('should not give ID card if already owned', () => {
-      const withCard = {
+    it('his stare cannot kill the player', () => {
+      const s = {
         ...initialState,
-        inventory: { ...initialState.inventory, foundRetiredIDCard: true },
+        flags: {
+          ...initialState.flags,
+          janitorArcStage: 2,
+          storyFlags: { readPersonnelLog: true },
+        },
+        resources: { ...initialState.resources, sanity: 10 },
       };
-
-      const action: EncountersAction = {
-        type: 'JANITOR_INTERACTION',
-        payload: {},
-      };
-
-      const result = encountersReducer(withCard, action);
-
-      // Should skip to next outcome
-      expect(result.inventory.foundRetiredIDCard).toBe(true);
-    });
-
-    it('should give hint 40-60%', () => {
-      Math.random = seedrandom('janitor-hint');
-
-      const action: EncountersAction = {
-        type: 'JANITOR_INTERACTION',
-        payload: {},
-      };
-
-      const result = encountersReducer(initialState, action);
-
-      if (result.logs[0].text.includes('dust') || result.logs[0].text.includes('circle')) {
-        expect(result.logs[0].type).toBe('story');
-      }
-    });
-
-    it('should ignore player 60%+', () => {
-      Math.random = seedrandom('janitor-ignores');
-
-      const action: EncountersAction = {
-        type: 'JANITOR_INTERACTION',
-        payload: {},
-      };
-
-      const result = encountersReducer(initialState, action);
-
-      if (result.logs[0].text.includes('continues mopping')) {
-        expect(result.logs[0].type).toBe('info');
-      }
+      expect(meet(s).resources.sanity).toBe(1);
     });
   });
 

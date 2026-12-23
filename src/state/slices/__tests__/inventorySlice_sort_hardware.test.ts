@@ -14,6 +14,8 @@ describe('inventoryReducer - SORT_HARDWARE', () => {
       flags: {
         toolroomMasterPissed: false,
         activeComponentFailure: null,
+        toolroomMasterArcStage: 0,
+        storyFlags: {},
       },
       resources: {
         ...createMinimalGameState().resources,

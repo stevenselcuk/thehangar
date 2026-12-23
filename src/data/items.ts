@@ -487,7 +487,7 @@ export const itemsData: Record<string, Item[]> = {
       description: {
         normal: 'High purity nitrogen for pitot-static calibration.',
         unsettled: 'The cylinder hisses names when opened.',
-        madness: 'It contains the breath of the void. Don not inhale.',
+        madness: 'It contains the breath of the void. Do not inhale.',
       },
     },
     {

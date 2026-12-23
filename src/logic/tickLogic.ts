@@ -1,4 +1,5 @@
 import { GAME_CONSTANTS, NOTIFICATION_DURATIONS } from '../data/constants.ts';
+import { JANITOR_ARC_FINAL } from '../data/arcs.ts';
 import { eventsData } from '../data/events.ts';
 import { SYSTEM_LOGS } from '../data/flavor.ts';
 import { hazardsData } from '../data/hazards.ts';
@@ -476,7 +477,11 @@ export const processTick = (
   // Janitor Logic
   if (draft.hfStats.janitorCooldown > 0) {
     draft.hfStats.janitorCooldown -= delta;
-  } else if (!draft.flags.janitorPresent && Math.random() < 0.0002 * (delta / 1000)) {
+  } else if (
+    !draft.flags.janitorPresent &&
+    (draft.flags.janitorArcStage || 0) < JANITOR_ARC_FINAL &&
+    Math.random() < 0.0002 * (delta / 1000)
+  ) {
     draft.flags.janitorPresent = true;
     addLog(SYSTEM_LOGS.JANITOR_APPEARS, 'story');
     draft.hfStats.janitorCooldown = GAME_CONSTANTS.JANITOR_COOLDOWN;

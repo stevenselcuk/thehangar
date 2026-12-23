@@ -1,6 +1,7 @@
 import { produce } from 'immer';
 
 import { getReaction } from '../../data/chemicalInteractions.ts';
+import { MASTER_ARC_LOGS, MASTER_ARC_NOTES_STAGE, MASTER_FLAGS } from '../../data/arcs.ts';
 import { ACTION_LOGS, MASTER_LORE, TOOLROOM_MASTER_DIALOUGE } from '../../data/flavor.ts';
 import { addLogToDraft } from '../../services/logService.ts';
 import { Inventory, LogMessage, ResourceState, RotableItem } from '../../types.ts';
@@ -27,6 +28,8 @@ export interface InventorySliceState {
   flags: {
     toolroomMasterPissed: boolean;
     activeComponentFailure: string | null;
+    toolroomMasterArcStage: number;
+    storyFlags: Record<string, boolean>;
   };
   resources: ResourceState;
   hfStats: {
@@ -402,8 +405,22 @@ export const inventoryReducer = produce((draft: InventorySliceState, action: Inv
 
     case 'ASK_MASTER_LORE': {
       if (!draft.flags.toolroomMasterPissed) {
-        const lore = getRandomMasterLore();
-        addLog(lore, 'story');
+        // His arc (data/arcs.ts): the old stories in order, then Hemlock's notes.
+        const stage = draft.flags.toolroomMasterArcStage || 0;
+        if (stage < MASTER_ARC_NOTES_STAGE) {
+          addLog(MASTER_LORE[stage], 'story');
+          draft.flags.toolroomMasterArcStage = stage + 1;
+        } else if (stage === MASTER_ARC_NOTES_STAGE) {
+          if (draft.flags.storyFlags?.[MASTER_FLAGS.queriedHemlock]) {
+            addLog(MASTER_ARC_LOGS.NOTES, 'story');
+            draft.flags.storyFlags = { ...draft.flags.storyFlags, [MASTER_FLAGS.notes]: true };
+            draft.flags.toolroomMasterArcStage = stage + 1;
+          } else {
+            addLog(MASTER_ARC_LOGS.NOT_YET, 'story');
+          }
+        } else {
+          addLog(getRandomMasterLore(), 'story');
+        }
       } else {
         addLog(
           'The Master just glares at you and goes back to polishing a wrench. Probably best to leave him be.',

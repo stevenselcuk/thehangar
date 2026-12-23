@@ -565,6 +565,8 @@ const routeAction = (state: GameState, action: ReducerAction): GameState => {
         flags: {
           toolroomMasterPissed: draft.flags.toolroomMasterPissed,
           activeComponentFailure: draft.flags.activeComponentFailure,
+          toolroomMasterArcStage: draft.flags.toolroomMasterArcStage,
+          storyFlags: draft.flags.storyFlags,
         },
         resources: draft.resources,
         hfStats: {
@@ -594,6 +596,8 @@ const routeAction = (state: GameState, action: ReducerAction): GameState => {
       draft.toolConditions = updated.toolConditions;
       draft.flags.toolroomMasterPissed = updated.flags.toolroomMasterPissed;
       draft.flags.activeComponentFailure = updated.flags.activeComponentFailure;
+      draft.flags.toolroomMasterArcStage = updated.flags.toolroomMasterArcStage;
+      draft.flags.storyFlags = updated.flags.storyFlags;
       draft.resources.alclad = updated.resources.alclad;
       draft.resources.titanium = updated.resources.titanium;
       draft.resources.fiberglass = updated.resources.fiberglass;

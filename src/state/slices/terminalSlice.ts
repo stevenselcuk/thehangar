@@ -2,6 +2,7 @@ import { produce } from 'immer';
 import { aircraftData } from '../../data/aircraft.ts';
 import { employeeFiles, redactedArchives } from '../../data/archiveData.ts';
 import { maintenanceLogs, partInfo } from '../../data/maintenanceArchiveData.ts';
+import { JANITOR_FLAGS, MASTER_FLAGS } from '../../data/arcs.ts';
 import { KARDEX_INTEL_LOGS } from '../../data/flavor.ts';
 import {
   ASCII_ART,
@@ -64,6 +65,10 @@ export const terminalReducer = (
   return produce(state, (draft) => {
     const addLog = (text: string, type: LogMessage['type'] = 'info') => {
       addLogToDraft(draft.logs, text, type, Date.now());
+    };
+
+    const setStoryFlag = (flag: string) => {
+      draft.flags.storyFlags = { ...draft.flags.storyFlags, [flag]: true };
     };
 
     switch (action.type) {
@@ -150,6 +155,9 @@ export const terminalReducer = (
               ...file.content,
               '---------------------------------'
             );
+            if (filename === 'personnel_log.db') {
+              setStoryFlag(JANITOR_FLAGS.readPersonnelLog);
+            }
             if (filename === 'project_blue_truth.txt') {
               draft.resources.sanity -= 5;
               draft.resources.suspicion = Math.min(100, draft.resources.suspicion + 5);
@@ -194,6 +202,9 @@ export const terminalReducer = (
             }
             const employeeId = args[0].toUpperCase();
             const file = employeeFiles[employeeId];
+            if (file && employeeId === 'HEMLOCK') {
+              setStoryFlag(MASTER_FLAGS.queriedHemlock);
+            }
             if (file) {
               draft.archiveTerminal.output.push(
                 '---------------------------------',

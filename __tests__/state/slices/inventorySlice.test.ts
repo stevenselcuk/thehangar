@@ -1,3 +1,5 @@
+import { MASTER_ARC_LOGS } from '@/data/arcs.ts';
+import { MASTER_LORE } from '@/data/flavor.ts';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -28,6 +30,8 @@ const createInventoryState = (
     flags: {
       toolroomMasterPissed: false,
       activeComponentFailure: null,
+      toolroomMasterArcStage: 0,
+      storyFlags: {},
     },
     resources: {
       ...createMinimalGameState().resources,
@@ -693,6 +697,24 @@ describe('inventorySlice - Reducer', () => {
 
       expect(result.logs).toHaveLength(1);
       expect(result.logs[0].text).toBeTruthy();
+    });
+
+    it('tells the old stories in order, then waits for the player to look Hemlock up', () => {
+      let state = createInventoryState();
+      for (let i = 0; i < MASTER_LORE.length; i++) {
+        state = inventoryReducer({ ...state, logs: [] }, { type: 'ASK_MASTER_LORE', payload: {} });
+        expect(state.logs[0].text).toBe(MASTER_LORE[i]);
+      }
+      expect(MASTER_LORE.at(-1)).toContain('Hemlock');
+
+      state = inventoryReducer(state, { type: 'ASK_MASTER_LORE', payload: {} });
+      expect(state.logs[0].text).toBe(MASTER_ARC_LOGS.NOT_YET);
+      expect(state.flags.storyFlags.hemlockNotes).toBeFalsy();
+
+      state = { ...state, flags: { ...state.flags, storyFlags: { queriedHemlock: true } } };
+      state = inventoryReducer(state, { type: 'ASK_MASTER_LORE', payload: {} });
+      expect(state.logs[0].text).toBe(MASTER_ARC_LOGS.NOTES);
+      expect(state.flags.storyFlags.hemlockNotes).toBe(true);
     });
 
     it('should refuse to talk when Master is pissed', () => {

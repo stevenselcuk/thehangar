@@ -1,3 +1,4 @@
+import { HEMLOCK_NOTES_FILE } from '@/data/arcs.ts';
 import { createInitialState } from '@/state/initialState';
 import { KARDEX_INTEL_LOGS } from '@/data/flavor.ts';
 import { ASCII_ART } from '@/data/terminalContent.ts';
@@ -368,6 +369,28 @@ describe('terminalSlice', () => {
 
         // Empty command should not produce an error, just echo the prompt
         expect(result.archiveTerminal.output).toContain('> ');
+      });
+    });
+
+    describe('what the arcs wait on', () => {
+      it('reading personnel_log.db is noticed', () => {
+        const state = createBaseState();
+        state.inventory.foundRetiredIDCard = true;
+        expect(run(state, 'open personnel_log.db').flags.storyFlags.readPersonnelLog).toBe(true);
+      });
+
+      it('looking Hemlock up is noticed', () => {
+        expect(run(createBaseState(), 'query HEMLOCK').flags.storyFlags.queriedHemlock).toBe(true);
+      });
+
+      it("Hemlock's notes open once the Master has handed them over", () => {
+        const locked = run(createBaseState(), 'open hemlock_bay4.txt');
+        expect(locked.archiveTerminal.output).toContain('ERR: ACCESS DENIED.');
+
+        const state = createBaseState();
+        state.flags = { ...state.flags, storyFlags: { hemlockNotes: true } };
+        const open = run(state, 'open hemlock_bay4.txt');
+        expect(open.archiveTerminal.output).toContain(HEMLOCK_NOTES_FILE[0]);
       });
     });
 

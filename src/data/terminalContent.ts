@@ -1,3 +1,5 @@
+import { HEMLOCK_NOTES_FILE, MASTER_FLAGS } from './arcs.ts';
+
 export const ASCII_ART = {
   HEADER: [
     '    ________________',
@@ -80,10 +82,16 @@ export const TERMINAL_FILES: Record<
       '------------------',
       'The greys are a lie. The government is a lie.',
       'They are distracting you from the [REDACTED] that lives below terminal 3.',
-      'Don not trust the suits. Don not trust the voices.',
+      'Do not trust the suits. Do not trust the voices.',
       'Trust the machine.',
     ],
     reqStoryFlags: ['revealedTruth'],
+  },
+  // Handed over by the Toolroom Master at the end of his arc (data/arcs.ts).
+  'hemlock_bay4.txt': {
+    type: 'text',
+    content: HEMLOCK_NOTES_FILE,
+    reqStoryFlags: [MASTER_FLAGS.notes],
   },
   'conspiracy.log': {
     type: 'text',

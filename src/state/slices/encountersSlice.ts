@@ -1,4 +1,5 @@
 import { produce } from 'immer';
+import { JANITOR_ARC_FINAL, JANITOR_ARC_LOGS, JANITOR_FLAGS } from '../../data/arcs.ts';
 import { ACTION_LOGS } from '../../data/flavor.ts';
 import { addLogToDraft } from '../../services/logService.ts';
 import { GameState } from '../../types.ts';
@@ -63,20 +64,40 @@ export const encountersReducer = (
       }
 
       case 'JANITOR_INTERACTION': {
+        // Each meeting moves the Janitor's arc on by one stage (data/arcs.ts).
         draft.flags.janitorPresent = false;
-        const roll = Math.random();
-        if (roll < 0.2) {
-          addLog(ACTION_LOGS.JANITOR_STARES, 'vibration');
-          draft.resources.sanity -= 25;
-          draft.flags.isAfraid = true;
-          draft.hfStats.fearTimer = 45000;
-        } else if (roll < 0.4 && !draft.inventory.foundRetiredIDCard) {
-          addLog(ACTION_LOGS.JANITOR_GIVES_ITEM, 'story');
-          draft.inventory.foundRetiredIDCard = true;
-        } else if (roll < 0.6) {
+        const stage = draft.flags.janitorArcStage || 0;
+        const storyFlags = draft.flags.storyFlags;
+
+        if (stage === 0) {
           addLog(ACTION_LOGS.JANITOR_GIVES_HINT, 'story');
+          draft.flags.janitorArcStage = 1;
+        } else if (stage === 1) {
+          if (draft.inventory.foundRetiredIDCard) {
+            addLog(JANITOR_ARC_LOGS.KNOWS_CARD, 'story');
+          } else {
+            addLog(ACTION_LOGS.JANITOR_GIVES_ITEM, 'story');
+            draft.inventory.foundRetiredIDCard = true;
+          }
+          draft.flags.janitorArcStage = 2;
+        } else if (stage === 2) {
+          if (!storyFlags[JANITOR_FLAGS.readPersonnelLog]) {
+            addLog(JANITOR_ARC_LOGS.WAITING, 'story');
+          } else {
+            // He has seen you read it. Now he lets you see what he sees.
+            addLog(ACTION_LOGS.JANITOR_STARES, 'vibration');
+            draft.resources.sanity = Math.max(1, draft.resources.sanity - 25);
+            draft.flags.isAfraid = true;
+            draft.hfStats.fearTimer = 45000;
+            draft.flags.janitorArcStage = 3;
+          }
+        } else if (stage === 3) {
+          addLog(JANITOR_ARC_LOGS.FAREWELL, 'story');
+          draft.flags.storyFlags = { ...storyFlags, [JANITOR_FLAGS.farewell]: true };
+          draft.resources.sanity = Math.min(100, draft.resources.sanity + 10);
+          draft.flags.janitorArcStage = JANITOR_ARC_FINAL;
         } else {
-          addLog(ACTION_LOGS.JANITOR_IGNORES, 'info');
+          addLog(JANITOR_ARC_LOGS.GONE, 'info');
         }
         break;
       }

@@ -103,6 +103,12 @@ export const getEndingEpilogue = (state: StoryStateView): string[] => {
   if (story(state, 'srfWhistleblower')) {
     lines.push('You copied the records. They were never found.');
   }
+  if (story(state, 'janitorFarewell')) {
+    lines.push('The cold spot by the canteen tables is gone. Someone still mops it.');
+  }
+  if (story(state, 'hemlockNotes')) {
+    lines.push("Hemlock's notes went into the box with your things. Nobody opened it.");
+  }
   if ((state.resources.unionReputation || 0) >= UNION_LOYALTY) {
     lines.push('The night crew still asks after you.');
   }

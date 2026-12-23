@@ -38,7 +38,12 @@ const mockInventoryState: Partial<InventorySliceState> = {
   personalInventory: {},
   rotables: [],
   toolConditions: {},
-  flags: { toolroomMasterPissed: false, activeComponentFailure: null },
+  flags: {
+    toolroomMasterPissed: false,
+    activeComponentFailure: null,
+    toolroomMasterArcStage: 0,
+    storyFlags: {},
+  },
   resources: baseResources as unknown as ResourceState,
   hfStats: {
     noiseExposure: 0,

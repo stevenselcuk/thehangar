@@ -24,10 +24,11 @@ export const TOOLROOM_MASTER_DIALOUGE = [
 ];
 
 export const MASTER_LORE = [
+  // Told in this order by the Master's arc (data/arcs.ts); Hemlock last.
+  "Master: 'They say this whole airport is built on a confluence of ley lines. Bad energy. Explains the coffee, at least.'",
+  "Master: 'You see that stain over by the hydraulic press? That's from '88. Something got loose from a crate marked 'geological survey'. Took three men to get it back in, and none of them were right in the head afterwards.'",
   "Master: 'This place wasn't always just for planes. Before us... there were other... clients. Colder ones. Paid in materials you can't find on any chart.'",
   "Master: 'Old Man Hemlock, my predecessor, used to talk about a plane that landed with no pilot and a cargo hold full of static. They buried it under the west taxiway.'",
-  "Master: 'You see that stain over by the hydraulic press? That's from '88. Something got loose from a crate marked 'geological survey'. Took three men to get it back in, and none of them were right in the head afterwards.'",
-  "Master: 'They say this whole airport is built on a confluence of ley lines. Bad energy. Explains the coffee, at least.'",
 ];
 
 export const BOEING_REPLIES = [

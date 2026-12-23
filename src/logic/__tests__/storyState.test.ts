@@ -107,4 +107,12 @@ describe('getEndingEpilogue', () => {
       'You never looked up at the mezzanine. They noted that, too.',
     ]);
   });
+
+  it('remembers the Janitor and Hemlock', () => {
+    const lines = getEndingEpilogue(at40({ janitorFarewell: true, hemlockNotes: true }));
+    expect(lines).toContain('The cold spot by the canteen tables is gone. Someone still mops it.');
+    expect(lines).toContain(
+      "Hemlock's notes went into the box with your things. Nobody opened it."
+    );
+  });
 });
