@@ -52,7 +52,7 @@ export const TERMINAL_FILES: Record<
       'ORIGIN: [REDACTED]',
       'DESTINATION: HANGAR 4',
       '--------------------------------',
-      'ITEM 1: AVIIONICS SUITE (STANDARD)',
+      'ITEM 1: AVIONICS SUITE (STANDARD)',
       'ITEM 2: CRATE 77-B (DO NOT OPEN)',
       'ITEM 3: BIO-SAMPLES (CAT 5 HAZARD)',
       '--------------------------------',

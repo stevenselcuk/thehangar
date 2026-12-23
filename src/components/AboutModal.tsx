@@ -255,7 +255,7 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
             <div className="h-4 bg-black w-full mb-1"></div>
             <div className="flex justify-between items-end">
               <div className="text-[6px] text-zinc-500 uppercase leading-tight">
-                Prop. of [REDACTED] Aerospace.
+                Prop. of Walker & Morley, a [REDACTED] Aerospace co.
                 <br />
                 Return to Security if found.
               </div>

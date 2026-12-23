@@ -79,8 +79,11 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
         <div className="max-w-2xl w-full bg-black border-2 border-emerald-800 p-6 space-y-6">
           <div className="border-b border-emerald-800 pb-4">
             <h1 className="text-emerald-400 text-xl font-bold uppercase tracking-widest">
-              [REDACTED] AEROSPACE
+              WALKER & MORLEY
             </h1>
+            <p className="text-emerald-700 text-[10px] uppercase tracking-widest">
+              Aircraft Maintenance // a [REDACTED] Aerospace company
+            </p>
             <p className="text-emerald-600 text-xs mt-1">FORM NDA-7B • CONFIDENTIALITY AGREEMENT</p>
           </div>
 

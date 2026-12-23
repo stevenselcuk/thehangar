@@ -15,7 +15,7 @@ export const STANDARD_RADIO_CHATTER = [
   "RADIO: 'Ops, can we get an updated departure time for Delta 990? The catering is running late.'",
 ];
 
-export const TOOLROOM_MASTER_DIALOUGE = [
+export const TOOLROOM_MASTER_DIALOGUE = [
   "Master: 'If you bring back that torquemeter out of calibration one more time, I'll lock you in the avionics bay.'",
   "Master: 'Lost another 10mm? It's in the fuselage. It's always in the fuselage.'",
   "Master: 'These serial numbers don't match the manifest. Don't ask me why. Just sign the tag.'",
@@ -32,10 +32,10 @@ export const MASTER_LORE = [
 ];
 
 export const BOEING_REPLIES = [
-  "BOEING: 'The structural integrity of the center tank is within acceptable variance. Disregard the whistling.'",
-  "BOEING: 'Update to Service Bulletin 737-29-011. Inspect for cold spots in the insulation.'",
-  "BOEING: 'The part number you provided does not exist in our historical archives. Please verify if the aircraft is real.'",
-  "BOEING: 'Warning: Unauthorized repairs detected in section 41. Cease all work immediately and wait for The Suits.'",
+  "OEM SUPPORT: 'The structural integrity of the center tank is within acceptable variance. Disregard the whistling.'",
+  "OEM SUPPORT: 'Update to Service Bulletin 737-29-011. Inspect for cold spots in the insulation.'",
+  "OEM SUPPORT: 'The part number you provided does not exist in our historical archives. Please verify if the aircraft is real.'",
+  "OEM SUPPORT: 'Warning: Unauthorized repairs detected in section 41. Cease all work immediately and wait for The Suits.'",
 ];
 
 export const SYSTEM_LOGS = {
@@ -672,7 +672,7 @@ export const BOEING_INSPECTOR_FLAVOR = [
   "The inspector doesn't know what a 'wing' is.",
   "He asks to see the 'Flesh-Metal Interface' ports.",
   "They are measuring the 'scream tolerance' of the rivets.",
-  'The rep is wearing a Boeing shirt from 1920. It looks new.',
+  'The rep is wearing a factory polo shirt with a logo from 1920. It looks new.',
   "He suggests lubricating the flaps with 'authorized organic fluids'.",
   'They refuse to acknowledge the existence of Airbus.',
   "The inspector tries to sell you a subscription to 'Reality+'.",
@@ -785,7 +785,7 @@ export const PAYPHONE_FLAVOR_TEXTS = [
 ];
 export const SRF_FLAVOR_TEXTS = [
   'SRF Form #8130-3 generated. The bogus part number matches an EASA Form 1 signed by a dead inspector.',
-  "You file the form. The printer spits out a Boeing RDAS request marked 'CONFIDENTIAL: LIQUIDATE ON SIGHT'.",
+  "You file the form. The printer spits out a manufacturer RDAS request marked 'CONFIDENTIAL: LIQUIDATE ON SIGHT'.",
   'You submit the request. The neon signs outside buzz louder. A drop of blood appears on the signature line.',
   "The digital form accepts your input, auto-filling the 'cause' as 'Whistleblower Error'.",
   'You file it in triplicate. The third copy turns to ash, just like the security footage from last night.',
@@ -794,7 +794,7 @@ export const SRF_FLAVOR_TEXTS = [
   "A papercut from the form. The cut doesn't bleed, but it hums with the frequency of a distant gunshot.",
   'You attach a photo to the SRF. The person in the background of the picture is holding a silenced pistol.',
   'You hit submit. The lights flicker and the hangar temperature drops. Someone just framed you for the engine failure.',
-  "The form asks for the aircraft's serial number. It only accepts the ones Boeing officially claims don't exist.",
+  "The form asks for the aircraft's serial number. It only accepts the ones the manufacturer officially claims don't exist.",
   "You file the SRF. A voice from the vent says, 'Enjoy the severance package.' A laser sight dances on your wall.",
   "The ink on the printed EASA Form 1 crawls across the page, forming a single word: 'SET-UP'.",
   "You file the form under 'Routine Maintenance'. The system corrects it to 'Cover-Up Protocol 4'.",

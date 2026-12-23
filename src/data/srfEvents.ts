@@ -275,7 +275,7 @@ export const srfEvents: EventTemplates[] = [
       {
         id: 'whistleblower',
         label: 'Blow the Whistle',
-        log: 'You copy the records and refuse the void. You are going to expose Boeing. You leave the hangar immediately.',
+        log: 'You copy the records and refuse the void. Someone outside this hangar is going to read them. You leave the building immediately.',
         effects: { suspicion: 50 },
         storyFlag: { key: 'srfWhistleblower', value: true },
         nextEventId: 'story_event:SRF_CHAIN_11',
@@ -291,7 +291,7 @@ export const srfEvents: EventTemplates[] = [
     type: 'story_event',
     title: 'THE SET-UP',
     description:
-      "You decide to expose the conspiracy. The next morning, corporate lawyers and Federal Marshall clones arrive at your house. You're presented with a bogus EASA Form 1 with your forged signature, tying you to a catastrophic airframe failure. You're being framed.",
+      "The next morning there are two lawyers from corporate at your kitchen table, and two men in identical grey suits standing behind them. They slide an EASA Form 1 across to you. Your signature is on it. It releases to service the airframe in last month's accident report. You have never seen it before.",
     totalTime: 0,
     choices: [
       {
@@ -318,7 +318,7 @@ export const srfEvents: EventTemplates[] = [
     type: 'story_event',
     title: 'THE HIT',
     description:
-      "It's raining. Neo-noir neon flickers off the wet asphalt. You make a break for your truck, but a man in a trench coat steps out from behind a concrete pillar. He raises a silenced pistol. 'Boeing sends their regards.'",
+      "Staff car park, 02:40. Rain under the sodium lights. You are halfway to your truck when a man in a grey suit steps out from behind a concrete pillar. He holds the suppressed pistol the way you hold a torque wrench: correctly, without interest. 'The program thanks you for your service.'",
     totalTime: 0,
     choices: [
       {

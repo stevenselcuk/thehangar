@@ -36,7 +36,7 @@ export const unionEvents: EventTemplates[] = [
     type: 'incident',
     title: 'Pass the Hat',
     description:
-      "Old Man Jenkins got hurt. The company says it was 'operator error' and denied comp. The hat is going around.",
+      "Young Jenkins got hurt on the jacking crew. His grandfather worked this floor before him, and never came out of a fuel tank in '74. The company says it was 'operator error' and denied comp. The hat is going around.",
     totalTime: 30000,
     choices: [
       {

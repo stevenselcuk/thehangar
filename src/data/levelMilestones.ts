@@ -40,7 +40,7 @@ export const MILESTONE_DATA: LevelMilestone[] = [
     level: 0,
     name: 'ORIENTATION DAY',
     description:
-      'Welcome to [REDACTED] Aerospace. Please sign the attached documentation. Your compliance is appreciated.',
+      'Welcome to Walker & Morley, a [REDACTED] Aerospace company. Please sign the attached documentation. Your compliance is appreciated.',
     unlocks: {
       tabs: [TabType.CANTEEN, TabType.HANGAR],
       actions: [
@@ -341,7 +341,7 @@ export const MILESTONE_DATA: LevelMilestone[] = [
     level: 36,
     name: 'TRUTH PROXIMATE',
     description:
-      'The pieces are assembling themselves. MH370 was not lost. It was taken. Returned. Changed.',
+      'The pieces are assembling themselves. Flight 407 was not lost. It was taken. Returned. Changed.',
     unlocks: {
       actions: [],
     },
@@ -375,7 +375,7 @@ export const MILESTONE_DATA: LevelMilestone[] = [
     level: 40,
     name: 'TRUTH REVEAL',
     description:
-      'The hangar door opens to the void. Three paths. Three lies. MH370 remains missing. You cannot prove anything. But you got close.',
+      'The hangar door opens to the void. Three paths. Three lies. Flight 407 remains missing. You cannot prove anything. But you got close.',
     unlocks: {
       actions: ['TRIGGER_ALIEN_ENDING', 'TRIGGER_GOVT_ENDING', 'TRIGGER_CRAZY_ENDING'],
     },

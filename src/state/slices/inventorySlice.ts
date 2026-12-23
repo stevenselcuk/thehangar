@@ -2,7 +2,7 @@ import { produce } from 'immer';
 
 import { getReaction } from '../../data/chemicalInteractions.ts';
 import { MASTER_ARC_LOGS, MASTER_ARC_NOTES_STAGE, MASTER_FLAGS } from '../../data/arcs.ts';
-import { ACTION_LOGS, MASTER_LORE, TOOLROOM_MASTER_DIALOUGE } from '../../data/flavor.ts';
+import { ACTION_LOGS, MASTER_LORE, TOOLROOM_MASTER_DIALOGUE } from '../../data/flavor.ts';
 import { DURABLE_KIT_IDS } from '../../data/items.ts';
 import { addLogToDraft } from '../../services/logService.ts';
 import { Inventory, LogMessage, ResourceState, RotableItem } from '../../types.ts';
@@ -136,7 +136,7 @@ export const getRandomMasterLore = (): string => {
  * Get random dialogue from Toolroom Master
  */
 export const getRandomMasterDialogue = (): string => {
-  return TOOLROOM_MASTER_DIALOUGE[Math.floor(Math.random() * TOOLROOM_MASTER_DIALOUGE.length)];
+  return TOOLROOM_MASTER_DIALOGUE[Math.floor(Math.random() * TOOLROOM_MASTER_DIALOGUE.length)];
 };
 
 // ===== REDUCER =====

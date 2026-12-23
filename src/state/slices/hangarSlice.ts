@@ -260,7 +260,7 @@ export const hangarReducer = (state: HangarSliceState, action: HangarAction): Ha
 
       case 'BOEING_SUPPORT': {
         const bmsg = BOEING_REPLIES[Math.floor(Math.random() * BOEING_REPLIES.length)];
-        addLog(`BOEING SUPPORT: "${bmsg}"`, 'vibration');
+        addLog(bmsg, 'vibration');
         draft.resources.experience += 500;
         draft.resources.sanity -= 10;
         let susGain = 5;

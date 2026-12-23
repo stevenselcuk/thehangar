@@ -80,7 +80,7 @@ const TerminalTab: React.FC<{
             label="Check 'Delayed' Gate"
             onClick={() => onAction('CHECK_DELAYED_GATE')}
             cost={{ label: 'SANITY', value: 25 }}
-            description="HIGH RISK. Go to gate B13, where flight MH370 is still listed as 'Delayed'. It's always cold there."
+            description="HIGH RISK. Go to gate B13, where Flight 407 is still listed as 'Delayed'. It's always cold there."
             className="border-purple-800 text-purple-500"
           />
           <ActionButton

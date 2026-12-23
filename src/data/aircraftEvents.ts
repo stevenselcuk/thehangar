@@ -635,7 +635,7 @@ export const aircraftEvents: Record<string, EventTemplate[]> = {
         },
       ],
       failureOutcome: {
-        log: 'You reload the navigation database from backup. Same result. You replace the FMC ($85,000). New FMC: same waypoint appears. You call Boeing: "We have no record of waypoint NOWHERE." You check the database source file: the waypoint exists. Source: Jeppesen. You call Jeppesen: "That waypoint was deleted in 1987." But it\'s here now.',
+        log: 'You reload the navigation database from backup. Same result. You replace the FMC ($85,000). New FMC: same waypoint appears. You call the manufacturer: "We have no record of waypoint NOWHERE." You check the database source file: the waypoint exists. Source: Jeppesen. You call Jeppesen: "That waypoint was deleted in 1987." But it\'s here now.',
         effects: { credits: -85000, suspicion: 50, sanity: -25, experience: 400 },
       },
     },
@@ -725,28 +725,28 @@ export const aircraftEvents: Record<string, EventTemplate[]> = {
     {
       id: 'MD80_ELECTRICAL_GHOST',
       type: 'eldritch_manifestation',
-      title: 'PHANTOM FLIGHT - TWA ECHO',
+      title: 'PHANTOM FLIGHT - MERIDIAN ECHO',
       description:
-        'The cockpit instruments activate without power. EADI (Electronic Attitude Director Indicator), EHSI (Horizontal Situation Indicator), radios—all showing TWA Flight 800 flight data. Callsign: TWA800. Route: JFK-CDG. Date: 07/17/1996. That flight exploded over the Atlantic. There were no survivors. The data is real-time. Altitude decreasing: FL135...FL120...FL100...',
+        'The cockpit instruments activate without power. EADI (Electronic Attitude Director Indicator), EHSI (Horizontal Situation Indicator), radios—all showing flight data for Meridian 1182. Callsign: MRD1182. Route: JFK-LIS. Date: 11/03/1991. That flight went into the Atlantic. There were no survivors. The data is real-time. Altitude decreasing: FL135...FL120...FL100...',
       totalTime: 30000,
       choices: [
         {
           id: 'watch',
           label: 'Monitor the phantom flight to conclusion',
           cost: { resource: 'sanity', amount: 30 },
-          log: "You watch, frozen. Altitude: FL80...FL50...FL20...0. Then: TERRAIN. PULL UP. TERRAIN. The screen goes black. Silence. The instruments power down. You check your watch: 8:31pm. The exact time TWA 800 exploded. You're shaking.You will never speak of this.",
+          log: "You watch, frozen. Altitude: FL80...FL50...FL20...0. Then: TERRAIN. PULL UP. TERRAIN. The screen goes black. Silence. The instruments power down. You check your watch: 23:12. The exact time Meridian 1182 went into the sea. You're shaking. You will never speak of this.",
           effects: { experience: 700, sanity: -40, suspicion: 5 },
         },
         {
           id: 'breaker',
           label: 'Pull aircraft battery master switch',
           cost: { resource: 'focus', amount: 15 },
-          log: 'You yank the battery master switch on the external panel. All power dies. The instruments go dark. But in the darkness, you hear the radio: static, then a voice. "This is TWA 800...mayday, mayday, mayday." The battery is disconnected. The radio has no power. But the voice continues. For 4 minutes. Then: silence.',
+          log: 'You yank the battery master switch on the external panel. All power dies. The instruments go dark. But in the darkness, you hear the radio: static, then a voice. "Meridian eleven eighty-two... mayday, mayday, mayday." The battery is disconnected. The radio has no power. But the voice continues. For 4 minutes. Then: silence.',
           effects: { experience: 400, sanity: -25, suspicion: 10 },
         },
       ],
       failureOutcome: {
-        log: 'You panic, run from the aircraft. The instruments continue their phantom flight. Ground crew investigates: "All instruments normal, no power anomalies detected." They think you imagined it. Maybe you did. But the EADI has a burn-in: the TWA logo. It was never a TWA aircraft.',
+        log: 'You panic, run from the aircraft. The instruments continue their phantom flight. Ground crew investigates: "All instruments normal, no power anomalies detected." They think you imagined it. Maybe you did. But the EADI has a burn-in: the Meridian logo. This airframe never flew for Meridian.',
         effects: { sanity: -45, suspicion: 35, experience: 200 },
       },
     },
