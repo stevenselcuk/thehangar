@@ -122,7 +122,7 @@ export const petEvents: Record<string, Omit<GameEvent, 'timeLeft' | 'totalTime'>
         {
           id: 'ignore',
           label: 'Get back to work',
-          log: 'Best not to know what lives in the hangar interaction.',
+          log: 'Best not to know what lives in the hangar.',
           effects: {},
         },
       ],
@@ -141,7 +141,7 @@ export const petEvents: Record<string, Omit<GameEvent, 'timeLeft' | 'totalTime'>
           id: 'move',
           label: 'Move him gently',
           log: 'He bites you. Not hard, but enough to draw a drop of blood.',
-          effects: { sanity: -2 }, // Health not implemented yet, but good for flavor
+          effects: { sanity: -2, health: -1 },
         },
         {
           id: 'wait',

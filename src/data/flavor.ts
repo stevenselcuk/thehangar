@@ -95,8 +95,9 @@ export const KARDEX_INTEL_LOGS = [
   "The KARDEX user manual has a chapter on 'Ritual Cleansing of Data Ports'. It requires salt and silver.",
   "A scrawled warning: 'The KARDEX knows your name. It knew it before you were hired.'",
   "You find a list of 'Authorized KARDEX Operators'. All the names are crossed out with the word 'CONSUMED'.",
-  'A microfiche slide reveals the KARDEX was originally salvaged from a crashed object in the Nevada desert.',
   "Log entry: 'The new KARDEX update allows for 4D inventory tracking. We are losing tools to yesterday.'",
+  // The last record `decrypt` reveals, with the terminal's ALIEN art.
+  'A microfiche slide reveals the KARDEX was originally salvaged from a crashed object in the Nevada desert.',
 ];
 
 export const MAGAZINE_FLAVOR_TEXTS = [

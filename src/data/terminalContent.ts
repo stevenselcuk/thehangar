@@ -102,6 +102,7 @@ export const HELP_TEXT = [
   '  dir / ls              - List files in current directory',
   '  open / access <id>    - Open a file or archive (e.g., access manifest_407)',
   '  query <employee_id>   - Retrieves a personnel file. (e.g., query HEMLOCK)',
+  '  decrypt               - Spend 1 K-FRAG to read a recovered KARDEX record',
   '  cls / clear           - Clear screen',
   '  whoami                - Display user info',
   '  exit                  - Close terminal',

@@ -2,7 +2,13 @@ import { produce } from 'immer';
 import { aircraftData } from '../../data/aircraft.ts';
 import { employeeFiles, redactedArchives } from '../../data/archiveData.ts';
 import { maintenanceLogs, partInfo } from '../../data/maintenanceArchiveData.ts';
-import { HELP_TEXT, isTerminalFileUnlocked, TERMINAL_FILES } from '../../data/terminalContent.ts';
+import { KARDEX_INTEL_LOGS } from '../../data/flavor.ts';
+import {
+  ASCII_ART,
+  HELP_TEXT,
+  isTerminalFileUnlocked,
+  TERMINAL_FILES,
+} from '../../data/terminalContent.ts';
 import { addLogToDraft } from '../../services/logService.ts';
 import {
   ActiveAircraft,
@@ -37,6 +43,9 @@ export interface TerminalSliceState {
   flags: GameFlags;
   inventory: { foundRetiredIDCard: boolean };
 }
+
+/** Story flag that marks KARDEX record `i` as read by `decrypt`. */
+export const kardexIntelFlag = (i: number) => `kardexIntel${i}`;
 
 type TerminalAction =
   | {
@@ -76,7 +85,7 @@ export const terminalReducer = (
 
           case 'cls':
           case 'clear':
-            draft.archiveTerminal.output = [`> ${commandFull}`, 'Screen cleared.'];
+            draft.archiveTerminal.output = [`> ${commandFull}`, ...ASCII_ART.HEADER, ''];
             break;
 
           case 'whoami':
@@ -137,6 +146,7 @@ export const terminalReducer = (
                 ? `DECRYPTING ${filename} WITH RETIRED ID...`
                 : `OPENING ${filename}...`,
               '---------------------------------',
+              ...(filename === 'project_blue_truth.txt' ? [...ASCII_ART.EYE, ''] : []),
               ...file.content,
               '---------------------------------'
             );
@@ -144,6 +154,34 @@ export const terminalReducer = (
               draft.resources.sanity -= 5;
               draft.resources.suspicion = Math.min(100, draft.resources.suspicion + 5);
             }
+            break;
+          }
+
+          case 'decrypt': {
+            const next = KARDEX_INTEL_LOGS.findIndex(
+              (_, i) => !draft.flags.storyFlags?.[kardexIntelFlag(i)]
+            );
+            if (next === -1) {
+              draft.archiveTerminal.output.push(
+                'NO FRAGMENTS LEFT TO READ. The KARDEX has told you everything it is going to.'
+              );
+              break;
+            }
+            if (draft.resources.kardexFragments < 1) {
+              draft.archiveTerminal.output.push('ERR: NO K-FRAG LOADED. DECRYPTION REQUIRES 1.');
+              break;
+            }
+            draft.resources.kardexFragments -= 1;
+            draft.flags.storyFlags = { ...draft.flags.storyFlags, [kardexIntelFlag(next)]: true };
+            draft.archiveTerminal.output.push(
+              '---------------------------------',
+              `KARDEX RECORD ${next + 1}/${KARDEX_INTEL_LOGS.length} RECOVERED`,
+              '---------------------------------',
+              ...(next === KARDEX_INTEL_LOGS.length - 1 ? [...ASCII_ART.ALIEN, ''] : []),
+              KARDEX_INTEL_LOGS[next],
+              '---------------------------------'
+            );
+            draft.resources.sanity = Math.max(0, draft.resources.sanity - 3);
             break;
           }
 

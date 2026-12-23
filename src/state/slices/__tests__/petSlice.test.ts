@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameState } from '../../../types';
 import { PetAction, petReducer } from '../petSlice';
 
@@ -22,9 +22,11 @@ const createMockState = () => ({
     sanity: 50,
     suspicion: 0,
     canned_tuna: 1, // Start with tuna
+    focus: 50,
+    kardexFragments: 0,
   } as unknown as GameState['resources'],
   logs: [],
-  activeEvent: null,
+  activeEvent: null as GameState['activeEvent'],
 });
 
 describe('petSlice', () => {
@@ -103,5 +105,85 @@ describe('petSlice', () => {
     expect(nextState.pet.hunger).toBeGreaterThan(50);
 
     Math.random = originalRandom;
+  });
+
+  describe('his scenes (petEvents)', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('petting him can open one of his scenes', () => {
+      const s = createMockState();
+      s.pet.trust = 20;
+      vi.spyOn(Math, 'random').mockReturnValue(0.7);
+      const next = petReducer(s, { type: 'PET_CAT' });
+      expect(next.activeEvent?.id).toMatch(/^CAT_/);
+      expect(next.activeEvent?.type).toBe('story_event');
+    });
+
+    it('does not open a scene over another event', () => {
+      const s = createMockState();
+      s.pet.trust = 20;
+      const other = { id: 'OTHER' } as unknown as NonNullable<GameState['activeEvent']>;
+      s.activeEvent = other as never;
+      vi.spyOn(Math, 'random').mockReturnValue(0.7);
+      const next = petReducer(s, { type: 'PET_CAT' });
+      expect(next.activeEvent?.id).toBe('OTHER');
+      expect(next.resources.sanity).toBe(48);
+    });
+
+    it('feeding him tuna opens the feeding scene', () => {
+      const next = petReducer(createMockState(), {
+        type: 'FEED_CAT',
+        payload: { itemId: 'canned_tuna' },
+      });
+      expect(next.activeEvent?.id).toBe('CAT_EATS_TUNA');
+    });
+
+    it('a player near the edge watches him refuse the food', () => {
+      const s = createMockState();
+      s.resources.sanity = 20;
+      const next = petReducer(s, { type: 'FEED_CAT', payload: { itemId: 'canned_tuna' } });
+      expect(next.activeEvent?.id).toBe('CAT_REJECTS_FOOD');
+      expect(next.pet.hunger).toBe(50);
+    });
+
+    it('will not feed him tuna the player does not have', () => {
+      const s = createMockState();
+      s.resources.canned_tuna = 0;
+      const next = petReducer(s, { type: 'FEED_CAT', payload: { itemId: 'canned_tuna' } });
+      expect(next.pet.hunger).toBe(50);
+      expect(next.activeEvent).toBeNull();
+    });
+  });
+
+  describe('laser pointer', () => {
+    it('plays with him for focus', () => {
+      const s = createMockState();
+      s.inventory = { laser_pointer: true } as unknown as GameState['inventory'];
+      s.resources.focus = 50;
+      const next = petReducer(s, { type: 'PLAY_WITH_CAT', payload: { itemId: 'laser_pointer' } });
+      expect(next.resources.focus).toBe(60);
+      expect(next.pet.cooldowns.play).toBeGreaterThan(Date.now());
+    });
+  });
+
+  describe('his gift', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('a trusting cat finds something, and hands it over when petted', () => {
+      const s = createMockState();
+      s.pet.trust = 60;
+      s.pet.hunger = 80;
+      // First roll: no move, no nap (hungry). Second: the gift roll.
+      vi.spyOn(Math, 'random').mockReturnValueOnce(0.5).mockReturnValueOnce(0.01);
+      const found = petReducer(s, { type: 'PET_RANDOM_MOVE' });
+      expect(found.pet.flags.foundGift).toBe('kardexFragments');
+
+      const given = petReducer(
+        { ...found, resources: { ...found.resources, kardexFragments: 0 } },
+        { type: 'PET_CAT' }
+      );
+      expect(given.resources.kardexFragments).toBe(1);
+      expect(given.pet.flags.foundGift).toBeNull();
+    });
   });
 });

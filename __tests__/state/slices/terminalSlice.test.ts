@@ -1,5 +1,11 @@
 import { createInitialState } from '@/state/initialState';
-import { terminalReducer, TerminalSliceState } from '@/state/slices/terminalSlice.ts';
+import { KARDEX_INTEL_LOGS } from '@/data/flavor.ts';
+import { ASCII_ART } from '@/data/terminalContent.ts';
+import {
+  kardexIntelFlag,
+  terminalReducer,
+  TerminalSliceState,
+} from '@/state/slices/terminalSlice.ts';
 import { AircraftType } from '@/types.ts';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -82,9 +88,10 @@ describe('terminalSlice', () => {
           payload: { command: 'cls', triggerEvent: mockTriggerEvent },
         });
 
-        expect(result.archiveTerminal.output).toHaveLength(2);
+        expect(result.archiveTerminal.output).toHaveLength(ASCII_ART.HEADER.length + 2);
+        expect(result.archiveTerminal.output).not.toContain('old output');
         expect(result.archiveTerminal.output).toContain('> cls');
-        expect(result.archiveTerminal.output).toContain('Screen cleared.');
+        expect(result.archiveTerminal.output).toContain(ASCII_ART.HEADER[0]);
         expect(result.archiveTerminal.lastCommand).toBe('cls');
       });
 
@@ -98,7 +105,8 @@ describe('terminalSlice', () => {
           payload: { command: 'clear', triggerEvent: mockTriggerEvent },
         });
 
-        expect(result.archiveTerminal.output).toHaveLength(2);
+        expect(result.archiveTerminal.output).toHaveLength(ASCII_ART.HEADER.length + 2);
+        expect(result.archiveTerminal.output).not.toContain('old output');
         expect(result.archiveTerminal.output).toContain('> clear');
         expect(result.archiveTerminal.lastCommand).toBe('clear');
       });
@@ -329,6 +337,7 @@ describe('terminalSlice', () => {
         expect(listingLine({ ...state }, 'project_blue_truth.txt')).not.toContain('[LOCKED]');
         const result = run(state, 'open project_blue_truth.txt');
         expect(result.archiveTerminal.output).toContain('PROJECT BLUE TRUTH');
+        expect(result.archiveTerminal.output).toContain(ASCII_ART.EYE[0]);
         expect(result.resources.sanity).toBe(state.resources.sanity - 5);
       });
     });
@@ -359,6 +368,44 @@ describe('terminalSlice', () => {
 
         // Empty command should not produce an error, just echo the prompt
         expect(result.archiveTerminal.output).toContain('> ');
+      });
+    });
+
+    describe('decrypt', () => {
+      it('spends a K-FRAG to read the first unread KARDEX record, and marks it read', () => {
+        const state = createBaseState();
+        state.resources.kardexFragments = 2;
+        const once = run(state, 'decrypt');
+        expect(once.archiveTerminal.output).toContain(KARDEX_INTEL_LOGS[0]);
+        expect(once.resources.kardexFragments).toBe(1);
+        expect(once.flags.storyFlags[kardexIntelFlag(0)]).toBe(true);
+
+        const twice = run(once, 'decrypt');
+        expect(twice.archiveTerminal.output).toContain(KARDEX_INTEL_LOGS[1]);
+      });
+
+      it('reads nothing without a K-FRAG', () => {
+        const result = run(createBaseState(), 'decrypt');
+        expect(result.archiveTerminal.output).toContain(
+          'ERR: NO K-FRAG LOADED. DECRYPTION REQUIRES 1.'
+        );
+        expect(result.flags.storyFlags[kardexIntelFlag(0)]).toBeFalsy();
+      });
+
+      it('shows the last record with its art, then has nothing left', () => {
+        const state = createBaseState();
+        state.resources.kardexFragments = 5;
+        const allButLast = Object.fromEntries(
+          KARDEX_INTEL_LOGS.slice(0, -1).map((_, i) => [kardexIntelFlag(i), true])
+        );
+        state.flags = { ...state.flags, storyFlags: allButLast };
+        const last = run(state, 'decrypt');
+        expect(last.archiveTerminal.output).toContain(ASCII_ART.ALIEN[0]);
+        expect(last.archiveTerminal.output).toContain(KARDEX_INTEL_LOGS.at(-1));
+
+        const done = run(last, 'decrypt');
+        expect(done.resources.kardexFragments).toBe(4);
+        expect(done.archiveTerminal.output.at(-1)).toMatch(/^NO FRAGMENTS LEFT/);
       });
     });
 

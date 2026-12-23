@@ -4,6 +4,7 @@ import { getAllUnlockedFlags } from '../data/levelMilestones.ts';
 import { calculateFocusModifier, resolveFocusSpend } from '../logic/focusSurcharge.ts';
 import { calculateFocusCost } from '../services/CostCalculator.ts';
 import { getLockedFeatureMessage, isActionUnlocked } from '../services/LevelManager.ts';
+import { getActionRequiredLevel } from '../data/featureRegistry.ts';
 import { GameEvent, GameState, TabType } from '../types.ts';
 import { AircraftAction, aircraftReducer } from './slices/aircraftSlice.ts';
 import { aogReducer } from './slices/aogSlice.ts';
@@ -15,7 +16,7 @@ import { EventsAction, eventsReducer } from './slices/eventsSlice.ts';
 import { HangarAction, hangarReducer } from './slices/hangarSlice.ts';
 import { InventoryAction, inventoryReducer } from './slices/inventorySlice.ts';
 import { OfficeAction, officeReducer } from './slices/officeSlice.ts';
-import { PetAction, petReducer } from './slices/petSlice.ts';
+import { PetAction, petReducer, startPetEvent } from './slices/petSlice.ts';
 import { ProcurementAction, procurementReducer } from './slices/procurementSlice.ts'; // Added
 import { ProficiencyAction, proficiencyReducer } from './slices/proficiencySlice.ts';
 import { ResourcesAction, resourcesReducer } from './slices/resourcesSlice.ts';
@@ -54,6 +55,17 @@ import {
  * 3. Maintains compatibility with existing gameReducer patterns
  */
 
+/** Rooms F.O.D. can be in, by the tab the player has open there. */
+const PET_LOCATION_BY_TAB: Partial<Record<TabType, GameState['pet']['location']>> = {
+  [TabType.HANGAR]: 'HANGAR',
+  [TabType.OFFICE]: 'OFFICE',
+  [TabType.CANTEEN]: 'CANTEEN',
+  [TabType.TOOLROOM]: 'TOOLROOM',
+};
+const PET_UNLOCK_LEVEL = getActionRequiredLevel('PET_CAT');
+/** Per second spent in his room: one scene every ~33 minutes. */
+const PET_ENCOUNTER_RATE = 0.0005;
+
 interface ReducerAction {
   type: string;
   payload?: unknown;
@@ -63,11 +75,7 @@ interface ReducerAction {
  * Compose reducers for TICK events
  * Routes to appropriate slices for passive state updates
  */
-export const composeTick = (
-  state: GameState,
-  delta: number,
-  _activeTab: TabType // Future use: for tab-specific passive effects
-): GameState => {
+export const composeTick = (state: GameState, delta: number, activeTab: TabType): GameState => {
   return produce(state, (draft) => {
     // Route to resourcesSlice for passive resource updates
     const resourcesState = {
@@ -232,6 +240,19 @@ export const composeTick = (
       const updatedPet = petReducer(petState, { type: 'PET_RANDOM_MOVE' });
       draft.pet = updatedPet.pet;
     }
+    // F.O.D. in the same room as the player can start a scene of his own
+    // (petEvents.randomEncounters): about once every half hour together.
+    if (
+      draft.resources.level >= PET_UNLOCK_LEVEL &&
+      draft.pet.flags.hasMet &&
+      !draft.pet.flags.isSleeping &&
+      !draft.activeEvent &&
+      PET_LOCATION_BY_TAB[activeTab] === draft.pet.location &&
+      Math.random() < PET_ENCOUNTER_RATE * (delta / 1000)
+    ) {
+      startPetEvent(draft, 'randomEncounters');
+    }
+
     // Periodic hunger increase (every 100 ticks ~ 10s? No, tick delta is passed, but we don't have accumulation here easily without state.
     // We'll just decrement slightly every tick if we want, or rely on random chance.
     if (Math.random() < 0.1) {
@@ -640,6 +661,7 @@ const routeAction = (state: GameState, action: ReducerAction): GameState => {
       draft.resources.sanity = updated.resources.sanity;
       draft.resources.experience = updated.resources.experience;
       draft.resources.kardexFragments = updated.resources.kardexFragments;
+      draft.flags.storyFlags = updated.flags.storyFlags;
       draft.logs = updated.logs;
     });
   }

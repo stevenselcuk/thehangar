@@ -59,9 +59,11 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
         "
         {pet.flags.isSleeping
           ? `${pet.name} is curled up on a pile of rags, twitching slightly.`
-          : pet.flags.isStaringAtNothing
-            ? `${pet.name} is staring intensely at an empty corner of the room. The air feels colder there.`
-            : `${pet.name} is watching you work with unblinking eyes.`}
+          : pet.flags.foundGift
+            ? `${pet.name} is sitting very straight, holding something small in his mouth. He is waiting for you.`
+            : pet.flags.isStaringAtNothing
+              ? `${pet.name} is staring intensely at an empty corner of the room. The air feels colder there.`
+              : `${pet.name} is watching you work with unblinking eyes.`}
         "
       </div>
 
