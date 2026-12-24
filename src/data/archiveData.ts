@@ -39,7 +39,7 @@ export const redactedArchives: Record<
     cost: { type: 'kardexFragments', amount: 1 },
     content: [
       'FLIGHT DATA RECORDER -- PARTIAL RECOVERY:',
-      "AUDIO LOG: ...Approach, this is Four Zero Seven heavy... there is [STATIC] else on board... it's wearing the [REDACTED]'s face...",
+      "AUDIO LOG: ...uala Lumpur Tower, this is Malaysia Three Seven Zero... there is [STATIC] else on board... it's wearing the [REDACTED]'s face...",
       'TELEMETRY: [REDACTED]... impossible rate of climb... [REDACTED]... temperature drop in fwd cargo hold to -90°C.',
       "CARGO MANIFEST (DECRYPTED): Item #4 - 'BIOLOGICAL SPECIMEN - VOID-CLASS CONTAINMENT'.",
       "CONCLUSION: Official report to maintain 'Navigational Error' narrative. All assets related to Project [REDACTED] are now active. Hangar Bay 4 is primary receiving station.",
