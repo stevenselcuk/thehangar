@@ -6,6 +6,7 @@ import { useSound } from '../context/SoundContext.tsx';
 
 import { GameState } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
+import Reveal from './reveal/Reveal.tsx';
 import MailClient from './MailClient.tsx';
 
 import { locationTriggers } from '../data/locationTriggers';
@@ -91,7 +92,7 @@ const OfficeTab: React.FC<{
                 />
               )}
             </div>
-            <div className="mt-4 border-t border-emerald-900/20 pt-4">
+            <Reveal id="MAINTAIN_LOW_PROFILE" className="mt-4 border-t border-emerald-900/20 pt-4">
               <ActionButton
                 actionId="MAINTAIN_LOW_PROFILE"
                 label="Maintain Low Profile"
@@ -101,14 +102,17 @@ const OfficeTab: React.FC<{
                 description="Spend time meticulously aligning your records and covering your tracks. Reduces suspicion."
                 className="border-amber-800 text-amber-500"
               />
-            </div>
+            </Reveal>
             <p className="mt-3 text-[8px] text-emerald-600 uppercase">
               Dusty cabinets filled with Boeing 737 and Airbus A320 diagrams from the 90s.
             </p>
           </div>
 
           {/* Zebra Computer Section */}
-          <div className="p-5 border border-emerald-900/60 bg-black/40">
+          <Reveal
+            id="OPEN_MAINTENANCE_TERMINAL"
+            className="p-5 border border-emerald-900/60 bg-black/40"
+          >
             <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
               Zebra MC9300 Terminal
             </h4>
@@ -122,10 +126,13 @@ const OfficeTab: React.FC<{
               onClick={() => onAction('OPEN_MAINTENANCE_TERMINAL')}
               description="Log into the Maintenance Log & Archive (MLA) to search for technical documents and past repair records."
             />
-          </div>
+          </Reveal>
 
           {/* Networked Printer */}
-          <div className="p-5 border border-emerald-900/60 bg-black/40">
+          <Reveal
+            any={['INSPECT_PRINTER', 'PRINT_FORBIDDEN_PAGE']}
+            className="p-5 border border-emerald-900/60 bg-black/40"
+          >
             <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
               Networked Laser Printer
             </h4>
@@ -147,13 +154,13 @@ const OfficeTab: React.FC<{
                 className="border-red-600 text-red-500 mt-2"
               />
             )}
-          </div>
+          </Reveal>
 
           {/* Data Analytics Station */}
           {(state.resources.fdrData > 0 ||
             state.resources.aimsData > 0 ||
             state.resources.flightComputerMemory > 0) && (
-            <div className="p-5 border border-blue-900/60 bg-blue-950/10 mb-0">
+            <Reveal id="ANALYZE_DATA" className="p-5 border border-blue-900/60 bg-blue-950/10 mb-0">
               <h4 className="text-[10px] text-blue-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-blue-600 pl-3">
                 Flight Data Analysis
               </h4>
@@ -179,11 +186,24 @@ const OfficeTab: React.FC<{
                   className="border-blue-700/50 text-blue-300 hover:bg-blue-900/20"
                 />
               </div>
-            </div>
+            </Reveal>
           )}
 
           {/* PC Assembly Section */}
-          <div className="p-5 border border-emerald-900/60 bg-black/60 relative overflow-hidden">
+          <Reveal
+            any={[
+              'ASSEMBLE_PC',
+              'DIGITAL_STUDY',
+              'BOEING_SUPPORT',
+              'DECRYPT_AMM',
+              'CHECK_INTERNAL_MAIL',
+              'REVIEW_SURVEILLANCE_LOGS',
+              'DEEP_CLEAN_VENTS',
+              'UPGRADE_PC_GPU',
+              'UPGRADE_PC_HDD',
+            ]}
+            className="p-5 border border-emerald-900/60 bg-black/60 relative overflow-hidden"
+          >
             <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
               Windows XP Workstation
             </h4>
@@ -265,11 +285,15 @@ const OfficeTab: React.FC<{
                 </div>
 
                 {/* Internal Mail */}
-                <div className="mt-6 border-t border-emerald-900/30 pt-4">
+                <Reveal
+                  id="CHECK_INTERNAL_MAIL"
+                  className="mt-6 border-t border-emerald-900/30 pt-4"
+                >
                   <h5 className="text-[9px] text-emerald-600 uppercase mb-3 font-bold tracking-widest">
                     Internal Mail Client
                   </h5>
                   <ActionButton
+                    actionId="CHECK_INTERNAL_MAIL"
                     label={`Check Internal Mail (${unreadMailCount})`}
                     onClick={() => {
                       play('CLICK');
@@ -280,10 +304,13 @@ const OfficeTab: React.FC<{
                     description="Access the internal network. New messages may contain warnings, policy updates, or... something else."
                     className={unreadMailCount > 0 ? 'glow-pulse-border' : ''}
                   />
-                </div>
+                </Reveal>
 
                 {/* System Maintenance */}
-                <div className="mt-6 border-t border-emerald-900/30 pt-4">
+                <Reveal
+                  any={['REVIEW_SURVEILLANCE_LOGS', 'DEEP_CLEAN_VENTS']}
+                  className="mt-6 border-t border-emerald-900/30 pt-4"
+                >
                   <h5 className="text-[9px] text-emerald-600 uppercase mb-3 font-bold tracking-widest">
                     System Maintenance
                   </h5>
@@ -302,10 +329,13 @@ const OfficeTab: React.FC<{
                     cost={{ label: 'FOCUS', value: 15 }}
                     description="A mundane task. Clear out the dust from the server rack. You never know what you'll find."
                   />
-                </div>
+                </Reveal>
 
                 {/* PC Upgrades Sub-section */}
-                <div className="mt-6 border-t border-emerald-900/30 pt-4">
+                <Reveal
+                  any={['UPGRADE_PC_GPU', 'UPGRADE_PC_HDD']}
+                  className="mt-6 border-t border-emerald-900/30 pt-4"
+                >
                   <h5 className="text-[9px] text-emerald-600 uppercase mb-3 font-bold tracking-widest">
                     Hardware Upgrades
                   </h5>
@@ -334,13 +364,16 @@ const OfficeTab: React.FC<{
                       </div>
                     )}
                   </div>
-                </div>
+                </Reveal>
               </div>
             )}
-          </div>
+          </Reveal>
 
           {/* Staff Delegation */}
-          <div className="p-5 border border-emerald-900/60 bg-black/40 relative">
+          <Reveal
+            id="DELEGATE_NIGHT_CREW"
+            className="p-5 border border-emerald-900/60 bg-black/40 relative"
+          >
             <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest">
               Automation Control
             </h4>
@@ -414,7 +447,7 @@ const OfficeTab: React.FC<{
                 </div>
               </div>
             )}
-          </div>
+          </Reveal>
         </>
       )}
       {/* Endgame Options: shown only at the final level, per logic/storyState */}
@@ -423,7 +456,10 @@ const OfficeTab: React.FC<{
         const offered = (['GOVT', 'CRAZY'] as const).filter((id) => endings[id].available);
         if (offered.length === 0) return null;
         return (
-          <div className="p-5 border border-purple-900/60 bg-purple-950/20 mt-8 relative overflow-hidden">
+          <Reveal
+            any={offered.map((id) => ENDINGS[id].action)}
+            className="p-5 border border-purple-900/60 bg-purple-950/20 mt-8 relative overflow-hidden"
+          >
             <h4 className="text-[10px] text-purple-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-purple-600 pl-3">
               Final Protocols
             </h4>
@@ -431,6 +467,7 @@ const OfficeTab: React.FC<{
               {offered.map((id) => (
                 <ActionButton
                   key={id}
+                  actionId={ENDINGS[id].action}
                   label={ENDINGS[id].label}
                   onClick={() => onAction(ENDINGS[id].action)}
                   description={ENDINGS[id].prompt}
@@ -442,7 +479,7 @@ const OfficeTab: React.FC<{
                 />
               ))}
             </div>
-          </div>
+          </Reveal>
         );
       })()}
     </div>

@@ -3,6 +3,7 @@ import { playSfx } from '../utils/sfx.ts';
 import React, { memo, useEffect, useState } from 'react';
 import { getActionRequiredLevel } from '../data/featureRegistry.ts';
 import { useFocusCostModifier, usePlayerLevel } from './FocusCostContext.ts';
+import { useReveal } from './reveal/RevealContext.ts';
 import { formatUnlockHint, usePlayerXp } from './PlayerXpContext.ts';
 import { Tooltip } from './common/Tooltip';
 
@@ -21,6 +22,8 @@ export interface ActionButtonProps {
    * player's level has not unlocked shows as locked, with the level it needs.
    */
   actionId?: string;
+  /** Reveal id, when it differs from actionId (one action, many cards). */
+  revealId?: string;
 }
 
 const playClick = () => {
@@ -113,7 +116,10 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
   className = '',
   sanity = 100, // Default to 100 if not provided
   actionId,
+  revealId,
 }) => {
+  const reveal = useReveal();
+  const gateId = revealId ?? actionId;
   const [active, setActive] = useState(false);
   // Bumped when a cooldown completes, to replay the completion flash.
   const [doneCount, setDoneCount] = useState(0);
@@ -249,7 +255,9 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
     ) : null;
 
   const buttonContent = (
-    <div className={`group relative mb-4 ${className}`}>
+    <div
+      className={`group relative mb-4 ${className}${gateId && reveal.fresh(gateId) ? ' ui-reveal' : ''}`}
+    >
       <button
         onClick={handleClick}
         disabled={disabled || active || isSpamLocked}
@@ -257,7 +265,7 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
         data-hotkey-disabled={disabled ? 'true' : undefined}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className={`w-full relative h-12 border border-emerald-900 bg-transparent overflow-hidden ${HOTKEY_BADGE_CLASSES}
+        className={`w-full relative h-12 border border-emerald-900 bg-transparent overflow-hidden ${reveal.has('ui.hotkeys') ? HOTKEY_BADGE_CLASSES : ''}
             ${disabled || isSpamLocked ? 'opacity-30 cursor-not-allowed' : 'hover:border-emerald-400 hover:bg-emerald-950/20 active:translate-y-0.5'}
           `}
       >
@@ -289,6 +297,9 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
     </div>
   );
 
+  // Not open yet: the player does not get to see it exists.
+  if (gateId && !reveal.has(gateId)) return null;
+
   if (tooltipContent) {
     return (
       <Tooltip content={tooltipContent} className="block w-full">
@@ -312,7 +323,8 @@ export default memo(ActionButtonComponent, (prevProps, nextProps) => {
     prevProps.description === nextProps.description &&
     prevProps.className === nextProps.className &&
     prevProps.sanity === nextProps.sanity &&
-    prevProps.actionId === nextProps.actionId
+    prevProps.actionId === nextProps.actionId &&
+    prevProps.revealId === nextProps.revealId
     // Note: onClick and onStart are intentionally not compared
   );
 });

@@ -7,6 +7,9 @@ import CrtOverlay from './components/CrtOverlay.tsx';
 import CursorEffect from './components/CursorEffect.tsx';
 import HazardBar from './components/HazardBar.tsx';
 import ResourceBar from './components/ResourceBar.tsx';
+import RevealProvider from './components/reveal/RevealProvider.tsx';
+import { RESOURCE_REVEAL_IDS } from './data/unlocks.ts';
+import { isRevealed } from './logic/unlockEngine.ts';
 import SEO from './components/SEO.tsx';
 import Sidebar from './components/Sidebar.tsx';
 import { DevModeProvider } from './context/DevModeContext.tsx';
@@ -233,11 +236,25 @@ const AppContent: React.FC = () => {
     prevHealthRef.current = state.resources.health;
   }, [state.resources.health, play]);
 
+  // Progressive reveal: what the player has been shown so far.
+  const rv = (id: string) => isRevealed(state.progression, id);
+  const fresh = (id: string) => {
+    const at = state.progression?.unlocked[id];
+    return at !== undefined && at > 0 && state.time.totalPlayTime - at < 6000;
+  };
+  const isTabOpen = (t: TabType) => isTabUnlocked(t, state) && rv(`tab.${t}`);
+  const showHeader = rv('ui.header');
+  const showTabs = rv('ui.tabs');
+  const showLog = rv('ui.log');
+  const showResources = RESOURCE_REVEAL_IDS.some(rv);
+
   // Redirect if active tab is locked
   useEffect(() => {
-    if (!isTabUnlocked(activeTab, state)) {
+    const open = (t: TabType) =>
+      isTabUnlocked(t, state) && isRevealed(state.progression, `tab.${t}`);
+    if (!open(activeTab)) {
       // Find first unlocked tab
-      const firstUnlocked = Object.values(TabType).find((t) => isTabUnlocked(t, state));
+      const firstUnlocked = Object.values(TabType).find(open);
       if (firstUnlocked) {
         setActiveTab(firstUnlocked);
       }
@@ -439,295 +456,334 @@ const AppContent: React.FC = () => {
   const rootClasses = `flex flex-col h-dvh select-none bg-black text-emerald-500 overflow-hidden ${state.flags.isHallucinating ? 'hallucination' : ''} ${state.flags.isAfraid ? 'fear-state' : ''} ${state.resources.sanity < 40 ? 'breathing-ui' : ''}`;
 
   return (
-    <div className={rootClasses}>
-      {/* Blackout Overlay */}
-      <div
-        className={`fixed inset-0 z-[2000] bg-black transition-opacity duration-[1500ms] ${isBlackout ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-      />
+    <RevealProvider progression={state.progression} playTime={state.time.totalPlayTime}>
+      <div className={rootClasses}>
+        {/* Blackout Overlay */}
+        <div
+          className={`fixed inset-0 z-[2000] bg-black transition-opacity duration-[1500ms] ${isBlackout ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        />
 
-      <h1 className="sr-only">The Hangar: An Incremental Mystery RPG</h1>
+        <h1 className="sr-only">The Hangar: An Incremental Mystery RPG</h1>
 
-      <SEO
-        title={`THE HANGAR // ${activeTab.replace(/_/g, ' ')}`}
-        description="Uncover a terrifying conspiracy in this text-based incremental mystery game."
-        keywords="incremental game, text rpg, mystery, horror, aviation, mechanic"
-      />
+        <SEO
+          title={`THE HANGAR // ${activeTab.replace(/_/g, ' ')}`}
+          description="Uncover a terrifying conspiracy in this text-based incremental mystery game."
+          keywords="incremental game, text rpg, mystery, horror, aviation, mechanic"
+        />
 
-      {isAboutModalOpen && (
-        <ErrorBoundary scope="panel" onClose={() => setIsAboutModalOpen(false)}>
+        {isAboutModalOpen && (
+          <ErrorBoundary scope="panel" onClose={() => setIsAboutModalOpen(false)}>
+            <Suspense fallback={<LoadingFallback />}>
+              <AboutModal
+                state={state}
+                onAction={onAction}
+                onClose={() => setIsAboutModalOpen(false)}
+                onReset={handleAppReset}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+        {isIdCardOpen && (
+          <ErrorBoundary scope="panel" onClose={() => setIsIdCardOpen(false)}>
+            <Suspense fallback={<LoadingFallback />}>
+              <PersonalIdCardModal state={state} onClose={() => setIsIdCardOpen(false)} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+        {isArchiveTerminalOpen && (
+          <ErrorBoundary scope="panel" onClose={() => setIsArchiveTerminalOpen(false)}>
+            <Suspense fallback={<LoadingFallback />}>
+              <ArchiveTerminalModal
+                state={state}
+                onAction={onAction}
+                onClose={() => setIsArchiveTerminalOpen(false)}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+        {isMaintenanceTerminalOpen && (
+          <ErrorBoundary scope="panel" onClose={() => setIsMaintenanceTerminalOpen(false)}>
+            <Suspense fallback={<LoadingFallback />}>
+              <MaintenanceTerminalModal
+                state={state}
+                onAction={onAction}
+                onClose={() => setIsMaintenanceTerminalOpen(false)}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+        {isBulletinBoardOpen && (
+          <ErrorBoundary scope="panel" onClose={() => setIsBulletinBoardOpen(false)}>
+            <Suspense fallback={<LoadingFallback />}>
+              <BulletinBoardModal state={state} onClose={() => setIsBulletinBoardOpen(false)} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+
+        {pendingMinigame && (
+          <ErrorBoundary scope="panel" onClose={() => setPendingMinigame(null)}>
+            <Suspense fallback={<LoadingFallback />}>
+              <MinigameHost
+                actionType={pendingMinigame.type}
+                state={state}
+                onCancel={() => setPendingMinigame(null)}
+                onComplete={(result) => {
+                  const { type, payload } = pendingMinigame;
+                  setPendingMinigame(null);
+                  onAction(type, { ...payload, minigameResult: result });
+                }}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+
+        {state.calibrationMinigame.active && (
           <Suspense fallback={<LoadingFallback />}>
-            <AboutModal
-              state={state}
-              onAction={onAction}
-              onClose={() => setIsAboutModalOpen(false)}
-              onReset={handleAppReset}
+            <CalibrationMinigame
+              toolLabel={state.calibrationMinigame.toolLabel || ''}
+              fatigue={state.hfStats.fatigue}
+              onComplete={(result) =>
+                onAction('FINISH_CALIBRATION_MINIGAME', {
+                  toolId: state.calibrationMinigame.toolId,
+                  result,
+                })
+              }
             />
           </Suspense>
-        </ErrorBoundary>
-      )}
-      {isIdCardOpen && (
-        <ErrorBoundary scope="panel" onClose={() => setIsIdCardOpen(false)}>
-          <Suspense fallback={<LoadingFallback />}>
-            <PersonalIdCardModal state={state} onClose={() => setIsIdCardOpen(false)} />
-          </Suspense>
-        </ErrorBoundary>
-      )}
-      {isArchiveTerminalOpen && (
-        <ErrorBoundary scope="panel" onClose={() => setIsArchiveTerminalOpen(false)}>
-          <Suspense fallback={<LoadingFallback />}>
-            <ArchiveTerminalModal
-              state={state}
-              onAction={onAction}
-              onClose={() => setIsArchiveTerminalOpen(false)}
-            />
-          </Suspense>
-        </ErrorBoundary>
-      )}
-      {isMaintenanceTerminalOpen && (
-        <ErrorBoundary scope="panel" onClose={() => setIsMaintenanceTerminalOpen(false)}>
-          <Suspense fallback={<LoadingFallback />}>
-            <MaintenanceTerminalModal
-              state={state}
-              onAction={onAction}
-              onClose={() => setIsMaintenanceTerminalOpen(false)}
-            />
-          </Suspense>
-        </ErrorBoundary>
-      )}
-      {isBulletinBoardOpen && (
-        <ErrorBoundary scope="panel" onClose={() => setIsBulletinBoardOpen(false)}>
-          <Suspense fallback={<LoadingFallback />}>
-            <BulletinBoardModal state={state} onClose={() => setIsBulletinBoardOpen(false)} />
-          </Suspense>
-        </ErrorBoundary>
-      )}
+        )}
 
-      {pendingMinigame && (
-        <ErrorBoundary scope="panel" onClose={() => setPendingMinigame(null)}>
-          <Suspense fallback={<LoadingFallback />}>
-            <MinigameHost
-              actionType={pendingMinigame.type}
-              state={state}
-              onCancel={() => setPendingMinigame(null)}
-              onComplete={(result) => {
-                const { type, payload } = pendingMinigame;
-                setPendingMinigame(null);
-                onAction(type, { ...payload, minigameResult: result });
-              }}
-            />
+        {isDevModeActive && (
+          <Suspense fallback={null}>
+            <DevModeModal gameState={state} dispatch={dispatch} onReset={handleAppReset} />
           </Suspense>
-        </ErrorBoundary>
-      )}
+        )}
 
-      {state.calibrationMinigame.active && (
-        <Suspense fallback={<LoadingFallback />}>
-          <CalibrationMinigame
-            toolLabel={state.calibrationMinigame.toolLabel || ''}
-            fatigue={state.hfStats.fatigue}
-            onComplete={(result) =>
-              onAction('FINISH_CALIBRATION_MINIGAME', {
-                toolId: state.calibrationMinigame.toolId,
-                result,
-              })
-            }
-          />
-        </Suspense>
-      )}
-
-      {isDevModeActive && (
-        <Suspense fallback={null}>
-          <DevModeModal gameState={state} dispatch={dispatch} onReset={handleAppReset} />
-        </Suspense>
-      )}
-
-      <header className="border-b border-emerald-900 bg-[var(--bg-raised)] z-50 flex flex-col md:flex-row md:items-stretch md:h-14 shrink-0 transition-all duration-300">
-        {/* Top Row (Mobile): Logo + Status / Left Side (Desktop): Logo + Tabs */}
-        <div className="flex items-center justify-between md:justify-start w-full md:w-auto border-b md:border-b-0 border-emerald-900/50 md:border-r h-12 md:h-auto px-4 md:px-0">
+        {!showHeader && (
           <button
+            type="button"
             onClick={() => {
               play('CLICK');
               setIsAboutModalOpen(true);
             }}
-            title="Open your personnel file (skills, profile)"
-            aria-label={
-              state.proficiency.skillPoints > 0
-                ? `Open your personnel file: ${state.proficiency.skillPoints} skill points to spend`
-                : 'Open your personnel file'
-            }
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-sm flex-shrink-0 md:ml-4 md:mr-4 flex items-center text-left"
+            className="fixed top-2 right-3 z-50 px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-widest text-emerald-700 hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            aria-label="System settings"
           >
-            <span className="relative">
-              <img
-                src="/images/logo.png"
-                alt="THE HANGAR logo"
-                className="h-6 w-6 md:h-8 md:w-8 transition-all duration-300"
-              />
-              {state.proficiency.skillPoints > 0 && (
-                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center ">
-                  {state.proficiency.skillPoints}
-                </span>
-              )}
-            </span>
-            <div className="hidden md:flex flex-col ml-3 justify-center">
-              <span className="text-emerald-500 font-bold uppercase tracking-widest text-xs leading-none">
-                WALKER & MORLEY
-              </span>
-              <span className="text-emerald-600 text-[9px] uppercase tracking-[0.2em] leading-none mt-1">
-                Maintaining the Unseen
-              </span>
-            </div>
+            [SYS]
           </button>
+        )}
+        {showHeader && (
+          <header
+            className={`border-b border-emerald-900 bg-[var(--bg-raised)] z-50 flex flex-col md:flex-row md:items-stretch md:h-14 shrink-0 transition-all duration-300${fresh('ui.header') ? ' ui-reveal' : ''}`}
+          >
+            {/* Top Row (Mobile): Logo + Status / Left Side (Desktop): Logo + Tabs */}
+            <div className="flex items-center justify-between md:justify-start w-full md:w-auto border-b md:border-b-0 border-emerald-900/50 md:border-r h-12 md:h-auto px-4 md:px-0">
+              <button
+                onClick={() => {
+                  play('CLICK');
+                  setIsAboutModalOpen(true);
+                }}
+                title="Open your personnel file (skills, profile)"
+                aria-label={
+                  state.proficiency.skillPoints > 0
+                    ? `Open your personnel file: ${state.proficiency.skillPoints} skill points to spend`
+                    : 'Open your personnel file'
+                }
+                className="focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-sm flex-shrink-0 md:ml-4 md:mr-4 flex items-center text-left"
+              >
+                <span className="relative">
+                  <img
+                    src="/images/logo.png"
+                    alt="THE HANGAR logo"
+                    className="h-6 w-6 md:h-8 md:w-8 transition-all duration-300"
+                  />
+                  {state.proficiency.skillPoints > 0 && (
+                    <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center ">
+                      {state.proficiency.skillPoints}
+                    </span>
+                  )}
+                </span>
+                <div className="hidden md:flex flex-col ml-3 justify-center">
+                  <span className="text-emerald-500 font-bold uppercase tracking-widest text-xs leading-none">
+                    WALKER & MORLEY
+                  </span>
+                  <span className="text-emerald-600 text-[9px] uppercase tracking-[0.2em] leading-none mt-1">
+                    Maintaining the Unseen
+                  </span>
+                </div>
+              </button>
 
-          {/* Mobile Status Display (Hidden on Desktop) */}
-          <div className="md:hidden flex items-center space-x-2 text-[10px] uppercase font-bold text-emerald-600">
-            {isSaving && <div className="text-emerald-400 text-[8px] tracking-[0.2em]">SYNC</div>}
-            <button
-              onClick={() => {
-                play('CLICK');
-                setIsResourceDrawerOpen(!isResourceDrawerOpen);
-              }}
-              className={`ml-2 px-2 py-1 border ${isResourceDrawerOpen ? 'border-emerald-500 text-emerald-500 bg-emerald-900/20' : 'border-emerald-900/50 text-emerald-500'} rounded transition-colors`}
-            >
-              RESOURCES {isResourceDrawerOpen ? '▲' : '▼'}
-            </button>
-          </div>
-
-          <div className="hidden md:flex bg-[var(--bg)] border-l border-emerald-900/50 h-full">
-            {Object.values(TabType)
-              .filter(
-                (t) => (t !== TabType.AOG_DEPLOYMENT || state.aog.active) && isTabUnlocked(t, state)
-              )
-              .map((t) => (
+              {/* Mobile Status Display (Hidden on Desktop) */}
+              <div className="md:hidden flex items-center space-x-2 text-[10px] uppercase font-bold text-emerald-600">
+                {isSaving && (
+                  <div className="text-emerald-400 text-[8px] tracking-[0.2em]">SYNC</div>
+                )}
                 <button
-                  key={t}
                   onClick={() => {
                     play('CLICK');
-                    setActiveTab(t);
+                    setIsResourceDrawerOpen(!isResourceDrawerOpen);
                   }}
-                  className={`px-4 min-w-[120px] h-full border-r border-emerald-900/50 last:border-r-0 text-[10px] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-inset whitespace-nowrap
-                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_10%,transparent)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
+                  className={`ml-2 px-2 py-1 border ${isResourceDrawerOpen ? 'border-emerald-500 text-emerald-500 bg-emerald-900/20' : 'border-emerald-900/50 text-emerald-500'} rounded transition-colors`}
                 >
-                  <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
+                  RESOURCES {isResourceDrawerOpen ? '▲' : '▼'}
                 </button>
-              ))}
-          </div>
-        </div>
+              </div>
 
-        {/* Mobile Tabs Row (Scrollable) */}
-        <div className="md:hidden flex overflow-x-auto scrollbar-hide bg-[var(--bg)] border-b border-emerald-900/50 h-10 w-full">
-          {Object.values(TabType)
-            .filter(
-              (t) => (t !== TabType.AOG_DEPLOYMENT || state.aog.active) && isTabUnlocked(t, state)
-            )
-            .map((t) => (
-              <button
-                key={t}
-                onClick={() => {
-                  // Center the clicked tab if possible - simple smooth scroll to view
-                  const btn = document.getElementById(`tab-btn-${t}`);
-                  btn?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                  play('CLICK');
-                  setActiveTab(t);
-                }}
-                id={`tab-btn-${t}`}
-                className={`flex-shrink-0 px-4 h-full border-r border-emerald-900/50 text-[10px] uppercase transition-all duration-200 focus:outline-none whitespace-nowrap flex items-center
+              {showTabs && (
+                <div
+                  className={`hidden md:flex bg-[var(--bg)] border-l border-emerald-900/50 h-full${fresh('ui.tabs') ? ' ui-reveal' : ''}`}
+                >
+                  {Object.values(TabType)
+                    .filter(
+                      (t) => (t !== TabType.AOG_DEPLOYMENT || state.aog.active) && isTabOpen(t)
+                    )
+                    .map((t) => (
+                      <button
+                        key={t}
+                        onClick={() => {
+                          play('CLICK');
+                          setActiveTab(t);
+                        }}
+                        className={`px-4 min-w-[120px] h-full border-r border-emerald-900/50 last:border-r-0 text-[10px] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-inset whitespace-nowrap
                   ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_10%,transparent)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
-              >
-                <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
-              </button>
-            ))}
-        </div>
+                      >
+                        <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
+                      </button>
+                    ))}
+                </div>
+              )}
+            </div>
 
-        {/* Desktop Status (Hidden on Mobile) */}
-        <div className="hidden md:flex items-stretch space-x-6 text-[10px] uppercase font-bold text-emerald-600 ml-auto">
-          {isSaving && (
-            <div className="text-emerald-400 text-[8px] tracking-[0.2em] self-center">
-              SYNCING...
+            {/* Mobile Tabs Row (Scrollable) */}
+            {showTabs && (
+              <div className="md:hidden flex overflow-x-auto scrollbar-hide bg-[var(--bg)] border-b border-emerald-900/50 h-10 w-full">
+                {Object.values(TabType)
+                  .filter((t) => (t !== TabType.AOG_DEPLOYMENT || state.aog.active) && isTabOpen(t))
+                  .map((t) => (
+                    <button
+                      key={t}
+                      onClick={() => {
+                        // Center the clicked tab if possible - simple smooth scroll to view
+                        const btn = document.getElementById(`tab-btn-${t}`);
+                        btn?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'nearest',
+                          inline: 'center',
+                        });
+                        play('CLICK');
+                        setActiveTab(t);
+                      }}
+                      id={`tab-btn-${t}`}
+                      className={`flex-shrink-0 px-4 h-full border-r border-emerald-900/50 text-[10px] uppercase transition-all duration-200 focus:outline-none whitespace-nowrap flex items-center
+                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_10%,transparent)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
+                    >
+                      <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
+                    </button>
+                  ))}
+              </div>
+            )}
+
+            {/* Desktop Status (Hidden on Mobile) */}
+            <div className="hidden md:flex items-stretch space-x-6 text-[10px] uppercase font-bold text-emerald-600 ml-auto">
+              {isSaving && (
+                <div className="text-emerald-400 text-[8px] tracking-[0.2em] self-center">
+                  SYNCING...
+                </div>
+              )}
+            </div>
+          </header>
+        )}
+        <HazardBar hazards={state.activeHazards} />
+
+        {/* Resource Bar - Sliding Drawer on Mobile */}
+        {showResources && (
+          <div
+            className={`overflow-hidden transition-all duration-300 ease-in-out ${isResourceDrawerOpen ? 'max-h-[500px] border-b border-emerald-900/50' : 'max-h-0 md:max-h-none'} md:block`}
+          >
+            <ResourceBar
+              resources={state.resources}
+              inventory={state.inventory}
+              hfStats={state.hfStats}
+              flags={state.flags}
+            />
+          </div>
+        )}
+
+        <div className="flex flex-1 overflow-hidden">
+          <div
+            className={
+              showLog
+                ? `w-full md:w-1/2 p-4 md:p-6 overflow-y-auto border-r border-emerald-900/20 bg-[#0d0d0d] ${mobileView === 'ACTIONS' ? 'block' : 'hidden md:block'}`
+                : 'w-full p-4 md:p-6 overflow-y-auto bg-[#0d0d0d] flex justify-center'
+            }
+          >
+            <ErrorBoundary
+              key={`${activeTab}-${panelResets}`}
+              scope="panel"
+              onClose={() => setPanelResets((n) => n + 1)}
+            >
+              <div className={showLog ? 'ui-tab-in' : 'ui-tab-in w-full max-w-xl pt-[12vh]'}>
+                <ActionPanel
+                  activeTab={activeTab}
+                  state={state}
+                  onAction={onAction}
+                  onOpenBulletinBoard={() => setIsBulletinBoardOpen(true)}
+                />
+              </div>
+            </ErrorBoundary>
+          </div>
+          {showLog && (
+            <div
+              className={`w-full md:w-1/2 p-4 md:p-6 bg-[var(--bg-raised)] overflow-y-auto ${mobileView === 'LOGS' ? 'block' : 'hidden md:block'}${fresh('ui.log') ? ' ui-reveal' : ''}`}
+            >
+              <Sidebar logs={state.logs} />
             </div>
           )}
         </div>
-      </header>
-      <HazardBar hazards={state.activeHazards} />
 
-      {/* Resource Bar - Sliding Drawer on Mobile */}
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${isResourceDrawerOpen ? 'max-h-[500px] border-b border-emerald-900/50' : 'max-h-0 md:max-h-none'} md:block`}
-      >
-        <ResourceBar
-          resources={state.resources}
-          inventory={state.inventory}
-          hfStats={state.hfStats}
-          flags={state.flags}
-        />
-      </div>
-
-      <div className="flex flex-1 overflow-hidden">
-        <div
-          className={`w-full md:w-1/2 p-4 md:p-6 overflow-y-auto border-r border-emerald-900/20 bg-[#0d0d0d] ${mobileView === 'ACTIONS' ? 'block' : 'hidden md:block'}`}
-        >
-          <ErrorBoundary
-            key={`${activeTab}-${panelResets}`}
-            scope="panel"
-            onClose={() => setPanelResets((n) => n + 1)}
+        {/* Mobile bottom bar: switch between the active panel and the log */}
+        {showLog && (
+          <nav
+            aria-label="Mobile view"
+            className="md:hidden shrink-0 flex border-t border-emerald-900/60 bg-[var(--bg)] pb-[env(safe-area-inset-bottom)]"
           >
-            <div className="ui-tab-in">
-              <ActionPanel
-                activeTab={activeTab}
-                state={state}
-                onAction={onAction}
-                onOpenBulletinBoard={() => setIsBulletinBoardOpen(true)}
-              />
-            </div>
-          </ErrorBoundary>
-        </div>
-        <div
-          className={`w-full md:w-1/2 p-4 md:p-6 bg-[var(--bg-raised)] overflow-y-auto ${mobileView === 'LOGS' ? 'block' : 'hidden md:block'}`}
-        >
-          <Sidebar logs={state.logs} />
-        </div>
-      </div>
-
-      {/* Mobile bottom bar: switch between the active panel and the log */}
-      <nav
-        aria-label="Mobile view"
-        className="md:hidden shrink-0 flex border-t border-emerald-900/60 bg-[var(--bg)] pb-[env(safe-area-inset-bottom)]"
-      >
-        {(
-          [
-            { id: 'ACTIONS', label: 'Active Panel', sub: activeTab.replace(/_/g, ' ') },
-            { id: 'LOGS', label: 'System Logs', sub: `${state.logs.length} entries` },
-          ] as const
-        ).map(({ id, label, sub }) => {
-          const isActive = mobileView === id;
-          const showCount = id === 'LOGS' && badges.newLogCount > 0;
-          return (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => {
-                play('CLICK');
-                setMobileView(id);
-              }}
-              className={`relative flex-1 min-h-[52px] flex flex-col items-center justify-center gap-0.5 uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400 ${isActive ? 'text-emerald-300 bg-emerald-900/20 shadow-[inset_0_2px_0_0_rgb(16,185,129)]' : 'text-emerald-500 hover:bg-emerald-900/10'}`}
-            >
-              <span className="text-[11px] font-bold flex items-center gap-1.5">
-                {label}
-                {showCount && (
-                  <span className="min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center">
-                    {badges.newLogCount > 9 ? '9+' : badges.newLogCount}
-                    <span className="sr-only"> new</span>
+            {(
+              [
+                { id: 'ACTIONS', label: 'Active Panel', sub: activeTab.replace(/_/g, ' ') },
+                { id: 'LOGS', label: 'System Logs', sub: `${state.logs.length} entries` },
+              ] as const
+            ).map(({ id, label, sub }) => {
+              const isActive = mobileView === id;
+              const showCount = id === 'LOGS' && badges.newLogCount > 0;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    play('CLICK');
+                    setMobileView(id);
+                  }}
+                  className={`relative flex-1 min-h-[52px] flex flex-col items-center justify-center gap-0.5 uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400 ${isActive ? 'text-emerald-300 bg-emerald-900/20 shadow-[inset_0_2px_0_0_rgb(16,185,129)]' : 'text-emerald-500 hover:bg-emerald-900/10'}`}
+                >
+                  <span className="text-[11px] font-bold flex items-center gap-1.5">
+                    {label}
+                    {showCount && (
+                      <span className="min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center">
+                        {badges.newLogCount > 9 ? '9+' : badges.newLogCount}
+                        <span className="sr-only"> new</span>
+                      </span>
+                    )}
                   </span>
-                )}
-              </span>
-              <span className="text-[9px] text-zinc-400 tracking-widest truncate max-w-[90%]">
-                {sub}
-              </span>
-            </button>
-          );
-        })}
-      </nav>
-    </div>
+                  <span className="text-[9px] text-zinc-400 tracking-widest truncate max-w-[90%]">
+                    {sub}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
+      </div>
+    </RevealProvider>
   );
 };
 

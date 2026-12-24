@@ -11,6 +11,7 @@
 
 import type { AircraftScenario, GameEvent, GameState, JobCard } from '@/types';
 import { AircraftType, SuitType } from '@/types';
+import { unlockAll } from '@/logic/unlockEngine';
 
 /**
  * Fresh game state - player just started
@@ -282,6 +283,7 @@ export const initialGameState: GameState = {
   },
   playerName: '[REDACTED]',
   employeeId: '000-0-00',
+  progression: unlockAll(),
 };
 
 /**

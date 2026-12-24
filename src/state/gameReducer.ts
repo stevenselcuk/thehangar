@@ -3,6 +3,7 @@ import { produce } from 'immer';
 import { getMilestoneForLevel } from '../data/levelMilestones.ts';
 import { GameState, LogMessage } from '../types.ts';
 import { addLogToDraft } from '../services/logService.ts';
+import { evaluateUnlocks, recordAction } from '../logic/unlockEngine.ts';
 
 // Service layer imports
 import { composeAction, composeTick, ROUTED_ACTIONS } from './reducerComposer.ts';
@@ -77,6 +78,7 @@ export const gameReducer = (state: GameState, action: GameReducerAction): GameSt
 
         // Delegate to extracted logic
         processTick(draft, delta, triggerEvent, activeTab);
+        evaluateUnlocks(draft as unknown as GameState);
 
         if (draft.activeJob && draft.activeJob.timeLeft <= 0) {
           // Already handled in processTick, but legacy safety?
@@ -125,6 +127,8 @@ export const gameReducer = (state: GameState, action: GameReducerAction): GameSt
           });
           break;
         }
+
+        recordAction(draft as unknown as GameState, type, payload);
 
         // Route actions through composer first
         if (ROUTED_ACTIONS.has(type)) {

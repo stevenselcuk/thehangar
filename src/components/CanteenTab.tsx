@@ -2,6 +2,7 @@ import React from 'react';
 import { vendingData } from '../data/vending.ts';
 import { GameState } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
+import Reveal from './reveal/Reveal.tsx';
 
 import { locationTriggers } from '../data/locationTriggers';
 
@@ -33,7 +34,10 @@ const CanteenTab: React.FC<{
       <div className="grid grid-cols-1 gap-8">
         {/* Janitor Section */}
         {state.flags.janitorPresent && (
-          <div className="p-6 border-2 border-purple-900/70 bg-purple-950/10 ">
+          <Reveal
+            id="JANITOR_INTERACTION"
+            className="p-6 border-2 border-purple-900/70 bg-purple-950/10 "
+          >
             <h4 className="text-[11px] text-purple-400 uppercase mb-4 font-bold tracking-widest">
               You are not alone.
             </h4>
@@ -49,11 +53,14 @@ const CanteenTab: React.FC<{
               description="A silent acknowledgment. Unpredictable consequences."
               className="border-purple-600 text-purple-300"
             />
-          </div>
+          </Reveal>
         )}
 
         {/* Vending Section */}
-        <div className="p-6 border-2 border-emerald-900 bg-black/40 relative overflow-hidden shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_5%,transparent)]">
+        <Reveal
+          any={['BUY_VENDING', 'KICK_VENDING_MACHINE']}
+          className="p-6 border-2 border-emerald-900 bg-black/40 relative overflow-hidden shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_5%,transparent)]"
+        >
           <div className="absolute top-0 right-4 h-full w-px bg-emerald-900/10" />
           <h4 className="text-[11px] text-emerald-500 uppercase mb-6 font-bold tracking-widest border-l-4 border-emerald-600 pl-3">
             VENDING UNIT: X4-MODULAR
@@ -87,10 +94,13 @@ const CanteenTab: React.FC<{
           <div className="mt-4 text-[7px] text-emerald-600 uppercase font-mono tracking-tighter text-right">
             // MANAGEMENT RESERVES THE RIGHT TO FLUCTUATE PRICING BASED ON DEMAND
           </div>
-        </div>
+        </Reveal>
 
         {/* Downtime Area */}
-        <div className="p-6 border border-emerald-900/40 bg-zinc-950/20">
+        <Reveal
+          any={['NAP_TABLE', 'READ_MAGAZINE', 'TALK_TO_REGULAR', 'RUMMAGE_LOST_FOUND']}
+          className="p-6 border border-emerald-900/40 bg-zinc-950/20"
+        >
           <h4 className="text-[11px] text-emerald-600 uppercase mb-6 font-bold tracking-widest">
             Downtime Area
           </h4>
@@ -142,7 +152,7 @@ const CanteenTab: React.FC<{
             avionics test bench. In the corner, an old shadow-board is empty, its silhouette of a
             10mm wrench looking like an accusing finger.
           </p>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

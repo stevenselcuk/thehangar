@@ -3,6 +3,7 @@ import { GameState, PetMood } from '../types';
 import { fillPetText, PET_MOOD_LABELS, PET_MOOD_LINES, PET_SPOT_LINES } from '../data/petLife';
 import { getFavouriteSpot, getPetMood, isInFavouriteSpot } from '../state/slices/petSlice';
 import ActionButton from './ActionButton';
+import Reveal from './reveal/Reveal';
 
 const MOOD_COLOURS: Record<PetMood, string> = {
   content: 'text-emerald-400 border-emerald-700',
@@ -41,13 +42,15 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
     pet.trust > 80 ? 'bg-emerald-950/10' : pet.trust > 40 ? 'bg-amber-950/10' : 'bg-red-950/10';
 
   return (
-    <div className={`p-4 border-2 ${borderColor} ${bgColor} mb-6 relative  transition-all`}>
+    <Reveal
+      any={['PET_CAT', 'FEED_CAT', 'PLAY_WITH_CAT']}
+      className={`p-4 border-2 ${borderColor} ${bgColor} mb-6 relative  transition-all`}
+    >
       {/* Header */}
       <div className="flex justify-between items-center mb-3">
         <h4
           className={`text-xs uppercase tracking-[0.2em] font-bold flex items-center gap-2 ${pet.trust > 40 ? 'text-amber-500' : 'text-red-500'}`}
         >
-          <span className="text-lg filter ">🐈</span>
           {pet.name}
           <div className="flex items-center ml-2 space-x-1 opacity-70">
             <div className="h-1.5 w-16 bg-black/50 border border-current rounded-sm overflow-hidden">
@@ -123,10 +126,12 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
             className="border-emerald-700 hover:bg-emerald-900/20 text-emerald-500"
           />
         ) : (
-          <div className="opacity-40 text-[9px] uppercase text-center border border-dashed border-zinc-700 p-2 flex flex-col items-center justify-center h-full bg-black/20 text-zinc-500">
-            <span>No Food Available</span>
-            <span className="text-[8px] mt-1">(Buy at Canteen)</span>
-          </div>
+          <Reveal id="FEED_CAT">
+            <div className="opacity-40 text-[9px] uppercase text-center border border-dashed border-zinc-700 p-2 flex flex-col items-center justify-center h-full bg-black/20 text-zinc-500">
+              <span>No Food Available</span>
+              <span className="text-[8px] mt-1">(Buy at Canteen)</span>
+            </div>
+          </Reveal>
         )}
 
         {hasLaser && (
@@ -140,7 +145,7 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
           />
         )}
       </div>
-    </div>
+    </Reveal>
   );
 };
 

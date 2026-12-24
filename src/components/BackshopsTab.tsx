@@ -1,6 +1,7 @@
 import React from 'react';
 import { GameState } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
+import Reveal from './reveal/Reveal.tsx';
 
 import { locationTriggers } from '../data/locationTriggers';
 import { hasOverhaulCandidate } from '../logic/rotableIdentity.ts';
@@ -43,7 +44,10 @@ const BackshopsTab: React.FC<{
       </p>
 
       {/* Special Projects Section */}
-      <div className="p-5 border-2 border-red-900/60 bg-black/40">
+      <Reveal
+        any={['DECONSTRUCT_FDR', 'XRAY_WELDS', 'CLEAN_ULD']}
+        className="p-5 border-2 border-red-900/60 bg-black/40"
+      >
         <h4 className="text-[10px] text-red-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-red-600 pl-3">
           Special Projects & Analysis
         </h4>
@@ -74,10 +78,10 @@ const BackshopsTab: React.FC<{
             cooldown={90000}
           />
         </div>
-      </div>
+      </Reveal>
 
       {/* Hydraulic Shop */}
-      <div className="p-5 border border-blue-900/60 bg-blue-950/10">
+      <Reveal id="OVERHAUL_IDG" className="p-5 border border-blue-900/60 bg-blue-950/10">
         <h4 className="text-[10px] text-blue-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-blue-500 pl-3">
           Hydraulic Shop
         </h4>
@@ -90,10 +94,10 @@ const BackshopsTab: React.FC<{
           disabled={!hasBrokenIdg}
           cooldown={120000}
         />
-      </div>
+      </Reveal>
 
       {/* Pneumatic Shop */}
-      <div className="p-5 border border-amber-900/60 bg-amber-950/10">
+      <Reveal id="REPAIR_HP_VALVE" className="p-5 border border-amber-900/60 bg-amber-950/10">
         <h4 className="text-[10px] text-amber-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-amber-500 pl-3">
           Pneumatic Shop
         </h4>
@@ -106,10 +110,10 @@ const BackshopsTab: React.FC<{
           disabled={!hasBrokenHpValve}
           cooldown={90000}
         />
-      </div>
+      </Reveal>
 
       {/* Avionics Shop */}
-      <div className="p-5 border border-purple-900/60 bg-purple-950/10">
+      <Reveal id="RECONFIGURE_ADIRS" className="p-5 border border-purple-900/60 bg-purple-950/10">
         <h4 className="text-[10px] text-purple-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-purple-500 pl-3">
           Avionics Shop
         </h4>
@@ -122,10 +126,10 @@ const BackshopsTab: React.FC<{
           disabled={!hasBrokenAdirs}
           cooldown={150000}
         />
-      </div>
+      </Reveal>
 
       {/* Battery and Harness Shop */}
-      <div className="p-5 border border-zinc-700/60 bg-zinc-950/20">
+      <Reveal id="RENEW_DATABUS" className="p-5 border border-zinc-700/60 bg-zinc-950/20">
         <h4 className="text-[10px] text-zinc-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-zinc-500 pl-3">
           Battery and Harness
         </h4>
@@ -137,10 +141,13 @@ const BackshopsTab: React.FC<{
           description="A tedious but necessary task. Consumes Steel Wire."
           cooldown={60000}
         />
-      </div>
+      </Reveal>
 
       {/* Equipment and Furnishing */}
-      <div className="p-5 border border-emerald-900/40 bg-black/20">
+      <Reveal
+        any={['WASH_CUSHIONS', 'REPAIR_GALLEY_UNIT']}
+        className="p-5 border border-emerald-900/40 bg-black/20"
+      >
         <h4 className="text-[10px] text-emerald-600 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-700 pl-3">
           Equipment & Furnishing
         </h4>
@@ -163,7 +170,7 @@ const BackshopsTab: React.FC<{
             cooldown={75000}
           />
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 };

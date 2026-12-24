@@ -2,20 +2,23 @@ import React from 'react';
 import { trainingData } from '../data/training.ts';
 import { GameState } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
+import Reveal from './reveal/Reveal.tsx';
 
-const Section: React.FC<{ title: string; children: React.ReactNode; borderColor?: string }> = ({
-  title,
-  children,
-  borderColor = 'border-emerald-900/60',
-}) => (
-  <div className={`p-5 border ${borderColor} bg-black/40`}>
+/** A headed box. With `ids`, it is not drawn until one of them is revealed. */
+const Section: React.FC<{
+  title: string;
+  children: React.ReactNode;
+  borderColor?: string;
+  ids?: string[];
+}> = ({ title, children, borderColor = 'border-emerald-900/60', ids }) => (
+  <Reveal any={ids} className={`p-5 border ${borderColor} bg-black/40`}>
     <h4
       className={`text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 ${borderColor.replace('900/60', '600')} pl-3`}
     >
       {title}
     </h4>
     <div className="space-y-3">{children}</div>
-  </div>
+  </Reveal>
 );
 
 const ProgressBar: React.FC<{ value: number; max: number; label: string }> = ({
@@ -53,7 +56,7 @@ const TrainingTab: React.FC<{
         Training Department
       </h3>
 
-      <Section title="Mandatory & Recurrent Training">
+      <Section title="Mandatory & Recurrent Training" ids={['TAKE_MANDATORY_COURSE']}>
         {trainingData.mandatoryCourses.map((course) => {
           const hasCert = inv[course.inventoryFlag as keyof typeof inv];
           const hasPrereq = !course.prereq || inv[course.prereq as keyof typeof inv];
@@ -78,7 +81,10 @@ const TrainingTab: React.FC<{
         )}
       </Section>
 
-      <Section title="FAA Licensing">
+      <Section
+        title="FAA Licensing"
+        ids={['TAKE_AP_WRITTEN', 'TAKE_AP_EXAM', 'TAKE_AVIONICS_EXAM']}
+      >
         <ProgressBar
           value={res.technicalLogbookHours}
           max={trainingData.faaLicense.logbookRequirement}
@@ -134,7 +140,7 @@ const TrainingTab: React.FC<{
         )}
       </Section>
 
-      <Section title="NDT Certification">
+      <Section title="NDT Certification" ids={['TAKE_NDT_EXAM', 'TAKE_NDT_SUBTASK_EXAM']}>
         {trainingData.ndtCerts.levels.map((level) => {
           const hasCert = inv[level.id as keyof typeof inv];
           const hasPrereq = !level.prereq || inv[level.prereq as keyof typeof inv];
@@ -153,7 +159,7 @@ const TrainingTab: React.FC<{
           );
         })}
         {inv.hasNdtLevel1 && (
-          <div className="pt-4 border-t border-emerald-900/30">
+          <Reveal id="TAKE_NDT_SUBTASK_EXAM" className="pt-4 border-t border-emerald-900/30">
             <h5 className="text-[9px] text-emerald-600 uppercase mb-3 font-bold tracking-widest">
               Sub-Task Qualifications
             </h5>
@@ -177,11 +183,11 @@ const TrainingTab: React.FC<{
                 );
               })}
             </div>
-          </div>
+          </Reveal>
         )}
       </Section>
 
-      <Section title="EASA Part-66 Licensing">
+      <Section title="EASA Part-66 Licensing" ids={['START_EASA_MODULE', 'CERTIFY_EASA_LICENSE']}>
         <ProgressBar
           value={res.technicalLogbookHours}
           max={trainingData.easaLicense.logbookB1}
@@ -234,7 +240,7 @@ const TrainingTab: React.FC<{
         )}
       </Section>
 
-      <Section title="Aircraft Type Ratings">
+      <Section title="Aircraft Type Ratings" ids={['TAKE_TYPE_RATING']}>
         <div className="grid grid-cols-2 gap-8">
           <div>
             <h5 className="text-[10px] text-emerald-400 uppercase mb-3 font-bold tracking-widest">

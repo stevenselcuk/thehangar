@@ -1,6 +1,7 @@
 import React from 'react';
 import { GameState } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
+import Reveal from './reveal/Reveal.tsx';
 
 import { locationTriggers } from '../data/locationTriggers';
 
@@ -91,7 +92,7 @@ const TerminalTab: React.FC<{
             description="An old, unplugged vending machine sits near the restrooms. Check the coin return."
           />
         </div>
-        <div className="mt-6 border-t border-emerald-900/30 pt-4">
+        <Reveal id="SLEEP_AT_GATE" className="mt-6 border-t border-emerald-900/30 pt-4">
           <ActionButton
             actionId="SLEEP_AT_GATE"
             label="Sleep at Gate"
@@ -101,7 +102,7 @@ const TerminalTab: React.FC<{
             description="Find an empty row of seats and drift off. Restores Focus and Sanity, but increases Suspicion."
             className="border-amber-800 text-amber-500"
           />
-        </div>
+        </Reveal>
 
         <p className="mt-6 text-[9px] text-emerald-600 uppercase leading-relaxed border-t border-emerald-900/10 pt-4">
           The terminal is a ghost town at this hour. The only sounds are the hum of the floor

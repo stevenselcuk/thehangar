@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useReveal } from './reveal/RevealContext.ts';
 import { useSound } from '../context/SoundContext.tsx';
 import { describeItem, itemsData } from '../data/items.ts';
 import { Skill, skillChains, skillName, skillsData } from '../data/skills.ts';
@@ -578,7 +579,9 @@ interface AboutModalProps {
 
 const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction, onReset }) => {
   const { play } = useSound();
-  const [activeSection, setActiveSection] = useState<ModalSection>('FILE');
+  // Before the W&M file is handed over, this is only the system menu.
+  const filed = useReveal().has('ui.wm');
+  const [activeSection, setActiveSection] = useState<ModalSection>(filed ? 'FILE' : 'SETTINGS');
   const BUILD_NUMBER = 'Build v.{_build_169}';
 
   const handleSectionClick = (section: ModalSection) => {
@@ -593,7 +596,10 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction, onRes
     { id: 'HOW_TO', label: 'MANUAL' },
     { id: 'SETTINGS', label: 'SETTINGS' },
     { id: 'ABOUT', label: 'CREDITS' },
-  ];
+  ].filter((m) => filed || m.id === 'SETTINGS' || m.id === 'ABOUT') as {
+    id: ModalSection;
+    label: string;
+  }[];
 
   return (
     <div className="modal-overlay" onClick={onClose}>

@@ -6,12 +6,12 @@ describe('levels', () => {
   describe('getXpForNextLevel', () => {
     it('should calculate XP for level 1', () => {
       const xp = getXpForNextLevel(1);
-      expect(xp).toBe(1000); // 500 * (1 + 1) = 1000
+      expect(xp).toBe(2200); // early levels are long: the game opens inside them
     });
 
     it('should calculate XP for level 2', () => {
       const xp = getXpForNextLevel(2);
-      expect(xp).toBe(1500); // 500 * (2 + 1) = 1500
+      expect(xp).toBe(2500);
     });
 
     it('should calculate XP for level 5', () => {
@@ -45,7 +45,7 @@ describe('levels', () => {
 
     it('should handle level 0', () => {
       const xp = getXpForNextLevel(0);
-      expect(xp).toBe(500); // 500 * (0 + 1) = 500
+      expect(xp).toBe(1800); // the first act is played inside level 0
     });
 
     it('should handle high levels below the cap', () => {
@@ -54,8 +54,8 @@ describe('levels', () => {
       expect(Number.isFinite(xp39)).toBe(true);
     });
 
-    it('should match linear formula 500 * (level + 1)', () => {
-      for (let level = 1; level <= 10; level++) {
+    it('should match linear formula 500 * (level + 1) from level 5', () => {
+      for (let level = 5; level <= 10; level++) {
         const expected = 500 * (level + 1);
         const actual = getXpForNextLevel(level);
         expect(actual).toBe(expected);

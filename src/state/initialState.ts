@@ -1,4 +1,5 @@
 import { SYSTEM_LOGS } from '../data/flavor.ts';
+import { createProgression, grandfatherProgression } from '../logic/unlockEngine.ts';
 import { selectJobPool } from '../data/jobs.ts';
 import { getAllUnlockedFlags, getMilestoneForLevel } from '../data/levelMilestones.ts';
 import { vendingData } from '../data/vending.ts';
@@ -403,6 +404,7 @@ export const createInitialState = (): GameState => {
     },
     playerName: '[REDACTED]',
     employeeId: '000-0-00',
+    progression: createProgression(),
   };
 
   getAllUnlockedFlags(0).forEach((flagKey) => {
@@ -517,6 +519,16 @@ export const loadState = (saveKey: string): GameState => {
         mail: sanitized.mail || [],
         rotables: sanitized.rotables || [],
         logs: sanitized.logs && sanitized.logs.length > 0 ? sanitized.logs : defaults.logs,
+        progression:
+          parsed.progression &&
+          typeof parsed.progression === 'object' &&
+          parsed.progression.unlocked
+            ? {
+                unlocked: parsed.progression.unlocked ?? {},
+                counts: parsed.progression.counts ?? {},
+                total: Number(parsed.progression.total) || 0,
+              }
+            : grandfatherProgression(loadedLevel),
         journal: sanitized.journal || defaults.journal,
         lastUpdate: Date.now(),
 

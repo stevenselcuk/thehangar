@@ -1,4 +1,5 @@
 import React, { memo, useMemo, useState } from 'react';
+import { useReveal } from './reveal/RevealContext.ts';
 import { LogMessage } from '../types';
 import { getLogStyles } from '../utils/logUtils';
 
@@ -80,7 +81,10 @@ const entryStyles = (type: LogMessage['type']) => {
 };
 
 const SidebarComponent: React.FC<Props> = ({ logs }) => {
-  const [filter, setFilter] = useState<LogFilter>(readFilter);
+  const showFilters = useReveal().has('ui.logfilter');
+  const [chosen, setFilter] = useState<LogFilter>(readFilter);
+  // Until the chips exist, a filter saved earlier must not hide the log.
+  const filter: LogFilter = showFilters ? chosen : 'ALL';
 
   const counts = useMemo(() => {
     const c: Record<LogFilter, number> = { ALL: logs.length, STORY: 0, OPS: 0, WARN: 0 };
@@ -104,29 +108,31 @@ const SidebarComponent: React.FC<Props> = ({ logs }) => {
 
   return (
     <div className="h-full flex flex-col font-light text-sm">
-      <div
-        role="toolbar"
-        aria-label="Filter log entries"
-        className="sticky top-0 z-10 -mx-1 px-1 pb-3 mb-1 flex flex-wrap gap-2 bg-[var(--bg-raised)]/95 border-b border-emerald-900/40"
-      >
-        {FILTERS.map(({ id, label }) => {
-          const s = CHIP_STYLES[id];
-          const isActive = filter === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => choose(id)}
-              className={`flex items-center gap-1.5 px-2.5 py-1 border rounded-sm text-[10px] uppercase tracking-widest font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${isActive ? s.active : s.idle}`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} aria-hidden="true" />
-              {label}
-              <span className="opacity-80 tabular-nums">{counts[id]}</span>
-            </button>
-          );
-        })}
-      </div>
+      {showFilters && (
+        <div
+          role="toolbar"
+          aria-label="Filter log entries"
+          className="sticky top-0 z-10 -mx-1 px-1 pb-3 mb-1 flex flex-wrap gap-2 bg-[var(--bg-raised)]/95 border-b border-emerald-900/40"
+        >
+          {FILTERS.map(({ id, label }) => {
+            const s = CHIP_STYLES[id];
+            const isActive = filter === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => choose(id)}
+                className={`flex items-center gap-1.5 px-2.5 py-1 border rounded-sm text-[10px] uppercase tracking-widest font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${isActive ? s.active : s.idle}`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} aria-hidden="true" />
+                {label}
+                <span className="opacity-80 tabular-nums">{counts[id]}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="flex-1 flex flex-col space-y-3 overflow-y-auto pr-2" aria-live="polite">
         {visible.length === 0 && (

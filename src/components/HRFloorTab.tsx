@@ -1,6 +1,7 @@
 import React from 'react';
 import { GameState } from '../types.ts';
 import ActionButton from './ActionButton.tsx';
+import Reveal from './reveal/Reveal.tsx';
 
 const HRFloorTab: React.FC<{
   state: GameState;
@@ -24,7 +25,10 @@ const HRFloorTab: React.FC<{
       </div>
 
       {/* Biometric Compliance Section */}
-      <div className="p-5 border-2 border-red-900/60 bg-black/40">
+      <Reveal
+        any={['GIVE_URINE_SAMPLE', 'FORGE_SAMPLE']}
+        className="p-5 border-2 border-red-900/60 bg-black/40"
+      >
         <h4 className="text-[10px] text-red-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-red-600 pl-3">
           Biometric Compliance Station
         </h4>
@@ -63,10 +67,13 @@ const HRFloorTab: React.FC<{
           The silence in this white room is absolute. A single, wall-mounted terminal glows with a
           compliance checklist. Your name is already on it.
         </p>
-      </div>
+      </Reveal>
 
       {/* Personnel Records Section */}
-      <div className="p-5 border border-purple-900/60 bg-black/40">
+      <Reveal
+        any={['SHOW_ID_CARD', 'OPEN_ARCHIVE_TERMINAL']}
+        className="p-5 border border-purple-900/60 bg-black/40"
+      >
         <h4 className="text-[10px] text-purple-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-purple-600 pl-3">
           Personnel Records
         </h4>
@@ -85,10 +92,13 @@ const HRFloorTab: React.FC<{
             className="border-purple-700 text-purple-400"
           />
         </div>
-      </div>
+      </Reveal>
 
       {/* Policy & Records Section */}
-      <div className="p-5 border border-zinc-700/60 bg-black/20">
+      <Reveal
+        any={['REVIEW_COMPLIANCE', 'REPORT_MUNDANE', 'REPORT_ANOMALOUS']}
+        className="p-5 border border-zinc-700/60 bg-black/20"
+      >
         <h4 className="text-[10px] text-zinc-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-zinc-600 pl-3">
           Policy & Records
         </h4>
@@ -100,7 +110,10 @@ const HRFloorTab: React.FC<{
             cost={{ label: 'FOCUS', value: 15 }}
             description="A mind-numbing task. Read corporate policy to slightly reduce suspicion at the cost of your will to live. You might find a loophole."
           />
-          <div className="p-3 border border-zinc-800 bg-black/30">
+          <Reveal
+            any={['REPORT_MUNDANE', 'REPORT_ANOMALOUS']}
+            className="p-3 border border-zinc-800 bg-black/30"
+          >
             <h5 className="text-[9px] text-zinc-400 mb-2 uppercase tracking-wider">
               File an Incident Report
             </h5>
@@ -123,12 +136,15 @@ const HRFloorTab: React.FC<{
                 disabled={state.resources.sanity < 20}
               />
             </div>
-          </div>
+          </Reveal>
         </div>
-      </div>
+      </Reveal>
 
       {/* Personnel Actions Section */}
-      <div className="p-5 border border-amber-900/60 bg-black/20">
+      <Reveal
+        any={['PERFORMANCE_REVIEW', 'REQUEST_LEAVE']}
+        className="p-5 border border-amber-900/60 bg-black/20"
+      >
         <h4 className="text-[10px] text-amber-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-amber-600 pl-3">
           Personnel Actions
         </h4>
@@ -156,7 +172,7 @@ const HRFloorTab: React.FC<{
             description="Take a significant break from your shift. Recovers a large amount of Sanity and reduces Fatigue at a high cost."
           />
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 };

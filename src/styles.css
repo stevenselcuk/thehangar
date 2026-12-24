@@ -1004,3 +1004,32 @@ body {
     animation: none;
   }
 }
+
+/* Progressive reveal: a thing appearing for the first time types itself in. */
+@keyframes ui-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    filter: brightness(2.2);
+  }
+  60% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1.6);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1);
+  }
+}
+
+.ui-reveal {
+  animation: ui-reveal 0.9s steps(18, end) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-reveal {
+    animation: none;
+  }
+}

@@ -1,4 +1,5 @@
 import { RefObject, useEffect } from 'react';
+import { useReveal } from '../components/reveal/RevealContext.ts';
 
 /**
  * Keyboard shortcuts for the action panel.
@@ -73,11 +74,14 @@ export const pickHotkeyTargets = (
 export const useActionHotkeys = (
   containerRef: RefObject<HTMLElement | null>,
   {
-    enabled = true,
+    enabled: enabledOpt = true,
     isVisible = defaultIsVisible,
     isModalOpen = defaultIsModalOpen,
   }: ActionHotkeyOptions = {}
 ): void => {
+  // Number keys are something the player learns, a while in.
+  const learned = useReveal().has('ui.hotkeys');
+  const enabled = enabledOpt && learned;
   useEffect(() => {
     const container = containerRef.current;
     if (!enabled || !container) return;

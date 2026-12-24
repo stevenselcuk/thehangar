@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createProgression, unlockAll } from '../logic/unlockEngine.ts';
 import { useDevMode } from '../hooks/useDevMode';
 import { GameReducerAction } from '../state/gameReducer';
 import { GameState } from '../types';
@@ -59,6 +60,20 @@ const QuickActions: React.FC<{
       className="text-xs bg-red-900/50 hover:bg-red-800 text-red-300 py-2 border border-red-700"
     >
       🔥 Reset Game
+    </button>
+    <button
+      onClick={() => dispatch({ type: 'UPDATE_STATE', payload: { progression: unlockAll() } })}
+      className="text-xs bg-emerald-900/50 hover:bg-emerald-800 text-emerald-300 py-2 border border-emerald-700"
+    >
+      Reveal All
+    </button>
+    <button
+      onClick={() =>
+        dispatch({ type: 'UPDATE_STATE', payload: { progression: createProgression() } })
+      }
+      className="text-xs bg-emerald-900/50 hover:bg-emerald-800 text-emerald-300 py-2 border border-emerald-700"
+    >
+      Hide All (replay reveals)
     </button>
   </div>
 );

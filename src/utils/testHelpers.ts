@@ -3,6 +3,7 @@ import { ReactElement } from 'react';
 import seedrandom from 'seedrandom';
 import { vi } from 'vitest';
 import type { GameState } from '../types.ts';
+import { unlockAll } from '../logic/unlockEngine.ts';
 
 /**
  * Seeded random number generator for deterministic tests
@@ -242,6 +243,7 @@ export function createMinimalGameState(overrides: Partial<GameState> = {}): Game
     },
     playerName: '[REDACTED]',
     employeeId: '000-0-00',
+    progression: unlockAll(),
     rotables: [],
     anomalies: [],
     toolConditions: {},

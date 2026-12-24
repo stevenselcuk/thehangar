@@ -35,6 +35,8 @@ import ComponentInspectionModal from './ComponentInspectionModal';
 import PetInteraction from './PetInteraction';
 import ProcurementModal from './ProcurementModal';
 import ToolroomStatusWidget from './ToolroomStatusWidget';
+import Reveal from './reveal/Reveal.tsx';
+import { useReveal } from './reveal/RevealContext.ts';
 
 const PhotoModal = React.lazy(() => import('./PhotoModal.tsx'));
 
@@ -59,6 +61,7 @@ const ActionPanel: React.FC<{
   const [isProcurementOpen, setIsProcurementOpen] = React.useState(false);
   const [isComponentModalOpen, setIsComponentModalOpen] = React.useState(false);
 
+  const reveal = useReveal();
   const panelRef = React.useRef<HTMLDivElement>(null);
 
   // 1-9 press the first nine enabled buttons on screen; R repeats the last.
@@ -484,7 +487,7 @@ const ActionPanel: React.FC<{
               Structures Lab
             </h3>
             {petWidget}
-            <div className="grid grid-cols-2 gap-4">
+            <Reveal any={['INSTALL_RIVETS', 'ORBITAL_SAND']} className="grid grid-cols-2 gap-4">
               <ActionButton
                 actionId="INSTALL_RIVETS"
                 label="Install Rivets"
@@ -508,7 +511,7 @@ const ActionPanel: React.FC<{
                 }
                 {...getLockedProps('ORBITAL_SAND')}
               />
-            </div>
+            </Reveal>
             <div>
               <h4 className="text-[10px] text-emerald-600 uppercase mb-4 font-bold border-l-2 border-emerald-900 pl-2">
                 Equipment Procurement
@@ -560,6 +563,7 @@ const ActionPanel: React.FC<{
                     (item) =>
                       !state.inventory[item.id as keyof Inventory] && (
                         <ActionButton
+                          actionId="BUY_SHOP_ITEM"
                           key={item.id}
                           label={`Buy ${item.label}`}
                           cost={{ label: 'Credits', value: item.cost }}
@@ -627,12 +631,14 @@ const ActionPanel: React.FC<{
                 >
                   {state.flags.toolroomMasterPissed ? 'STATUS: IRRITATED' : 'STATUS: CONTENT'}
                 </span>
-                <button
-                  onClick={() => onAction('TOOLROOM_MASTER_TALK')}
-                  className={`text-[9px] px-2 py-1 border transition-all ${masterStatusClass}`}
-                >
-                  TALK TO MASTER
-                </button>
+                <Reveal id="TOOLROOM_MASTER_TALK">
+                  <button
+                    onClick={() => onAction('TOOLROOM_MASTER_TALK')}
+                    className={`text-[9px] px-2 py-1 border transition-all ${masterStatusClass}`}
+                  >
+                    TALK TO MASTER
+                  </button>
+                </Reveal>
               </div>
             </div>
 
@@ -659,7 +665,10 @@ const ActionPanel: React.FC<{
             />
 
             {state.rotables.some((r) => !r.isInstalled) && (
-              <div className="p-4 border border-emerald-900 bg-zinc-950/40">
+              <Reveal
+                any={['INSTALL_ROTABLE', 'HARVEST_ROTABLE']}
+                className="p-4 border border-emerald-900 bg-zinc-950/40"
+              >
                 <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
                   Rotables Shelf
                 </h4>
@@ -706,10 +715,13 @@ const ActionPanel: React.FC<{
                       </div>
                     ))}
                 </div>
-              </div>
+              </Reveal>
             )}
 
-            <div className="p-4 border border-emerald-900 bg-zinc-950/40">
+            <Reveal
+              any={['REPAIR_TOOL', 'START_CALIBRATION_MINIGAME']}
+              className="p-4 border border-emerald-900 bg-zinc-950/40"
+            >
               <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
                 Owned Tool Maintenance
               </h4>
@@ -744,6 +756,7 @@ const ActionPanel: React.FC<{
                           </div>
                           <div className="grid grid-cols-2 gap-2 mt-2">
                             <ActionButton
+                              actionId="REPAIR_TOOL"
                               label="Repair"
                               onClick={() =>
                                 onAction('REPAIR_TOOL', { id: tool.key, label: tool.label })
@@ -776,9 +789,9 @@ const ActionPanel: React.FC<{
                   </p>
                 )}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="p-4 border border-emerald-900 bg-zinc-950/40">
+            <Reveal id="GET_TOOLROOM_ITEM" className="p-4 border border-emerald-900 bg-zinc-950/40">
               <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
                 Precision Tool Crib (Check-out)
               </h4>
@@ -812,9 +825,12 @@ const ActionPanel: React.FC<{
                   </p>
                 )}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="p-4 border border-emerald-900 bg-zinc-950/40">
+            <Reveal
+              id="DISPENSE_CONSUMABLE"
+              className="p-4 border border-emerald-900 bg-zinc-950/40"
+            >
               <h4 className="text-[10px] text-emerald-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-emerald-600 pl-3">
                 Consumables Bin
               </h4>
@@ -843,9 +859,12 @@ const ActionPanel: React.FC<{
                   );
                 })}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="p-4 border border-red-900 bg-black/40">
+            <Reveal
+              any={['MIX_PAINT', 'SONIC_CLEAN']}
+              className="p-4 border border-red-900 bg-black/40"
+            >
               <h4 className="text-[10px] text-red-600 uppercase mb-4 font-bold tracking-widest border-l-2 border-red-600 pl-3">
                 Nasty Stuff / Hazardous
               </h4>
@@ -867,7 +886,7 @@ const ActionPanel: React.FC<{
                   cost={{ label: 'FOCUS', value: 10 }}
                 />
               </div>
-            </div>
+            </Reveal>
           </div>
         );
       }
@@ -950,7 +969,10 @@ const ActionPanel: React.FC<{
                 </div>
               </div>
             ) : (
-              <div className="p-4 border border-emerald-900/40 bg-black/40 text-center">
+              <Reveal
+                id="GET_NEW_AIRCRAFT_TASK"
+                className="p-4 border border-emerald-900/40 bg-black/40 text-center"
+              >
                 <h4 className="text-sm text-emerald-600 uppercase mb-4 font-bold tracking-widest">
                   Awaiting Assignment
                 </h4>
@@ -963,7 +985,7 @@ const ActionPanel: React.FC<{
                   onClick={() => onAction('GET_NEW_AIRCRAFT_TASK')}
                   description="Receive a randomized aircraft and task for this shift."
                 />
-              </div>
+              </Reveal>
             )}
 
             {activeAircraft && (
@@ -979,6 +1001,7 @@ const ActionPanel: React.FC<{
                     className="border-emerald-700/50 text-emerald-400"
                   />
                   <ActionButton
+                    actionId="DOWNLOAD_DATA"
                     label="Download Flight Data"
                     onClick={() =>
                       onAction('DOWNLOAD_DATA', { type: Math.random() > 0.5 ? 'FDR' : 'AIMS' })
@@ -991,7 +1014,21 @@ const ActionPanel: React.FC<{
               </div>
             )}
 
-            <div className="p-4 border border-emerald-900/40 bg-black/40">
+            <Reveal
+              any={[
+                'MARSHALLING',
+                'FOD_SWEEP',
+                'LISTEN_RADIO',
+                'SMOKE_CIGARETTE',
+                'DRINK_GALLEY_COFFEE',
+                'SCAVENGE_GALLEYS',
+                'WATCH_RUNWAY',
+                'SMALL_TALK_CABIN',
+                'SERVICE_LAVATORY',
+                'OBSERVE_SEDAN',
+              ]}
+              className="p-4 border border-emerald-900/40 bg-black/40"
+            >
               <h4 className="text-[10px] text-emerald-600 uppercase mb-4 font-bold tracking-widest">
                 General Ramp Actions
               </h4>
@@ -1091,9 +1128,12 @@ const ActionPanel: React.FC<{
                   className="border-amber-800 text-amber-500"
                 />
               </div>
-            </div>
+            </Reveal>
 
-            <div className="mt-8 p-4 border border-zinc-700 bg-black/20">
+            <Reveal
+              any={['OBSERVE_CORROSION_CORNER', 'SCAVENGE_CORROSION_CORNER', ENDINGS.ALIEN.action]}
+              className="mt-8 p-4 border border-zinc-700 bg-black/20"
+            >
               <h4 className="text-[10px] text-zinc-400 uppercase mb-4 font-bold tracking-widest">
                 Corrosion Corner
               </h4>
@@ -1106,6 +1146,7 @@ const ActionPanel: React.FC<{
               />
               {getEndingAvailability(state).ALIEN.available && (
                 <ActionButton
+                  actionId={ENDINGS.ALIEN.action}
                   label={ENDINGS.ALIEN.label}
                   onClick={() => onAction(ENDINGS.ALIEN.action)}
                   cost={{ label: 'FOCUS', value: 100 }}
@@ -1122,9 +1163,9 @@ const ActionPanel: React.FC<{
                 description="HIGH RISK. Cannibalize parts from the grounded fleet. These components are untraceable and may be unstable."
                 className="border-amber-800 text-amber-500"
               />
-            </div>
+            </Reveal>
 
-            <div className="mt-8 p-4 border border-emerald-900 bg-black/20">
+            <Reveal id="BUY_SHOP_ITEM" className="mt-8 p-4 border border-emerald-900 bg-black/20">
               <h4 className="text-[10px] text-emerald-600 uppercase mb-4 font-bold tracking-widest">
                 External Fleet Support
               </h4>
@@ -1135,6 +1176,7 @@ const ActionPanel: React.FC<{
                     (item) =>
                       !state.inventory[item.id as keyof Inventory] && (
                         <ActionButton
+                          actionId="BUY_SHOP_ITEM"
                           key={item.id}
                           label={`Purchase ${item.label}`}
                           cost={{ label: 'Credits', value: item.cost }}
@@ -1146,7 +1188,7 @@ const ActionPanel: React.FC<{
                       )
                   )}
               </div>
-            </div>
+            </Reveal>
 
             {isComponentModalOpen && (
               <ComponentInspectionModal
@@ -1163,14 +1205,19 @@ const ActionPanel: React.FC<{
         const finding = state.flags.ndtFinding;
         return (
           <div className="space-y-6">
-            <h3 className="text-xs text-emerald-500 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
-              Maint. Bay 7 SITREP
-            </h3>
+            <Reveal id="ui.header">
+              <h3 className="text-xs text-emerald-500 uppercase tracking-widest border-b border-emerald-900/30 pb-2">
+                Maint. Bay 7 SITREP
+              </h3>
+            </Reveal>
             {petWidget}
-            {renderJobCard()}
+            <Reveal id="ui.workorder">{renderJobCard()}</Reveal>
 
             {!state.activeJob && (
-              <div className="p-5 border border-emerald-900/40 bg-black/40 text-center mb-8">
+              <Reveal
+                id="ui.workorder"
+                className="p-5 border border-emerald-900/40 bg-black/40 text-center mb-8"
+              >
                 <h4 className="text-sm text-emerald-600 uppercase mb-4 font-bold tracking-widest">
                   Awaiting Work Order
                 </h4>
@@ -1184,24 +1231,43 @@ const ActionPanel: React.FC<{
                   cost={{ label: 'FOCUS', value: 5 }}
                   description="Pull a standard maintenance task from the queue."
                 />
+              </Reveal>
+            )}
+
+            {/* Stage 0: before anything else exists, a few lines of terminal. */}
+            {!reveal.has('ui.log') && (
+              <div className="font-mono text-xs leading-relaxed space-y-1">
+                <p className="text-emerald-500">&gt; SHIFT 01 // BAY 7</p>
+                <p className="text-emerald-600">
+                  &gt; A lead points at the floor without looking up.
+                </p>
+                <p className="text-emerald-600">
+                  &gt; "Walk the FOD line. Bring back anything that isn't floor."
+                </p>
               </div>
             )}
 
             {/* Apprentice Task Cards */}
-            <div className="p-5 border border-emerald-900/40 bg-black/30">
-              <h4 className="text-[10px] text-emerald-600 uppercase mb-2 font-bold tracking-widest border-l-2 border-emerald-700 pl-3">
-                Apprentice Task Cards
-              </h4>
-              <p className="text-[9px] text-emerald-600 mb-4">
-                Supervised work. Somebody else signs it off, but the hours are yours and the logbook
-                is the only thing the examiners read.
-              </p>
+            <Reveal
+              any={ROOKIE_TASK_LIST.map((t) => `PERFORM_ROOKIE_TASK:${t.id}`)}
+              className="p-5 border border-emerald-900/40 bg-black/30"
+            >
+              <Reveal id="ui.log">
+                <h4 className="text-[10px] text-emerald-600 uppercase mb-2 font-bold tracking-widest border-l-2 border-emerald-700 pl-3">
+                  Apprentice Task Cards
+                </h4>
+                <p className="text-[9px] text-emerald-600 mb-4">
+                  Supervised work. Somebody else signs it off, but the hours are yours and the
+                  logbook is the only thing the examiners read.
+                </p>
+              </Reveal>
               <div className="grid grid-cols-2 gap-3">
                 {ROOKIE_TASK_LIST.map((task) => {
                   const missing = missingToolFor(task, state.inventory);
                   return (
                     <ActionButton
                       actionId="PERFORM_ROOKIE_TASK"
+                      revealId={`PERFORM_ROOKIE_TASK:${task.id}`}
                       key={task.id}
                       label={task.label}
                       onClick={() => onAction('PERFORM_ROOKIE_TASK', { id: task.id })}
@@ -1221,11 +1287,14 @@ const ActionPanel: React.FC<{
                   );
                 })}
               </div>
-            </div>
+            </Reveal>
 
             {/* Anomaly Analysis */}
             {state.anomalies.length > 0 && (
-              <div className="p-5 border-2 border-purple-800 bg-purple-950/20 animate-pulse">
+              <Reveal
+                id="ANALYZE_ANOMALY"
+                className="p-5 border-2 border-purple-800 bg-purple-950/20 animate-pulse"
+              >
                 <h4 className="text-[10px] text-purple-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-purple-500 pl-3">
                   Anomaly Analysis Bench
                 </h4>
@@ -1243,10 +1312,13 @@ const ActionPanel: React.FC<{
                   description="HIGH RISK. Attempt to deconstruct and understand the anomalous component. May yield rare resources or result in a containment breach."
                   className="border-purple-600 text-purple-300"
                 />
-              </div>
+              </Reveal>
             )}
 
-            <div className="p-5 border border-purple-900/60 bg-purple-950/10">
+            <Reveal
+              any={['LISTEN_FUSELAGE', 'CHECK_REDACTED_LOGS']}
+              className="p-5 border border-purple-900/60 bg-purple-950/10"
+            >
               <h4 className="text-[10px] text-purple-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-purple-500 pl-3">
                 Investigation
               </h4>
@@ -1266,10 +1338,19 @@ const ActionPanel: React.FC<{
                   description="Use a flashlight to try and read through the black ink on old, physical logbooks."
                 />
               </div>
-            </div>
+            </Reveal>
 
             {/* NDT Section */}
-            <div className="p-5 border border-blue-900/60 bg-blue-950/10">
+            <Reveal
+              any={[
+                'PERFORM_NDT',
+                'PERFORM_HFEC_SCAN',
+                'PERFORM_BORESCOPE_INSPECTION',
+                'PERFORM_DYE_PENETRANT',
+                'QUALIFY_DYE_PENETRANT',
+              ]}
+              className="p-5 border border-blue-900/60 bg-blue-950/10"
+            >
               <h4 className="text-[10px] text-blue-400 uppercase mb-4 font-bold tracking-widest border-l-2 border-blue-500 pl-3">
                 Non-Destructive Testing (NDT)
               </h4>
@@ -1333,7 +1414,7 @@ const ActionPanel: React.FC<{
                   {...getLockedProps('QUALIFY_DYE_PENETRANT')}
                 />
               </div>
-            </div>
+            </Reveal>
 
             {/* Findings Section */}
             {finding && (
@@ -1359,7 +1440,10 @@ const ActionPanel: React.FC<{
 
             {/* Sub-Level Storage 3 Access */}
             {state.flags.sls3Unlocked && (
-              <div className="p-5 border-2 border-red-900/60 bg-black/40 mt-6">
+              <Reveal
+                id="DESCEND_INTO_SLS3"
+                className="p-5 border-2 border-red-900/60 bg-black/40 mt-6"
+              >
                 <h4 className="text-[10px] text-red-500 uppercase mb-4 font-bold tracking-widest border-l-2 border-red-600 pl-3">
                   Sub-Level Storage 3 Access
                 </h4>
@@ -1376,10 +1460,13 @@ const ActionPanel: React.FC<{
                   className="border-red-700 text-red-400"
                   cooldown={60000}
                 />
-              </div>
+              </Reveal>
             )}
 
-            <div className="p-4 border border-emerald-900/20 bg-emerald-950/5 mt-4">
+            <Reveal
+              id="ui.header"
+              className="p-4 border border-emerald-900/20 bg-emerald-950/5 mt-4"
+            >
               <h4 className="text-[10px] text-emerald-600 uppercase mb-2 font-bold tracking-widest">
                 Hangar Environment
               </h4>
@@ -1393,7 +1480,7 @@ const ActionPanel: React.FC<{
                 description="Check the latest company news, staff rosters, and rumors."
                 className="border-emerald-800/50 text-emerald-600"
               />
-            </div>
+            </Reveal>
           </div>
         );
       }

@@ -579,6 +579,17 @@ export interface GameState {
   pet: PetState;
   playerName: string;
   employeeId: string;
+  /** Progressive reveal: what is open, and how often each action was taken. */
+  progression: ProgressionState;
+}
+
+export interface ProgressionState {
+  /** Unlock id -> totalPlayTime (ms) when it opened. */
+  unlocked: Record<string, number>;
+  /** Action type (or `TYPE:subId`) -> times taken. */
+  counts: Record<string, number>;
+  /** Every counted action. */
+  total: number;
 }
 
 export type PetLocation = 'HANGAR' | 'OFFICE' | 'CANTEEN' | 'TOOLROOM' | 'VOID';
