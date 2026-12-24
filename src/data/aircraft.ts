@@ -135,7 +135,7 @@ export const aircraftData: AircraftData[] = [
     flightLogEntries: [
       '777 Log: Right engine oil temperature fluctuates in a perfect sine wave pattern.',
       '777 Log: ETOPS critical fuel calculation required manual override. The FMC was off by 3 tons.',
-      '777 Log: Autothrottle commanded a sudden, unprompted increase to max power over open ocean. Disconnected.',
+      '777 Log: Autothrottle commanded a sudden, unprompted increase to max power over the Indian Ocean. Disconnected.',
       '777 Log: Aft cargo fire sensor B failed its test, then cleared itself 10 minutes later.',
       '777 Log: The logbook is filled with hundreds of pages of identical, perfect handwriting, all signing off routine checks.',
     ],

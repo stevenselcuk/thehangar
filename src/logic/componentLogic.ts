@@ -9,7 +9,7 @@ const TAIL_NUMBERS = [
   'EI-ORD',
   'F-GZTA',
   'JA8119',
-  'N407WM',
+  '9M-MRO',
   'N293AY',
 ];
 
@@ -132,7 +132,7 @@ export const checkComponentSynergy = (installedRotables: RotableItem[]): Synergy
 
   if (matchingDonor) {
     const tail = matchingDonor[0];
-    if (tail === 'N407WM' || tail === 'N404NF') {
+    if (tail === '9M-MRO' || tail === 'N404NF') {
       return {
         name: 'Cursed Reunion',
         description: 'Components from a lost aircraft are reuniting.',
