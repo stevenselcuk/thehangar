@@ -385,6 +385,10 @@ export const createInitialState = (): GameState => {
       trust: 10,
       hunger: 50,
       location: 'HANGAR',
+      mood: 'content',
+      favouriteSpot: 'TOOLROOM',
+      voidReturnAt: null,
+      voidVisits: 0,
       cooldowns: {
         pet: 0,
         feed: 0,

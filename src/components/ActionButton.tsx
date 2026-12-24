@@ -2,6 +2,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import { getActionRequiredLevel } from '../data/featureRegistry.ts';
 import { useFocusCostModifier, usePlayerLevel } from './FocusCostContext.ts';
+import { formatUnlockHint, usePlayerXp } from './PlayerXpContext.ts';
 import { Tooltip } from './common/Tooltip';
 
 export interface ActionButtonProps {
@@ -85,6 +86,23 @@ const TIER_DURATIONS = [0, 16000, 32000, 64000];
 const MAX_TIER = TIER_DURATIONS.length - 1;
 const RESET_IDLE_TIME = 60000;
 
+// Badges drawn from the data-hotkey / data-hotkey-repeat attributes that
+// useActionHotkeys writes onto the button (top-left: number, top-right: R).
+const HOTKEY_BADGE_CLASSES = [
+  'data-[hotkey]:before:content-[attr(data-hotkey)]',
+  'data-[hotkey]:before:absolute data-[hotkey]:before:left-1 data-[hotkey]:before:top-1',
+  'data-[hotkey]:before:z-10 data-[hotkey]:before:px-1 data-[hotkey]:before:leading-tight',
+  'data-[hotkey]:before:text-[9px] data-[hotkey]:before:font-bold data-[hotkey]:before:font-mono',
+  'data-[hotkey]:before:text-emerald-300 data-[hotkey]:before:border data-[hotkey]:before:border-emerald-700',
+  'data-[hotkey]:before:bg-black/60',
+  'data-[hotkey-repeat]:after:content-[attr(data-hotkey-repeat)]',
+  'data-[hotkey-repeat]:after:absolute data-[hotkey-repeat]:after:right-1 data-[hotkey-repeat]:after:top-1',
+  'data-[hotkey-repeat]:after:z-10 data-[hotkey-repeat]:after:px-1 data-[hotkey-repeat]:after:leading-tight',
+  'data-[hotkey-repeat]:after:text-[9px] data-[hotkey-repeat]:after:font-bold data-[hotkey-repeat]:after:font-mono',
+  'data-[hotkey-repeat]:after:text-amber-300 data-[hotkey-repeat]:after:border data-[hotkey-repeat]:after:border-amber-700',
+  'data-[hotkey-repeat]:after:bg-black/60',
+].join(' ');
+
 const ActionButtonComponent: React.FC<ActionButtonProps> = ({
   label,
   onClick,
@@ -101,6 +119,7 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
   const playerLevel = usePlayerLevel();
   const requiredLevel = actionId ? getActionRequiredLevel(actionId) : 0;
   const isLevelLocked = playerLevel < requiredLevel;
+  const playerXp = usePlayerXp();
   disabled = disabled || isLevelLocked;
   const focusCostModifier = useFocusCostModifier();
   const { displayLabel, setIsHovered } = useHauntedLabel(label, sanity);
@@ -212,12 +231,16 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
   const chargedCostValue =
     cost && isFocusCost ? Math.round(cost.value * focusCostModifier) : cost?.value;
   const costDescription = cost ? `[COST: ${chargedCostValue} ${cost.label}] ` : '';
-  const fullDescription = isLevelLocked
-    ? `Requires level ${requiredLevel}. ${description || ''}`
-    : description || '';
+  const unlockHint = isLevelLocked ? formatUnlockHint(playerLevel, playerXp, requiredLevel) : '';
+  const fullDescription = description || '';
   const tooltipContent =
-    costDescription || fullDescription ? (
+    costDescription || fullDescription || unlockHint ? (
       <p className="text-[10px] text-emerald-500 uppercase tracking-tighter">
+        {unlockHint && (
+          <span className="block text-amber-400 font-bold normal-case tracking-normal mb-1">
+            [LOCKED] {unlockHint}
+          </span>
+        )}
         {cost && <span className="text-amber-500 font-bold">{costDescription}</span>}
         {fullDescription}
       </p>
@@ -228,9 +251,11 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
       <button
         onClick={handleClick}
         disabled={disabled || active || isSpamLocked}
+        data-hotkey-target={actionId ? `${actionId}:${label}` : label}
+        data-hotkey-disabled={disabled ? 'true' : undefined}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className={`w-full relative h-12 border border-emerald-900 bg-transparent overflow-hidden 
+        className={`w-full relative h-12 border border-emerald-900 bg-transparent overflow-hidden ${HOTKEY_BADGE_CLASSES}
             ${disabled || isSpamLocked ? 'opacity-30 cursor-not-allowed' : 'hover:border-emerald-400 hover:bg-emerald-950/20 active:translate-y-0.5'}
           `}
       >

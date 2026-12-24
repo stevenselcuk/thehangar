@@ -1,9 +1,12 @@
 import React, { useEffect, useRef } from 'react';
+import { useVisualSettings } from '../hooks/useVisualSettings.ts';
 
 const CursorEffect: React.FC = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
+  const { cursorEnabled } = useVisualSettings();
 
   useEffect(() => {
+    if (!cursorEnabled) return;
     const handleMouseMove = (e: MouseEvent) => {
       if (cursorRef.current) {
         // Update CSS variables for performance
@@ -17,7 +20,9 @@ const CursorEffect: React.FC = () => {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, []);
+  }, [cursorEnabled]);
+
+  if (!cursorEnabled) return null;
 
   return (
     <div

@@ -1,8 +1,10 @@
 import React, { memo } from 'react';
 import { resourceTooltips } from '../data/tooltips.ts';
+import { useValueHistory } from '../hooks/useValueHistory.ts';
 import { getXpForNextLevel } from '../logic/levels';
 import { GameFlags, Inventory, ResourceState } from '../types';
 import { Tooltip } from './common/Tooltip';
+import { Sparkline } from './Sparkline.tsx';
 
 interface Props {
   resources: ResourceState;
@@ -29,6 +31,11 @@ const ResourceBarComponent: React.FC<Props> = ({
   const xpForNextLevel = getXpForNextLevel(resources.level);
   const xpProgress = (resources.experience / xpForNextLevel) * 100;
   const isHighSuspicion = resources.suspicion > 70;
+
+  const suspicionTrend = useValueHistory(resources.suspicion);
+  const unionTrend = useValueHistory(resources.unionReputation || 0);
+  const syndicateTrend = useValueHistory(resources.syndicateReputation || 0);
+  const creditsTrend = useValueHistory(resources.credits, { epsilon: 1 });
 
   return (
     <div className="bg-[#080808] border-b border-emerald-900 flex flex-col divide-y divide-emerald-900/10">
@@ -83,10 +90,13 @@ const ResourceBarComponent: React.FC<Props> = ({
               >
                 Suspicion
               </span>
-              <span
-                className={`text-amber-500 text-[8px] font-mono ${isHighSuspicion ? 'animate-pulse font-black' : ''}`}
-              >
-                {Math.floor(resources.suspicion)}%
+              <span className="flex items-center gap-2">
+                <Sparkline {...suspicionTrend} good="down" label="Suspicion" />
+                <span
+                  className={`text-amber-500 text-[8px] font-mono ${isHighSuspicion ? 'animate-pulse font-black' : ''}`}
+                >
+                  {Math.floor(resources.suspicion)}%
+                </span>
               </span>
             </div>
             <div className="h-1.5 bg-amber-950/20 border border-amber-900/30">
@@ -134,6 +144,7 @@ const ResourceBarComponent: React.FC<Props> = ({
                 <span className="text-[7px] text-emerald-300 font-bold px-1 bg-emerald-900/30 border border-emerald-400/20">
                   {Math.floor(resources.unionReputation)}
                 </span>
+                <Sparkline {...unionTrend} good="up" label="Union standing" />
               </div>
             </Tooltip>
           )}
@@ -144,6 +155,7 @@ const ResourceBarComponent: React.FC<Props> = ({
                 <span className="text-[7px] text-zinc-200 font-bold px-1 bg-zinc-800/60 border border-zinc-400/20">
                   {Math.floor(resources.syndicateReputation)}
                 </span>
+                <Sparkline {...syndicateTrend} good="up" label="Syndicate standing" />
               </div>
             </Tooltip>
           )}
@@ -180,28 +192,29 @@ const ResourceBarComponent: React.FC<Props> = ({
 
           <Tooltip content={resourceTooltips.credits}>
             <div className="flex items-center space-x-2 flex-shrink-0">
-              <span className="text-emerald-950 font-bold uppercase">CR:</span>
+              <span className="text-emerald-600 font-bold uppercase">CR:</span>
               <span className="text-emerald-400">${formatNum(resources.credits)}</span>
+              <Sparkline {...creditsTrend} good="up" label="Credits" />
             </div>
           </Tooltip>
 
           <Tooltip content={resourceTooltips.technicalLogbookHours}>
             <div className="flex items-center space-x-2 flex-shrink-0">
-              <span className="text-emerald-950 font-bold uppercase">LOG:</span>
+              <span className="text-emerald-600 font-bold uppercase">LOG:</span>
               <span className="text-blue-400">{formatNum(resources.technicalLogbookHours)}h</span>
             </div>
           </Tooltip>
 
           <Tooltip content={resourceTooltips.alclad}>
             <div className="flex items-center space-x-2 flex-shrink-0">
-              <span className="text-emerald-950 font-bold">AL:</span>
+              <span className="text-emerald-600 font-bold">AL:</span>
               <span className="text-emerald-500">{formatNum(resources.alclad)}</span>
             </div>
           </Tooltip>
 
           <Tooltip content={resourceTooltips.rivets}>
             <div className="flex items-center space-x-2 flex-shrink-0">
-              <span className="text-emerald-950 font-bold">RIV:</span>
+              <span className="text-emerald-600 font-bold">RIV:</span>
               <span className="text-emerald-600">{formatNum(resources.rivets)}</span>
             </div>
           </Tooltip>
@@ -227,28 +240,28 @@ const ResourceBarComponent: React.FC<Props> = ({
           <div className="md:ml-auto flex items-center space-x-4 md:border-l border-emerald-900/20 md:pl-4 flex-shrink-0">
             <Tooltip content={resourceTooltips.fatigue}>
               <div className="flex items-center space-x-2">
-                <span className="text-emerald-950 uppercase font-bold text-[7px]">Fatigue:</span>
+                <span className="text-emerald-600 uppercase font-bold text-[7px]">Fatigue:</span>
                 <span className="text-amber-600">{Math.round(hfStats.fatigue)}%</span>
               </div>
             </Tooltip>
 
             <Tooltip content={resourceTooltips.noiseExposure}>
               <div className="flex items-center space-x-2">
-                <span className="text-emerald-950 uppercase font-bold text-[7px]">Noise:</span>
+                <span className="text-emerald-600 uppercase font-bold text-[7px]">Noise:</span>
                 <span className="text-amber-600">{Math.round(hfStats.noiseExposure)}%</span>
               </div>
             </Tooltip>
 
             <Tooltip content={resourceTooltips.socialStress}>
               <div className="flex items-center space-x-2">
-                <span className="text-emerald-950 uppercase font-bold text-[7px]">Stress:</span>
+                <span className="text-emerald-600 uppercase font-bold text-[7px]">Stress:</span>
                 <span className="text-amber-600">{Math.round(hfStats.socialStress)}%</span>
               </div>
             </Tooltip>
 
             <Tooltip content={resourceTooltips.temperature}>
               <div className="flex items-center space-x-2 border-l border-emerald-900/20 pl-4">
-                <span className="text-emerald-950 uppercase font-bold text-[7px]">Temp:</span>
+                <span className="text-emerald-600 uppercase font-bold text-[7px]">Temp:</span>
                 <span className="text-emerald-500">{hfStats.temperature.toFixed(1)}°C</span>
               </div>
             </Tooltip>

@@ -581,11 +581,24 @@ export interface GameState {
   employeeId: string;
 }
 
+export type PetLocation = 'HANGAR' | 'OFFICE' | 'CANTEEN' | 'TOOLROOM' | 'VOID';
+export type PetMood = 'content' | 'curious' | 'aloof' | 'agitated';
+
 export interface PetState {
   name: string;
   trust: number; // 0-100
   hunger: number; // 0-100 (0 is full, 100 is starving)
-  location: 'HANGAR' | 'OFFICE' | 'CANTEEN' | 'TOOLROOM' | 'VOID';
+  location: PetLocation;
+  /** Optional for old saves: read through getPetMood (defaults to content). */
+  mood?: PetMood;
+  /** The room he prefers. Never VOID. Read through getFavouriteSpot. */
+  favouriteSpot?: Exclude<PetLocation, 'VOID'>;
+  /** In-game day of his last daily visit to the player's station. */
+  lastVisitDay?: number;
+  /** While he is in the VOID: when (Date.now ms) he comes back. */
+  voidReturnAt?: number | null;
+  /** How many times he has come back from the VOID. */
+  voidVisits?: number;
   cooldowns: {
     pet: number;
     feed: number;

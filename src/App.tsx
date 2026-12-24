@@ -9,12 +9,15 @@ import HazardBar from './components/HazardBar.tsx';
 import ResourceBar from './components/ResourceBar.tsx';
 import SEO from './components/SEO.tsx';
 import Sidebar from './components/Sidebar.tsx';
+import VisualSettingsMenu from './components/VisualSettingsMenu.tsx';
 import { DevModeProvider } from './context/DevModeContext.tsx';
 import { generateNightShiftLogs } from './data/nightShiftLogs.ts';
 import { PAGE_TITLE_FEEDS } from './data/flavor.ts';
 import { useDevMode } from './hooks/useDevMode.ts';
 
 import { useMobileNotifications } from './hooks/useMobileNotifications.ts';
+import { useTabBadges } from './hooks/useTabBadges.ts';
+import { useWindowSize } from './hooks/useWindowSize.ts';
 import { TabType } from './types.ts';
 import { isDead } from './logic/deathConditions.ts';
 
@@ -44,6 +47,7 @@ import { getEndingEpilogue } from './logic/storyState.ts';
 
 import ReloadPrompt from './components/ReloadPrompt.tsx';
 import ErrorBoundary from './components/ErrorBoundary.tsx';
+import { buildDossier } from './logic/dossier.ts';
 import { eraseSave, pickLoadableKey, SAVE_KEY, TAB_KEY } from './services/saveService.ts';
 
 const WIP_WARNING_KEY = 'hasSeenWipWarning__build_206';
@@ -54,6 +58,21 @@ const LoadingFallback = () => (
       LOADING RESOURCE...
     </div>
   </div>
+);
+
+const TabLabel: React.FC<{ tab: TabType; hasNew: boolean }> = ({ tab, hasNew }) => (
+  <span className="relative inline-flex items-center">
+    {tab.replace(/_/g, ' ')}
+    {hasNew && (
+      <>
+        <span
+          aria-hidden="true"
+          className="absolute -top-1.5 -right-2.5 h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]"
+        />
+        <span className="sr-only"> (new)</span>
+      </>
+    )}
+  </span>
 );
 
 const AppContent: React.FC = () => {
@@ -101,6 +120,11 @@ const AppContent: React.FC = () => {
 
   // Mobile Notifications Hook
   useMobileNotifications(state.logs, addNotification);
+
+  // Unread dots on the navigation (UI-only, stored in localStorage)
+  const { width: viewportWidth } = useWindowSize();
+  const isDesktop = viewportWidth >= 768; // Tailwind `md`
+  const badges = useTabBadges(state, activeTab, isDesktop || mobileView === 'LOGS');
 
   // WIP Warning Effect
   useEffect(() => {
@@ -366,6 +390,7 @@ const AppContent: React.FC = () => {
         <EndingScreen
           endingType={state.flags.endingTriggered}
           epilogue={getEndingEpilogue(state)}
+          dossier={buildDossier(state)}
           onReset={handleAppReset}
         />
       </Suspense>
@@ -394,7 +419,7 @@ const AppContent: React.FC = () => {
     );
   }
 
-  const rootClasses = `flex flex-col h-screen select-none bg-black text-emerald-500 overflow-hidden ${state.flags.isHallucinating ? 'hallucination' : ''} ${state.flags.isAfraid ? 'fear-state' : ''} ${state.resources.sanity < 40 ? 'breathing-ui' : ''}`;
+  const rootClasses = `flex flex-col h-dvh select-none bg-black text-emerald-500 overflow-hidden ${state.flags.isHallucinating ? 'hallucination' : ''} ${state.flags.isAfraid ? 'fear-state' : ''} ${state.resources.sanity < 40 ? 'breathing-ui' : ''}`;
 
   return (
     <div className={rootClasses}>
@@ -532,6 +557,7 @@ const AppContent: React.FC = () => {
             >
               RESOURCES {isResourceDrawerOpen ? '▲' : '▼'}
             </button>
+            <VisualSettingsMenu className="h-7" onOpen={() => play('CLICK')} />
           </div>
 
           <div className="hidden md:flex bg-[#050505] border-l border-emerald-900/50 h-full">
@@ -549,7 +575,7 @@ const AppContent: React.FC = () => {
                   className={`px-4 min-w-[120px] h-full border-r border-emerald-900/50 last:border-r-0 text-[10px] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-inset whitespace-nowrap
                   ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
                 >
-                  {t.replace(/_/g, ' ')}
+                  <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
                 </button>
               ))}
           </div>
@@ -575,7 +601,7 @@ const AppContent: React.FC = () => {
                 className={`flex-shrink-0 px-4 h-full border-r border-emerald-900/50 text-[10px] uppercase transition-all duration-200 focus:outline-none whitespace-nowrap flex items-center
                   ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
               >
-                {t.replace(/_/g, ' ')}
+                <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
               </button>
             ))}
         </div>
@@ -587,6 +613,7 @@ const AppContent: React.FC = () => {
               SYNCING...
             </div>
           )}
+          <VisualSettingsMenu className="self-center h-8 mr-4" onOpen={() => play('CLICK')} />
         </div>
       </header>
       <HazardBar hazards={state.activeHazards} />
@@ -601,28 +628,6 @@ const AppContent: React.FC = () => {
           hfStats={state.hfStats}
           flags={state.flags}
         />
-      </div>
-
-      {/* Mobile View Toggle (Actions / Logs) */}
-      <div className="md:hidden flex border-b border-emerald-900/30 bg-[#080808]">
-        <button
-          onClick={() => {
-            play('CLICK');
-            setMobileView('ACTIONS');
-          }}
-          className={`flex-1 py-3 text-[10px] font-bold uppercase tracking-wider ${mobileView === 'ACTIONS' ? 'text-emerald-400 bg-emerald-900/20 border-b-2 border-emerald-500' : 'text-emerald-600 hover:bg-emerald-900/10'}`}
-        >
-          Active Panel
-        </button>
-        <button
-          onClick={() => {
-            play('CLICK');
-            setMobileView('LOGS');
-          }}
-          className={`flex-1 py-3 text-[10px] font-bold uppercase tracking-wider ${mobileView === 'LOGS' ? 'text-emerald-400 bg-emerald-900/20 border-b-2 border-emerald-500' : 'text-emerald-600 hover:bg-emerald-900/10'}`}
-        >
-          System Logs
-        </button>
       </div>
 
       <div className="flex flex-1 overflow-hidden">
@@ -648,6 +653,47 @@ const AppContent: React.FC = () => {
           <Sidebar logs={state.logs} />
         </div>
       </div>
+
+      {/* Mobile bottom bar: switch between the active panel and the log */}
+      <nav
+        aria-label="Mobile view"
+        className="md:hidden shrink-0 flex border-t border-emerald-900/60 bg-[#080808] pb-[env(safe-area-inset-bottom)]"
+      >
+        {(
+          [
+            { id: 'ACTIONS', label: 'Active Panel', sub: activeTab.replace(/_/g, ' ') },
+            { id: 'LOGS', label: 'System Logs', sub: `${state.logs.length} entries` },
+          ] as const
+        ).map(({ id, label, sub }) => {
+          const isActive = mobileView === id;
+          const showCount = id === 'LOGS' && badges.newLogCount > 0;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => {
+                play('CLICK');
+                setMobileView(id);
+              }}
+              className={`relative flex-1 min-h-[52px] flex flex-col items-center justify-center gap-0.5 uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400 ${isActive ? 'text-emerald-300 bg-emerald-900/20 shadow-[inset_0_2px_0_0_rgb(16,185,129)]' : 'text-emerald-500 hover:bg-emerald-900/10'}`}
+            >
+              <span className="text-[11px] font-bold flex items-center gap-1.5">
+                {label}
+                {showCount && (
+                  <span className="min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center">
+                    {badges.newLogCount > 9 ? '9+' : badges.newLogCount}
+                    <span className="sr-only"> new</span>
+                  </span>
+                )}
+              </span>
+              <span className="text-[9px] text-zinc-400 tracking-widest truncate max-w-[90%]">
+                {sub}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 };

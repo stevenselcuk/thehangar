@@ -28,6 +28,8 @@ import {
 } from '../logic/ndtGating.ts';
 import { ROUTED_ACTIONS } from '../state/routedActions.ts';
 import { FocusCostModifierProvider, PlayerLevelProvider } from './FocusCostContext.ts';
+import { PlayerXpProvider } from './PlayerXpContext.ts';
+import { useActionHotkeys } from '../hooks/useActionHotkeys.ts';
 import BackroomModal from './BackroomModal';
 import ComponentInspectionModal from './ComponentInspectionModal';
 import PetInteraction from './PetInteraction';
@@ -58,6 +60,9 @@ const ActionPanel: React.FC<{
   const [isComponentModalOpen, setIsComponentModalOpen] = React.useState(false);
 
   const panelRef = React.useRef<HTMLDivElement>(null);
+
+  // 1-9 press the first nine enabled buttons on screen; R repeats the last.
+  useActionHotkeys(panelRef);
 
   // Auto-scroll to top when new event or scenario appears
   React.useEffect(() => {
@@ -108,10 +113,13 @@ const ActionPanel: React.FC<{
   const getLockedProps = (actionId: string) => {
     if (isActionUnlocked(actionId, state)) return {};
     const reqLevel = getActionRequiredLevel(actionId);
+    // A level lock is explained by ActionButton itself (it has actionId and
+    // the XP context); only a lock on other prerequisites needs words here.
+    const levelLocked = state.resources.level < reqLevel;
     return {
       disabled: true,
-      description: `[LOCKED] Requires Level ${reqLevel}`,
-      className: 'opacity-40 border-zinc-800 text-zinc-600 grayscale cursor-not-allowed',
+      ...(levelLocked ? {} : { description: '[LOCKED] Prerequisites not met.' }),
+      className: 'opacity-40 border-zinc-800 text-zinc-400 grayscale cursor-not-allowed',
     };
   };
 
@@ -1430,25 +1438,27 @@ const ActionPanel: React.FC<{
       value={calculateFocusModifier(state.hfStats?.fatigue, state.activeHazards || [])}
     >
       <PlayerLevelProvider value={state.resources.level}>
-        <div ref={panelRef} className="w-full">
-          {renderActiveEvent()}
-          {renderActiveScenario()}
-          {renderContent()}
-          {(state.activeEvent?.id === 'FOUND_PHOTO_EVENT' || state.activeEvent?.imagePath) && (
-            <React.Suspense fallback={null}>
-              <PhotoModal
-                isOpen={isPhotoModalOpen}
-                onClose={() => setIsPhotoModalOpen(false)}
-                imagePath={state.activeEvent?.imagePath || '/images/found_photo.png'}
-                title={state.activeEvent?.title || 'RECOVERED ARCHIVE #770'}
-                description={
-                  state.activeEvent?.description ||
-                  'DATE: UNKNOWN // SUBJECT: UNKNOWN // STATUS: CLASSIFIED'
-                }
-              />
-            </React.Suspense>
-          )}
-        </div>
+        <PlayerXpProvider value={state.resources.experience}>
+          <div ref={panelRef} className="w-full">
+            {renderActiveEvent()}
+            {renderActiveScenario()}
+            {renderContent()}
+            {(state.activeEvent?.id === 'FOUND_PHOTO_EVENT' || state.activeEvent?.imagePath) && (
+              <React.Suspense fallback={null}>
+                <PhotoModal
+                  isOpen={isPhotoModalOpen}
+                  onClose={() => setIsPhotoModalOpen(false)}
+                  imagePath={state.activeEvent?.imagePath || '/images/found_photo.png'}
+                  title={state.activeEvent?.title || 'RECOVERED ARCHIVE #770'}
+                  description={
+                    state.activeEvent?.description ||
+                    'DATE: UNKNOWN // SUBJECT: UNKNOWN // STATUS: CLASSIFIED'
+                  }
+                />
+              </React.Suspense>
+            )}
+          </div>
+        </PlayerXpProvider>
       </PlayerLevelProvider>
     </FocusCostModifierProvider>
   );

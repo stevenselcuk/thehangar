@@ -16,7 +16,7 @@ import { EventsAction, eventsReducer } from './slices/eventsSlice.ts';
 import { HangarAction, hangarReducer } from './slices/hangarSlice.ts';
 import { InventoryAction, inventoryReducer } from './slices/inventorySlice.ts';
 import { OfficeAction, officeReducer } from './slices/officeSlice.ts';
-import { PetAction, petReducer, startPetEvent } from './slices/petSlice.ts';
+import { getGameDay, PetAction, petReducer, startPetEvent } from './slices/petSlice.ts';
 import { ProcurementAction, procurementReducer } from './slices/procurementSlice.ts'; // Added
 import { ProficiencyAction, proficiencyReducer } from './slices/proficiencySlice.ts';
 import { ResourcesAction, resourcesReducer } from './slices/resourcesSlice.ts';
@@ -239,6 +239,25 @@ export const composeTick = (state: GameState, delta: number, activeTab: TabType)
       // We can reuse the reducer logic for movement
       const updatedPet = petReducer(petState, { type: 'PET_RANDOM_MOVE' });
       draft.pet = updatedPet.pet;
+    }
+    // F.O.D.'s time-driven life: mood drift, the daily visit, the VOID.
+    // Logs, resources and story flags have to be written back by hand.
+    {
+      const petLife = petReducer(
+        {
+          pet: draft.pet,
+          inventory: draft.inventory,
+          resources: draft.resources,
+          logs: draft.logs,
+          activeEvent: draft.activeEvent,
+          flags: { storyFlags: draft.flags.storyFlags },
+        },
+        { type: 'PET_TICK', payload: { delta, day: getGameDay(draft.time) } }
+      );
+      draft.pet = petLife.pet;
+      draft.resources = petLife.resources;
+      draft.logs = petLife.logs;
+      if (petLife.flags?.storyFlags) draft.flags.storyFlags = petLife.flags.storyFlags;
     }
     // F.O.D. in the same room as the player can start a scene of his own
     // (petEvents.randomEncounters): about once every half hour together.

@@ -1,6 +1,21 @@
 import React from 'react';
-import { GameState } from '../types';
+import { GameState, PetMood } from '../types';
+import { fillPetText, PET_MOOD_LABELS, PET_MOOD_LINES, PET_SPOT_LINES } from '../data/petLife';
+import { getFavouriteSpot, getPetMood, isInFavouriteSpot } from '../state/slices/petSlice';
 import ActionButton from './ActionButton';
+
+const MOOD_COLOURS: Record<PetMood, string> = {
+  content: 'text-emerald-400 border-emerald-700',
+  curious: 'text-sky-300 border-sky-700',
+  aloof: 'text-zinc-300 border-zinc-600',
+  agitated: 'text-red-400 border-red-700',
+};
+
+/** Stable per mood and per hour, so the line does not flicker every tick. */
+const moodLine = (mood: PetMood, name: string, seed: number): string => {
+  const lines = PET_MOOD_LINES[mood];
+  return fillPetText(lines[Math.abs(seed) % lines.length], name);
+};
 
 interface PetInteractionProps {
   state: GameState;
@@ -14,6 +29,10 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
   // Check for laser pointer in inventory (it's a tool, so it's a boolean in inventory)
 
   const hasLaser = inventory.laser_pointer;
+  const mood = getPetMood(pet);
+  const inSpot = isInFavouriteSpot(pet);
+  const favouriteSpot = getFavouriteSpot(pet);
+  const hourSeed = Math.floor((state.time?.totalPlayTime || 0) / (60 * 60 * 1000));
 
   // Determine border color based on trust
   const borderColor =
@@ -48,6 +67,14 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
           >
             STATUS: {pet.flags.isSleeping ? 'SLEEPING' : 'ACTIVE'}
           </span>
+          {!pet.flags.isSleeping && (
+            <span
+              className={`mt-0.5 text-[9px] font-mono uppercase tracking-tight border px-1 ${MOOD_COLOURS[mood]}`}
+              title="Mood"
+            >
+              MOOD: {PET_MOOD_LABELS[mood]}
+            </span>
+          )}
           {pet.hunger > 50 && (
             <span className="text-[8px] text-red-400 font-bold animate-pulse">HUNGRY</span>
           )}
@@ -63,8 +90,16 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
             ? `${pet.name} is sitting very straight, holding something small in his mouth. He is waiting for you.`
             : pet.flags.isStaringAtNothing
               ? `${pet.name} is staring intensely at an empty corner of the room. The air feels colder there.`
-              : `${pet.name} is watching you work with unblinking eyes.`}
+              : moodLine(mood, pet.name, hourSeed)}
         "
+        {inSpot && (
+          <span
+            className="block mt-1 text-[9px] text-amber-400/90 uppercase tracking-wide"
+            data-testid="pet-favourite-spot"
+          >
+            ★ {PET_SPOT_LINES[favouriteSpot]} Interactions here go further.
+          </span>
+        )}
       </div>
 
       {/* Actions */}

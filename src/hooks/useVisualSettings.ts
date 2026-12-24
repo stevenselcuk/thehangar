@@ -1,0 +1,92 @@
+import { useSyncExternalStore } from 'react';
+
+/**
+ * Player-facing visual FX settings (CRT overlay, cursor glow).
+ * Lives in localStorage only: it is a device preference, not game state.
+ */
+export interface VisualSettings {
+  crtEnabled: boolean;
+  /** 0–100, scales scanline/vignette/flicker strength */
+  crtIntensity: number;
+  /** Animated scanline roll + flicker. Off by default under prefers-reduced-motion. */
+  crtAnimated: boolean;
+  cursorEnabled: boolean;
+}
+
+export const VISUAL_SETTINGS_KEY = 'hangar_visual_settings_v1';
+
+const prefersReducedMotion = (): boolean =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export const getDefaultVisualSettings = (): VisualSettings => {
+  const reduced = prefersReducedMotion();
+  return {
+    crtEnabled: true,
+    crtIntensity: reduced ? 50 : 100,
+    crtAnimated: !reduced,
+    cursorEnabled: !reduced,
+  };
+};
+
+const clampIntensity = (n: unknown, fallback: number): number =>
+  typeof n === 'number' && Number.isFinite(n)
+    ? Math.min(100, Math.max(0, Math.round(n)))
+    : fallback;
+
+const read = (): VisualSettings => {
+  const defaults = getDefaultVisualSettings();
+  try {
+    const raw = localStorage.getItem(VISUAL_SETTINGS_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as Partial<VisualSettings>;
+    return {
+      crtEnabled: typeof parsed.crtEnabled === 'boolean' ? parsed.crtEnabled : defaults.crtEnabled,
+      crtIntensity: clampIntensity(parsed.crtIntensity, defaults.crtIntensity),
+      crtAnimated:
+        typeof parsed.crtAnimated === 'boolean' ? parsed.crtAnimated : defaults.crtAnimated,
+      cursorEnabled:
+        typeof parsed.cursorEnabled === 'boolean' ? parsed.cursorEnabled : defaults.cursorEnabled,
+    };
+  } catch {
+    return defaults;
+  }
+};
+
+let current: VisualSettings | null = null;
+const listeners = new Set<() => void>();
+
+const getSnapshot = (): VisualSettings => {
+  if (!current) current = read();
+  return current;
+};
+
+const subscribe = (cb: () => void) => {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+};
+
+export const setVisualSettings = (patch: Partial<VisualSettings>) => {
+  current = { ...getSnapshot(), ...patch };
+  current.crtIntensity = clampIntensity(current.crtIntensity, 100);
+  try {
+    localStorage.setItem(VISUAL_SETTINGS_KEY, JSON.stringify(current));
+  } catch {
+    // storage full / disabled: keep the in-memory value
+  }
+  listeners.forEach((l) => l());
+};
+
+export const resetVisualSettings = () => {
+  try {
+    localStorage.removeItem(VISUAL_SETTINGS_KEY);
+  } catch {
+    // ignore
+  }
+  current = getDefaultVisualSettings();
+  listeners.forEach((l) => l());
+};
+
+export const useVisualSettings = (): VisualSettings =>
+  useSyncExternalStore(subscribe, getSnapshot, getSnapshot);

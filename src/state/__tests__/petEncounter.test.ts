@@ -7,6 +7,8 @@ const withCat = (location: 'HANGAR' | 'OFFICE') => {
   const s = createMinimalGameState();
   s.resources.level = 5;
   s.pet.location = location;
+  // A roll of 0 sends a moving cat to his favourite spot: keep him in this room.
+  s.pet.favouriteSpot = location;
   s.pet.flags.hasMet = true;
   s.pet.flags.isSleeping = false;
   s.activeEvent = null;
@@ -24,7 +26,7 @@ describe('F.O.D. random encounters', () => {
 
   it('does not reach into another room', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
-    // (A roll of 0 also walks him to the hangar, so the player stands in the canteen.)
+    // (A roll of 0 also walks him to his spot, so the player stands in the canteen.)
     const next = composeTick(withCat('OFFICE'), 1000, TabType.CANTEEN);
     expect(next.activeEvent?.id ?? '').not.toMatch(/^CAT_/);
   });
