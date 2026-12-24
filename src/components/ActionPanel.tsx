@@ -512,24 +512,28 @@ const ActionPanel: React.FC<{
                 {...getLockedProps('ORBITAL_SAND')}
               />
             </Reveal>
-            <div>
+            <Reveal any={['BUY_SHOP_ITEM', 'ui.procurement', 'ui.backroom']} className="">
               <h4 className="text-[10px] text-emerald-600 uppercase mb-4 font-bold border-l-2 border-emerald-900 pl-2">
                 Equipment Procurement
               </h4>
               <div className="flex gap-2 mb-4">
-                <button
-                  onClick={() => setIsBackroomOpen(!isBackroomOpen)}
-                  className="flex-1 p-2 bg-emerald-900/20 border border-emerald-700/50 hover:bg-emerald-800/20 text-emerald-400 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
-                >
-                  [BACKROOM]
-                </button>
+                <Reveal id="ui.backroom">
+                  <button
+                    onClick={() => setIsBackroomOpen(!isBackroomOpen)}
+                    className="flex-1 p-2 bg-emerald-900/20 border border-emerald-700/50 hover:bg-emerald-800/20 text-emerald-400 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                  >
+                    [BACKROOM]
+                  </button>
+                </Reveal>
 
-                <button
-                  onClick={() => setIsProcurementOpen(true)}
-                  className="flex-1 p-2 bg-emerald-900/20 border border-emerald-700/50 hover:bg-emerald-800/20 text-emerald-400 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
-                >
-                  [CATALOG] Procurement
-                </button>
+                <Reveal id="ui.procurement">
+                  <button
+                    onClick={() => setIsProcurementOpen(true)}
+                    className="flex-1 p-2 bg-emerald-900/20 border border-emerald-700/50 hover:bg-emerald-800/20 text-emerald-400 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                  >
+                    [CATALOG] Procurement
+                  </button>
+                </Reveal>
               </div>
 
               {isBackroomOpen && (
@@ -575,7 +579,7 @@ const ActionPanel: React.FC<{
                       )
                   )}
               </div>
-            </div>
+            </Reveal>
           </div>
         );
 

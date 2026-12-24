@@ -49,6 +49,8 @@ export const jobsData = [
     description:
       'Draw lockwire, cotter pins, gloves and rags from stores and refill the bay trolley to the minimum stock card.',
     requirements: { rivets: 10 },
+    // Rivets come from the apron FOD sweep, which opens at level 2.
+    minLevel: 2,
     rewardXP: 100,
     tier: 'rookie',
   },
@@ -73,6 +75,7 @@ export const jobsData = [
     description:
       'Replace worn and missing fasteners on the lower fuselage access panels. Torque to the values on the card, not from memory.',
     requirements: { rivets: 15, alclad: 5 },
+    minLevel: 2,
     rewardXP: 160,
     tier: 'rookie',
   },

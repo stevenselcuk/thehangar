@@ -114,10 +114,10 @@ describe('useActionHotkeys', () => {
 
 describe('unlock hint', () => {
   it('sums the per-level XP still owed', () => {
-    // Level 2 -> 4 costs 2500 + 2800 = 5300; 270 already banked.
-    expect(xpToReachLevel(2, 270, 4)).toBe(5030);
+    // Level 2 -> 4 costs 2600 + 2800 = 5400; 270 already banked.
+    expect(xpToReachLevel(2, 270, 4)).toBe(5130);
     expect(xpToReachLevel(5, 0, 5)).toBe(0);
-    expect(formatUnlockHint(2, 270, 4)).toBe('Requires Level 4 — 5,030 XP to go');
+    expect(formatUnlockHint(2, 270, 4)).toBe('Requires Level 4 — 5,130 XP to go');
     expect(formatUnlockHint(2, undefined, 4)).toBe('Requires Level 4');
   });
 });

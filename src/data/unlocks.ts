@@ -197,6 +197,16 @@ export const UNLOCKS: UnlockDef[] = [
   act('MIX_PAINT', { level: 5, did: { ORBITAL_SAND: 2 } }),
   act('SONIC_CLEAN', { level: 5, did: { MIX_PAINT: 1 } }),
   act('BUY_SHOP_ITEM', { level: 5, after: 'tab.STRUCTURE_SHOP', wait: 2 * min }),
+  ui(
+    'procurement',
+    { level: 5, did: { BUY_SHOP_ITEM: 1 } },
+    'Someone slides a supplier catalogue under your elbow. Half the part numbers are crossed out.'
+  ),
+  ui(
+    'backroom',
+    { level: 6, did: { BUY_SHOP_ITEM: 3 } },
+    'The storeman nods at a door behind the racks. "For regulars."'
+  ),
 
   // ───────────── ACT II · FIRST ANOMALIES (levels 6–15) ─────────────
   ui(
@@ -282,6 +292,7 @@ export const UNLOCKS: UnlockDef[] = [
   act('CONSULT_LEGACY_ARCHIVES', { level: 30 }),
   act('DESCEND_INTO_SLS3', { level: 32 }),
   act('CHECK_BLACK_MARKET', { level: 35 }),
+  tab('AOG_DEPLOYMENT', { level: 25 }),
   act('TRIGGER_ALIEN_ENDING', { level: 40 }),
   act('TRIGGER_GOVT_ENDING', { level: 40 }),
   act('TRIGGER_CRAZY_ENDING', { level: 40 }),

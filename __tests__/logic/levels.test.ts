@@ -6,12 +6,12 @@ describe('levels', () => {
   describe('getXpForNextLevel', () => {
     it('should calculate XP for level 1', () => {
       const xp = getXpForNextLevel(1);
-      expect(xp).toBe(2200); // early levels are long: the game opens inside them
+      expect(xp).toBe(2300); // early levels are long: the game opens inside them
     });
 
     it('should calculate XP for level 2', () => {
       const xp = getXpForNextLevel(2);
-      expect(xp).toBe(2500);
+      expect(xp).toBe(2600);
     });
 
     it('should calculate XP for level 5', () => {
@@ -45,7 +45,7 @@ describe('levels', () => {
 
     it('should handle level 0', () => {
       const xp = getXpForNextLevel(0);
-      expect(xp).toBe(1800); // the first act is played inside level 0
+      expect(xp).toBe(2000); // the first act is played inside level 0
     });
 
     it('should handle high levels below the cap', () => {
