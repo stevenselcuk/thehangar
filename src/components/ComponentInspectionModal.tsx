@@ -95,7 +95,7 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Component Provenance System"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 ui-overlay-in"
     >
       <div className="w-full max-w-5xl h-[85vh] bg-zinc-900 border-2 border-amber-900/50 flex flex-col shadow-[0_0_60px_rgba(245,158,11,0.1)]">
         {/* Header */}

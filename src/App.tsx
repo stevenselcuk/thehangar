@@ -672,12 +672,14 @@ const AppContent: React.FC = () => {
             scope="panel"
             onClose={() => setPanelResets((n) => n + 1)}
           >
-            <ActionPanel
-              activeTab={activeTab}
-              state={state}
-              onAction={onAction}
-              onOpenBulletinBoard={() => setIsBulletinBoardOpen(true)}
-            />
+            <div className="ui-tab-in">
+              <ActionPanel
+                activeTab={activeTab}
+                state={state}
+                onAction={onAction}
+                onOpenBulletinBoard={() => setIsBulletinBoardOpen(true)}
+              />
+            </div>
           </ErrorBoundary>
         </div>
         <div

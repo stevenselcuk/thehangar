@@ -216,7 +216,8 @@ const ActionPanel: React.FC<{
 
     return (
       <div
-        className={`mb-8 p-5 border-2 ${borderColor} ${bgColor} relative shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-all`}
+        key={event.id}
+        className={`mb-8 p-5 border-2 ${borderColor} ${bgColor} relative shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-all ${bgColor.includes('vibrate') ? '' : 'ui-event-in'}`}
       >
         {!isStoryEvent && (
           <div
@@ -316,7 +317,7 @@ const ActionPanel: React.FC<{
     const scenario = state.activeScenario;
 
     return (
-      <div className="mb-8 p-6 border-2 border-blue-500/50 bg-blue-950/40 relative shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all animate-[fadeIn_0.5s] backdrop-blur-sm z-50">
+      <div className="mb-8 p-6 border-2 border-blue-500/50 bg-blue-950/40 relative shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all ui-event-in backdrop-blur-sm z-50">
         <div className="flex justify-between items-start mb-4 border-b border-blue-500/30 pb-2">
           <h4 className="text-sm text-blue-400 font-bold uppercase tracking-[0.2em] animate-pulse">
             Unforeseen Situation

@@ -5,6 +5,7 @@ import { getXpForNextLevel } from '../logic/levels';
 import { GameFlags, Inventory, ResourceState } from '../types';
 import { Tooltip } from './common/Tooltip';
 import { Sparkline } from './Sparkline.tsx';
+import AnimatedValue from './AnimatedValue.tsx';
 
 interface Props {
   resources: ResourceState;
@@ -56,7 +57,7 @@ const ResourceBarComponent: React.FC<Props> = ({
             </div>
             <div className="h-1.5 bg-red-950/30 border border-red-900/50">
               <div
-                className="h-full bg-red-600 shadow-[0_0_12px_rgba(220,38,38,0.7)] transition-all"
+                className="h-full bg-red-600 shadow-[0_0_12px_rgba(220,38,38,0.7)] transition-[width] duration-500 ease-out"
                 style={{ width: `${resources.health}%` }}
               />
             </div>
@@ -119,7 +120,7 @@ const ResourceBarComponent: React.FC<Props> = ({
             </div>
             <div className="h-1.5 bg-blue-950/20 border border-blue-900/30">
               <div
-                className="h-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all"
+                className="h-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-[width] duration-500 ease-out"
                 style={{ width: `${resources.focus}%` }}
               />
             </div>
@@ -163,7 +164,11 @@ const ResourceBarComponent: React.FC<Props> = ({
           <Tooltip content={resourceTooltips.credits}>
             <div className="flex items-center space-x-2 flex-shrink-0">
               <span className="text-emerald-600 font-bold uppercase">CR:</span>
-              <span className="text-emerald-400">${formatNum(resources.credits)}</span>
+              <AnimatedValue
+                className="text-emerald-400"
+                value={resources.credits}
+                format={(n) => `$${formatNum(n)}`}
+              />
               <Sparkline {...creditsTrend} good="up" label="Credits" />
             </div>
           </Tooltip>
@@ -171,21 +176,33 @@ const ResourceBarComponent: React.FC<Props> = ({
           <Tooltip content={resourceTooltips.technicalLogbookHours}>
             <div className="flex items-center space-x-2 flex-shrink-0">
               <span className="text-emerald-600 font-bold uppercase">LOG:</span>
-              <span className="text-blue-400">{formatNum(resources.technicalLogbookHours)}h</span>
+              <AnimatedValue
+                className="text-blue-400"
+                value={resources.technicalLogbookHours}
+                format={(n) => `${formatNum(n)}h`}
+              />
             </div>
           </Tooltip>
 
           <Tooltip content={resourceTooltips.alclad}>
             <div className="flex items-center space-x-2 flex-shrink-0">
               <span className="text-emerald-600 font-bold">AL:</span>
-              <span className="text-emerald-500">{formatNum(resources.alclad)}</span>
+              <AnimatedValue
+                className="text-emerald-500"
+                value={resources.alclad}
+                format={formatNum}
+              />
             </div>
           </Tooltip>
 
           <Tooltip content={resourceTooltips.rivets}>
             <div className="flex items-center space-x-2 flex-shrink-0">
               <span className="text-emerald-600 font-bold">RIV:</span>
-              <span className="text-emerald-600">{formatNum(resources.rivets)}</span>
+              <AnimatedValue
+                className="text-emerald-500"
+                value={resources.rivets}
+                format={formatNum}
+              />
             </div>
           </Tooltip>
 
@@ -213,7 +230,7 @@ const ResourceBarComponent: React.FC<Props> = ({
                 <div className="flex items-center space-x-2">
                   <span className="text-[7px] text-emerald-500 uppercase">UNION:</span>
                   <span className="text-[7px] text-emerald-300 font-bold px-1 bg-emerald-900/30 border border-emerald-400/20">
-                    {Math.floor(resources.unionReputation)}
+                    <AnimatedValue value={resources.unionReputation} />
                   </span>
                   <Sparkline {...unionTrend} good="up" label="Union standing" />
                 </div>
@@ -224,7 +241,7 @@ const ResourceBarComponent: React.FC<Props> = ({
                 <div className="flex items-center space-x-2">
                   <span className="text-[7px] text-zinc-500 uppercase">SYNDICATE:</span>
                   <span className="text-[7px] text-zinc-200 font-bold px-1 bg-zinc-800/60 border border-zinc-400/20">
-                    {Math.floor(resources.syndicateReputation)}
+                    <AnimatedValue value={resources.syndicateReputation} />
                   </span>
                   <Sparkline {...syndicateTrend} good="up" label="Syndicate standing" />
                 </div>
@@ -237,7 +254,7 @@ const ResourceBarComponent: React.FC<Props> = ({
                     K-FRAGS:
                   </span>
                   <span className="text-[7px] text-purple-300 font-bold px-1 bg-purple-900/30 border border-purple-400/20">
-                    {resources.kardexFragments}
+                    <AnimatedValue value={resources.kardexFragments} />
                   </span>
                 </div>
               </Tooltip>

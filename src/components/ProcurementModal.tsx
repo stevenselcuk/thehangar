@@ -35,7 +35,7 @@ const ProcurementModal: React.FC<ProcurementModalProps> = ({ onClose, state, onA
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 ui-overlay-in">
       <div className="w-full max-w-4xl h-[80vh] bg-zinc-900 border-2 border-emerald-900/50 flex flex-col shadow-[0_0_50px_rgba(16,185,129,0.1)]">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-emerald-900/30 bg-black/40">

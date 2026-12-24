@@ -390,7 +390,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
       />
       <div className="relative min-h-full flex items-center justify-center p-3 sm:p-6">
         <div
-          className={`w-full ${step === 'ISSUE' ? 'max-w-4xl' : 'max-w-2xl'} transition-[max-width] duration-300 bg-black border-2 border-emerald-700 p-4 sm:p-6 space-y-5 shadow-[0_0_40px_rgba(16,185,129,0.08)]`}
+          className={`w-full max-w-4xl bg-black border-2 border-emerald-700 p-4 sm:p-6 space-y-5 shadow-[0_0_40px_rgba(16,185,129,0.08)]`}
         >
           <header className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b border-emerald-700 pb-3">

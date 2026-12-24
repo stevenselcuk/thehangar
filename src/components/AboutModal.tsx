@@ -657,7 +657,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction, onRes
           {/* CRT Scanline Overlay Effect (CSS only) */}
           <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-10 bg-[length:100%_2px,3px_100%]"></div>
 
-          <div className="h-full relative z-20">
+          <div key={activeSection} className="h-full relative z-20 ui-section-in">
             {activeSection === 'FILE' && <PlayerProfileView state={state} onReset={onReset} />}
             {activeSection === 'MATRIX' && (
               <ProficiencyMatrixView state={state} onAction={onAction} />

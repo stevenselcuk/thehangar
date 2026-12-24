@@ -115,6 +115,8 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
   actionId,
 }) => {
   const [active, setActive] = useState(false);
+  // Bumped when a cooldown completes, to replay the completion flash.
+  const [doneCount, setDoneCount] = useState(0);
   const playerLevel = usePlayerLevel();
   const requiredLevel = actionId ? getActionRequiredLevel(actionId) : 0;
   const isLevelLocked = playerLevel < requiredLevel;
@@ -215,6 +217,7 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
       // Use setTimeout to trigger completion, while CSS handles the visual animation
       setTimeout(() => {
         setActive(false);
+        setDoneCount((n) => n + 1);
         onClick();
       }, cooldown);
     } else {
@@ -258,6 +261,13 @@ const ActionButtonComponent: React.FC<ActionButtonProps> = ({
             ${disabled || isSpamLocked ? 'opacity-30 cursor-not-allowed' : 'hover:border-emerald-400 hover:bg-emerald-950/20 active:translate-y-0.5'}
           `}
       >
+        {doneCount > 0 && (
+          <span
+            key={doneCount}
+            aria-hidden="true"
+            className="absolute inset-0 ui-done-flash pointer-events-none"
+          />
+        )}
         <div
           className="absolute left-0 top-0 h-full bg-emerald-900/40"
           style={{
