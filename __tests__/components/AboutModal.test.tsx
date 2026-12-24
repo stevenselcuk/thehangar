@@ -26,7 +26,12 @@ describe('AboutModal', () => {
 
   it('renders the Profile section by default', () => {
     renderWithProviders(
-      <AboutModal state={midGameState} onAction={mockOnAction} onClose={mockOnClose} />
+      <AboutModal
+        state={midGameState}
+        onAction={mockOnAction}
+        onClose={mockOnClose}
+        onReset={vi.fn()}
+      />
     );
 
     // Check for "Personnel File" header from new UI
@@ -38,7 +43,12 @@ describe('AboutModal', () => {
 
   it('renders the Download Service Record button', () => {
     renderWithProviders(
-      <AboutModal state={midGameState} onAction={mockOnAction} onClose={mockOnClose} />
+      <AboutModal
+        state={midGameState}
+        onAction={mockOnAction}
+        onClose={mockOnClose}
+        onReset={vi.fn()}
+      />
     );
 
     const downloadButton = screen.getByText('[ DOWNLOAD SERVICE RECORD ]');
@@ -47,7 +57,12 @@ describe('AboutModal', () => {
 
   it('navigates to Field Competencies', () => {
     renderWithProviders(
-      <AboutModal state={midGameState} onAction={mockOnAction} onClose={mockOnClose} />
+      <AboutModal
+        state={midGameState}
+        onAction={mockOnAction}
+        onClose={mockOnClose}
+        onReset={vi.fn()}
+      />
     );
 
     const matrixButton = screen.getByText('COMPETENCY');
@@ -58,7 +73,12 @@ describe('AboutModal', () => {
 
   it('navigates to Import/Export', () => {
     renderWithProviders(
-      <AboutModal state={midGameState} onAction={mockOnAction} onClose={mockOnClose} />
+      <AboutModal
+        state={midGameState}
+        onAction={mockOnAction}
+        onClose={mockOnClose}
+        onReset={vi.fn()}
+      />
     );
 
     const importExportButton = screen.getByText('SYS. MIGRATION');
@@ -69,7 +89,12 @@ describe('AboutModal', () => {
 
   it('navigates to About section', () => {
     renderWithProviders(
-      <AboutModal state={midGameState} onAction={mockOnAction} onClose={mockOnClose} />
+      <AboutModal
+        state={midGameState}
+        onAction={mockOnAction}
+        onClose={mockOnClose}
+        onReset={vi.fn()}
+      />
     );
 
     const aboutButton = screen.getByText('CREDITS');
@@ -80,7 +105,12 @@ describe('AboutModal', () => {
 
   it('calls onClose when close button is clicked', () => {
     renderWithProviders(
-      <AboutModal state={midGameState} onAction={mockOnAction} onClose={mockOnClose} />
+      <AboutModal
+        state={midGameState}
+        onAction={mockOnAction}
+        onClose={mockOnClose}
+        onReset={vi.fn()}
+      />
     );
 
     const closeButton = screen.getByText('[ CLOSE TERMINAL ]');

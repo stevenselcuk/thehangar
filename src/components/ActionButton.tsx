@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { playSfx } from '../utils/sfx.ts';
 import React, { memo, useEffect, useState } from 'react';
 import { getActionRequiredLevel } from '../data/featureRegistry.ts';
 import { useFocusCostModifier, usePlayerLevel } from './FocusCostContext.ts';
@@ -23,9 +24,7 @@ export interface ActionButtonProps {
 }
 
 const playClick = () => {
-  const audio = new Audio('/sounds/ui_click.mp3');
-  audio.volume = 0.3;
-  audio.play().catch(() => {});
+  playSfx('/sounds/ui_click.mp3', 0.3);
 };
 
 // Haunted Label Hook

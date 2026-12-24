@@ -11,6 +11,9 @@ export interface VisualSettings {
   /** Animated scanline roll + flicker. Off by default under prefers-reduced-motion. */
   crtAnimated: boolean;
   cursorEnabled: boolean;
+  soundEnabled: boolean;
+  /** 0–100, master volume for every sound effect */
+  soundVolume: number;
 }
 
 export const VISUAL_SETTINGS_KEY = 'hangar_visual_settings_v1';
@@ -27,6 +30,8 @@ export const getDefaultVisualSettings = (): VisualSettings => {
     crtIntensity: reduced ? 50 : 100,
     crtAnimated: !reduced,
     cursorEnabled: !reduced,
+    soundEnabled: true,
+    soundVolume: 100,
   };
 };
 
@@ -48,6 +53,9 @@ const read = (): VisualSettings => {
         typeof parsed.crtAnimated === 'boolean' ? parsed.crtAnimated : defaults.crtAnimated,
       cursorEnabled:
         typeof parsed.cursorEnabled === 'boolean' ? parsed.cursorEnabled : defaults.cursorEnabled,
+      soundEnabled:
+        typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : defaults.soundEnabled,
+      soundVolume: clampIntensity(parsed.soundVolume, defaults.soundVolume),
     };
   } catch {
     return defaults;
@@ -70,6 +78,7 @@ const subscribe = (cb: () => void) => {
 export const setVisualSettings = (patch: Partial<VisualSettings>) => {
   current = { ...getSnapshot(), ...patch };
   current.crtIntensity = clampIntensity(current.crtIntensity, 100);
+  current.soundVolume = clampIntensity(current.soundVolume, 100);
   try {
     localStorage.setItem(VISUAL_SETTINGS_KEY, JSON.stringify(current));
   } catch {
@@ -87,6 +96,9 @@ export const resetVisualSettings = () => {
   current = getDefaultVisualSettings();
   listeners.forEach((l) => l());
 };
+
+/** Non-hook read, for code outside React (sound playback). */
+export const getVisualSettings = (): VisualSettings => getSnapshot();
 
 export const useVisualSettings = (): VisualSettings =>
   useSyncExternalStore(subscribe, getSnapshot, getSnapshot);

@@ -4,6 +4,7 @@ import { describeItem, itemsData } from '../data/items.ts';
 import { Skill, skillChains, skillName, skillsData } from '../data/skills.ts';
 import { GameState } from '../types.ts';
 import ImportExportView from './ImportExportView.tsx';
+import SettingsPanel from './SettingsPanel.tsx';
 
 // ================= CONSTANTS & HELPERS =================
 const formatDuration = (ms: number) => {
@@ -560,15 +561,16 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
 };
 
 // ================= MAIN MODAL COMPONENT =================
-type ModalSection = 'FILE' | 'MATRIX' | 'IMPORT_EXPORT' | 'ABOUT' | 'HOW_TO';
+type ModalSection = 'FILE' | 'MATRIX' | 'IMPORT_EXPORT' | 'SETTINGS' | 'ABOUT' | 'HOW_TO';
 
 interface AboutModalProps {
   state: GameState;
   onAction: (t: string, p?: Record<string, unknown>) => void;
   onClose: () => void;
+  onReset: () => void;
 }
 
-const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => {
+const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction, onReset }) => {
   const { play } = useSound();
   const [activeSection, setActiveSection] = useState<ModalSection>('FILE');
   const BUILD_NUMBER = 'Build v.{_build_169}';
@@ -583,6 +585,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
     { id: 'MATRIX', label: 'COMPETENCY' },
     { id: 'IMPORT_EXPORT', label: 'SYS. MIGRATION' },
     { id: 'HOW_TO', label: 'MANUAL' },
+    { id: 'SETTINGS', label: 'SETTINGS' },
     { id: 'ABOUT', label: 'CREDITS' },
   ];
 
@@ -662,6 +665,8 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction }) => 
                 }}
               />
             )}
+
+            {activeSection === 'SETTINGS' && <SettingsPanel onReset={onReset} />}
 
             {activeSection === 'HOW_TO' && (
               <div className="space-y-6 text-emerald-400 font-mono text-xs max-h-full overflow-y-auto pr-2">

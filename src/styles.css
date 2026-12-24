@@ -408,4 +408,134 @@ body {
   scrollbar-width: none; /* Firefox */
 }
 
+/* ─── Onboarding (ob-*) ─────────────────────────────────────────────── */
+@keyframes ob-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
 
+@keyframes ob-step-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.ob-step-in {
+  animation: ob-step-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ob-step-out {
+  animation: ob-step-out 220ms ease-in both;
+  pointer-events: none;
+}
+
+/* Staggered reveal; set --ob-delay inline */
+.ob-reveal {
+  animation: ob-step-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--ob-delay, 0ms);
+}
+
+@keyframes ob-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ob-caret {
+  animation: ob-caret 1s step-end infinite;
+}
+
+/* ID card slides out of the printer slot in thermal-printer steps */
+@keyframes ob-print {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ob-print {
+  animation: ob-print 1100ms steps(14, end) both;
+}
+
+@keyframes ob-print-head {
+  0% {
+    top: 100%;
+    opacity: 1;
+  }
+  90% {
+    top: 0%;
+    opacity: 1;
+  }
+  100% {
+    top: 0%;
+    opacity: 0;
+  }
+}
+
+.ob-print-head {
+  animation: ob-print-head 1100ms linear both;
+}
+
+@keyframes ob-slot-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ob-slot-glow {
+  animation: ob-slot-glow 0.6s ease-in-out 2;
+}
+
+@keyframes ob-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ob-stamp {
+  animation: ob-stamp 320ms cubic-bezier(0.3, 0, 0.6, 1) 1200ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-step-in,
+  .ob-step-out,
+  .ob-reveal,
+  .ob-caret,
+  .ob-print,
+  .ob-print-head,
+  .ob-slot-glow,
+  .ob-stamp {
+    animation: none !important;
+  }
+  .ob-print-head {
+    display: none;
+  }
+}

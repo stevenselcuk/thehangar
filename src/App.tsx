@@ -9,7 +9,6 @@ import HazardBar from './components/HazardBar.tsx';
 import ResourceBar from './components/ResourceBar.tsx';
 import SEO from './components/SEO.tsx';
 import Sidebar from './components/Sidebar.tsx';
-import VisualSettingsMenu from './components/VisualSettingsMenu.tsx';
 import { DevModeProvider } from './context/DevModeContext.tsx';
 import { generateNightShiftLogs } from './data/nightShiftLogs.ts';
 import { PAGE_TITLE_FEEDS } from './data/flavor.ts';
@@ -443,6 +442,7 @@ const AppContent: React.FC = () => {
               state={state}
               onAction={onAction}
               onClose={() => setIsAboutModalOpen(false)}
+              onReset={handleAppReset}
             />
           </Suspense>
         </ErrorBoundary>
@@ -557,7 +557,6 @@ const AppContent: React.FC = () => {
             >
               RESOURCES {isResourceDrawerOpen ? '▲' : '▼'}
             </button>
-            <VisualSettingsMenu className="h-7" onOpen={() => play('CLICK')} />
           </div>
 
           <div className="hidden md:flex bg-[#050505] border-l border-emerald-900/50 h-full">
@@ -613,7 +612,6 @@ const AppContent: React.FC = () => {
               SYNCING...
             </div>
           )}
-          <VisualSettingsMenu className="self-center h-8 mr-4" onOpen={() => play('CLICK')} />
         </div>
       </header>
       <HazardBar hazards={state.activeHazards} />

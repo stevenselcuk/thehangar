@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useRef } from 'react';
 import { SOUNDS, SoundType } from '../data/sounds.ts';
+import { effectiveVolume } from '../utils/sfx.ts';
 
 interface SoundContextType {
   play: (sound: SoundType, volume?: number) => void;
@@ -13,6 +14,8 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const audioCache = useRef<Record<string, HTMLAudioElement>>({});
 
   const playUrl = useCallback((url: string, volume = 0.5) => {
+    const v = effectiveVolume(volume);
+    if (v <= 0) return;
     try {
       let audio = audioCache.current[url];
       if (!audio) {
@@ -22,7 +25,7 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       // Reset time to allow rapid replay
       audio.currentTime = 0;
-      audio.volume = volume;
+      audio.volume = v;
       audio.play().catch((err) => {
         // Auto-play blocking or load error
         console.warn('Audio play failed:', err);

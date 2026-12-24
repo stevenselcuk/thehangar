@@ -112,11 +112,17 @@ export const restoreLatestBackup = (): boolean => {
   return false;
 };
 
-/** Erases the live save, keeping a copy in ERASED_BACKUP_KEY. */
+/**
+ * Erases the live save, keeping a copy in ERASED_BACKUP_KEY. The rotating
+ * backups go too: startup loads the newest backup when the live save is
+ * missing, so leaving them would bring the old run straight back.
+ */
 export const eraseSave = () => {
   const current = localStorage.getItem(SAVE_KEY);
   if (current) localStorage.setItem(ERASED_BACKUP_KEY, current);
   localStorage.removeItem(SAVE_KEY);
+  for (const key of BACKUP_KEYS) localStorage.removeItem(key);
+  localStorage.removeItem(BACKUP_AT_KEY);
   localStorage.removeItem(TAB_KEY);
   localStorage.removeItem(SAVED_AT_KEY);
 };

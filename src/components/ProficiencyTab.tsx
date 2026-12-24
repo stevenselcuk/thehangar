@@ -1,12 +1,11 @@
+import { playSfx } from '../utils/sfx.ts';
 import React, { useState } from 'react';
 import { Skill, skillChains, skillName, skillsData } from '../data/skills.ts';
 import { trainingData } from '../data/training.ts';
 import { GameState } from '../types.ts';
 
 const playClick = () => {
-  const audio = new Audio('/sounds/ui_click.mp3');
-  audio.volume = 0.3;
-  audio.play().catch(() => {});
+  playSfx('/sounds/ui_click.mp3', 0.3);
 };
 
 type DashboardSection = 'MATRIX' | 'CERTS' | 'STATS' | 'FILE';

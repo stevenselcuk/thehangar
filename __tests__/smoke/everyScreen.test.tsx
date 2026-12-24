@@ -66,7 +66,7 @@ describe.each(LEVELS)('every screen at level %i', (level) => {
   it('every modal renders', () => {
     const s = stateAt(level, true);
     const p = { state: s, onAction: vi.fn(), onClose: vi.fn() };
-    renderOrFail(<AboutModal {...p} />);
+    renderOrFail(<AboutModal {...p} onReset={vi.fn()} />);
     renderOrFail(<ArchiveTerminalModal {...p} />);
     renderOrFail(<MaintenanceTerminalModal {...p} />);
     renderOrFail(<BulletinBoardModal state={s} onClose={vi.fn()} />);

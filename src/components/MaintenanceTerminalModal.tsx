@@ -1,16 +1,13 @@
+import { playSfx } from '../utils/sfx.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { GameState } from '../types.ts';
 
 const playKeypress = () => {
-  const audio = new Audio('/sounds/terminal_keypress.mp3');
-  audio.volume = 0.4;
-  audio.play().catch(() => {});
+  playSfx('/sounds/terminal_keypress.mp3', 0.4);
 };
 
 const playEnter = () => {
-  const audio = new Audio('/sounds/terminal_enter.mp3');
-  audio.volume = 0.5;
-  audio.play().catch(() => {});
+  playSfx('/sounds/terminal_enter.mp3', 0.5);
 };
 
 const MaintenanceTerminalModal: React.FC<{

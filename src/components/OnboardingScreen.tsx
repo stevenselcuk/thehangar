@@ -1,33 +1,53 @@
 /**
  * OnboardingScreen - First-time player experience
  *
- * This is a one-time view shown at Level 0 for players who haven't completed
- * the onboarding sequence. Matches the game's clinical-horror aesthetic.
+ * One-time view shown at Level 0 for players who haven't completed onboarding.
  *
  * Sequence:
- * 1. NDA signing
- * 2. Offer letter signing
- * 3. ID card printing
+ * 01 NDA            – read the agreement, sign it by typing your full legal name
+ * 02 IDENTIFICATION – the terminal confirms the record (initials derived from the name)
+ * 03 ISSUE          – the ID card prints, gets stamped, BEGIN SHIFT
  *
  * After completion, sets storyFlags.onboardingComplete = true
  */
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GameReducerAction } from '../state/gameReducer.ts';
 import { GameState } from '../types.ts';
+import IdCard from './onboarding/IdCard.tsx';
+import { deriveInitials, NAME_MAX, normalizeName, validateName } from './onboarding/identity.ts';
+import StepIndicator, { OnboardingStep } from './onboarding/StepIndicator.tsx';
+import TypeLine from './onboarding/TypeLine.tsx';
+import { useReducedMotion } from './onboarding/useReducedMotion.ts';
 
 interface OnboardingScreenProps {
   gameState: GameState;
   dispatch: React.Dispatch<GameReducerAction>;
 }
 
-type OnboardingStep = 'NDA' | 'ID_CARD' | 'COMPLETE';
+const STEP_OUT_MS = 220;
+const PRINT_DONE_MS = 1500; // card print (1.1s) + stamp (1.2s delay + 0.3s)
+
+const FOCUS_RING =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300';
+
+const PRIMARY_BTN = `w-full py-3 sm:py-4 font-bold uppercase tracking-widest text-sm border-2 transition-colors duration-150 ${FOCUS_RING}`;
+const PRIMARY_ON =
+  'bg-emerald-950 text-emerald-200 border-emerald-500 hover:bg-emerald-900 hover:text-emerald-50 hover:border-emerald-300';
+const PRIMARY_OFF = 'bg-black text-zinc-500 border-zinc-800 cursor-not-allowed';
+
+const reveal = (ms: number) => ({ '--ob-delay': `${ms}ms` }) as React.CSSProperties;
 
 const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch }) => {
+  const reducedMotion = useReducedMotion();
   const [step, setStep] = useState<OnboardingStep>('NDA');
-  const [isTyping, setIsTyping] = useState(false);
-  const [signature, setSignature] = useState('');
-  const [finalName, setFinalName] = useState('');
+  const [leaving, setLeaving] = useState(false);
+  const [nameInput, setNameInput] = useState('');
+  const [name, setName] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [printed, setPrinted] = useState(false);
+  const beginRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Generate employee ID once on initial render (lazy initializer is allowed)
   const [employeeId] = useState(() =>
@@ -35,13 +55,60 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
       .toString()
       .padStart(3, '0')
   );
+  const techId = `TECH-${employeeId}`;
+  const initials = deriveInitials(name);
+
+  // Every timeout goes through schedule() so unmount clears them all.
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      pending.forEach(clearTimeout);
+      pending.clear();
+    };
+  }, []);
+  const schedule = useCallback((fn: () => void, ms: number) => {
+    const id = setTimeout(() => {
+      timers.current.delete(id);
+      fn();
+    }, ms);
+    timers.current.add(id);
+  }, []);
+
+  const goTo = useCallback(
+    (next: OnboardingStep) => {
+      if (reducedMotion) {
+        setStep(next);
+        return;
+      }
+      setLeaving(true);
+      schedule(() => {
+        setStep(next);
+        setLeaving(false);
+      }, STEP_OUT_MS);
+    },
+    [reducedMotion, schedule]
+  );
+
+  // ISSUE: wait for the card to print, then hand focus to BEGIN SHIFT.
+  useEffect(() => {
+    if (step !== 'ISSUE') return;
+    const id = setTimeout(
+      () => {
+        setPrinted(true);
+        beginRef.current?.focus();
+      },
+      reducedMotion ? 0 : PRINT_DONE_MS
+    );
+    return () => clearTimeout(id);
+  }, [step, reducedMotion]);
 
   const completeOnboarding = () => {
     dispatch({
       type: 'UPDATE_STATE',
       payload: {
-        playerName: finalName || 'Unknown Tech',
-        employeeId: `TECH-${employeeId}`,
+        playerName: name || 'Unknown Tech',
+        employeeId: techId,
         // UPDATE_STATE merges at the root only: pass every flag, or the rest are wiped.
         flags: {
           ...gameState.flags,
@@ -51,323 +118,306 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
     });
   };
 
-  const handleSign = () => {
-    if (signature.length < 2) return;
-    setIsTyping(true);
-
-    // Capture name if at relevant steps
-    if (step === 'NDA' || step === 'ID_CARD') {
-      if (signature.length > 2) setFinalName(signature);
+  const handleSign = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (leaving) return;
+    const problem = validateName(nameInput);
+    if (problem) {
+      setError(problem);
+      const el = inputRef.current;
+      el?.focus();
+      if (!reducedMotion && typeof el?.animate === 'function') {
+        el.animate(
+          [
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-5px)' },
+            { transform: 'translateX(5px)' },
+            { transform: 'translateX(0)' },
+          ],
+          { duration: 220, iterations: 2 }
+        );
+      }
+      return;
     }
-
-    setTimeout(() => {
-      setIsTyping(false);
-      if (step === 'NDA') setStep('ID_CARD');
-      else if (step === 'ID_CARD') setStep('COMPLETE');
-      setSignature('');
-    }, 1500);
+    setError(null);
+    setName(normalizeName(nameInput));
+    goTo('IDENT');
   };
 
-  const handleComplete = () => {
-    completeOnboarding();
-  };
+  const nameValid = validateName(nameInput) === null;
+  const trimmedLength = normalizeName(nameInput).length;
 
-  // NDA Screen
-  if (step === 'NDA') {
-    return (
-      <div className="fixed inset-0 z-[3000] bg-black flex items-center justify-center p-4">
-        <div className="max-w-2xl w-full bg-black border-2 border-emerald-800 p-6 space-y-6">
-          <div className="border-b border-emerald-800 pb-4">
-            <h1 className="text-emerald-400 text-xl font-bold uppercase tracking-widest">
-              WALKER & MORLEY
-            </h1>
-            <p className="text-emerald-500 text-[10px] uppercase tracking-widest">
-              Aircraft Maintenance // a [REDACTED] Aerospace company
-            </p>
-            <p className="text-emerald-600 text-xs mt-1">FORM NDA-7B • CONFIDENTIALITY AGREEMENT</p>
-          </div>
-
-          <div className="space-y-4 text-emerald-500 text-sm leading-relaxed max-h-64 overflow-y-auto">
-            <p>
-              By signing below, you acknowledge that all information, procedures, anomalies,
-              manifestations, temporal disturbances, and "incidents" witnessed during your
-              employment are considered CLASSIFIED.
-            </p>
-            <p>
-              You agree to not discuss, document, photograph, or remember details pertaining to:
-            </p>
-            <ul className="list-disc list-inside space-y-1 text-emerald-600">
-              <li>Unscheduled aircraft arrivals (especially those without registration)</li>
-              <li>Personnel in charcoal grey suits</li>
-              <li>Components marked with symbols not found in any maintenance manual</li>
-              <li>The door behind the component cage</li>
-              <li>The sounds from Storage 4C</li>
-            </ul>
-            <p className="text-emerald-500 text-xs">
-              Violation of this agreement may result in termination, reassignment, or [REDACTED].
-            </p>
-          </div>
-
-          <div className="border-t border-emerald-800 pt-4 space-y-4">
-            <div className="flex items-center gap-4">
-              <label className="text-emerald-600 text-sm w-24">SIGN HERE:</label>
-              <input
-                type="text"
-                value={signature}
-                onChange={(e) => setSignature(e.target.value)}
-                placeholder="Type your name..."
-                disabled={isTyping}
-                className="flex-1 bg-black border border-emerald-700 text-emerald-400 px-3 py-2 focus:outline-none focus:border-emerald-500"
-              />
-            </div>
-            <button
-              onClick={handleSign}
-              disabled={signature.length < 2 || isTyping}
-              className={`w-full py-3 font-bold uppercase tracking-widest transition-all ${
-                signature.length >= 2 && !isTyping
-                  ? 'bg-emerald-900 text-emerald-300 border border-emerald-600 hover:bg-emerald-800'
-                  : 'bg-zinc-900 text-zinc-600 border border-zinc-700 cursor-not-allowed'
-              }`}
-            >
-              {isTyping ? '[ PROCESSING... ]' : '[ ACKNOWLEDGE & SIGN ]'}
-            </button>
-          </div>
-        </div>
+  const renderNda = () => (
+    <form onSubmit={handleSign} noValidate className="space-y-5">
+      <div className="space-y-1 text-xs sm:text-sm text-emerald-400">
+        <TypeLine text="> W&M PERSONNEL TERMINAL // SESSION OPEN" speed={14} />
+        <TypeLine
+          text="> LOADING FORM NDA-7B ... CONFIDENTIALITY AGREEMENT"
+          delay={reducedMotion ? 0 : 600}
+          speed={14}
+          className="text-emerald-500"
+        />
       </div>
-    );
-  }
 
-  // ID Card Generation & Complete Screen (Merged)
-  if (step === 'ID_CARD' || step === 'COMPLETE') {
-    const isComplete = step === 'COMPLETE';
+      <div
+        className="ob-reveal space-y-3 text-emerald-400 text-sm leading-relaxed max-h-[38vh] sm:max-h-64 overflow-y-auto pr-2 border-l-2 border-emerald-700 pl-4"
+        style={reveal(250)}
+        tabIndex={0}
+        aria-label="Confidentiality agreement text"
+      >
+        <p>
+          By signing below, you acknowledge that all information, procedures, anomalies,
+          manifestations, temporal disturbances, and "incidents" witnessed during your employment
+          are considered CLASSIFIED.
+        </p>
+        <p>You agree to not discuss, document, photograph, or remember details pertaining to:</p>
+        <ul className="list-disc list-inside space-y-1 text-emerald-500">
+          <li>Unscheduled aircraft arrivals (especially those without registration)</li>
+          <li>Personnel in charcoal grey suits</li>
+          <li>Components marked with symbols not found in any maintenance manual</li>
+          <li>The door behind the component cage</li>
+          <li>The sounds from Storage 4C</li>
+        </ul>
+        <p className="text-emerald-500 text-xs">
+          Violation of this agreement may result in termination, reassignment, or [REDACTED].
+        </p>
+      </div>
 
-    return (
-      <div className="fixed inset-0 z-[3000] bg-black flex flex-col items-center justify-center p-4">
-        <div
-          className={`max-w-4xl w-full flex flex-col md:flex-row gap-8 items-center justify-center transition-all duration-1000 ${isComplete ? 'opacity-100' : 'opacity-100'}`}
+      <div className="ob-reveal space-y-2 pt-1" style={reveal(400)}>
+        <label
+          htmlFor="ob-name"
+          className="flex items-baseline justify-between text-emerald-400 text-xs font-bold uppercase tracking-widest"
         >
-          {/* Left Side: Employee ID Card Preview */}
-          <div
-            className={`w-full md:w-1/2 space-y-4 transition-all duration-700 transform ${isComplete ? 'scale-[1.02] shadow-[0_0_40px_rgba(16,185,129,0.1)]' : ''}`}
+          <span>Full legal name</span>
+          <span
+            className={`tabular-nums font-normal ${trimmedLength > NAME_MAX ? 'text-red-400' : 'text-emerald-500'}`}
+            aria-hidden="true"
           >
-            <div className="text-center md:text-left space-y-1 mb-6">
-              <h1 className="text-emerald-400 text-2xl font-bold uppercase tracking-widest flex items-center justify-center md:justify-start gap-3">
-                {isComplete ? (
-                  <span className="text-emerald-500">■ CREDENTIALS ISSUED</span>
-                ) : (
-                  <>
-                    <span className="w-3 h-3 bg-emerald-500 animate-pulse"></span>
-                    ID CARD GENERATION
-                  </>
-                )}
-              </h1>
-              <p className="text-emerald-600 text-xs font-mono tracking-widest">
-                {isComplete ? 'STATUS: ACTIVE • PROTOCOL 7 APPLIED' : 'PLEASE WAIT • DO NOT MOVE'}
-              </p>
-            </div>
+            {trimmedLength}/{NAME_MAX}
+          </span>
+        </label>
+        <input
+          id="ob-name"
+          ref={inputRef}
+          type="text"
+          value={nameInput}
+          onChange={(e) => {
+            setNameInput(e.target.value);
+            if (error) setError(null);
+          }}
+          autoFocus
+          autoComplete="name"
+          spellCheck={false}
+          maxLength={NAME_MAX + 8}
+          placeholder="e.g. Alex Morgan"
+          aria-invalid={error ? true : undefined}
+          aria-describedby="ob-name-hint"
+          className={`w-full bg-[#050505] border-b-2 text-emerald-200 text-lg sm:text-xl tracking-wider px-3 py-3 placeholder:text-zinc-500 transition-colors focus:outline-none focus:bg-emerald-950/30 ${
+            error ? 'border-red-500' : 'border-emerald-600 focus:border-emerald-300'
+          }`}
+        />
 
-            <div
-              className={`relative bg-[#080808] p-6 transition-all duration-500 ${isComplete ? 'border-2 border-emerald-500 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'border-2 border-emerald-800'}`}
-            >
-              {/* Background Grid */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"></div>
+        <p
+          id="ob-name-hint"
+          aria-live="polite"
+          className={`text-xs ${error ? 'text-red-400' : 'text-emerald-500'}`}
+        >
+          {error ?? 'Typing your name signs this agreement. Press Enter to sign.'}
+        </p>
+      </div>
 
-              <div className="relative flex gap-6 z-10 items-center">
-                {/* ID Photo */}
-                <div className="relative w-24 h-32 bg-black border border-emerald-700 flex flex-col items-center justify-center overflow-hidden shrink-0">
-                  <div className="absolute inset-0 bg-emerald-950/30"></div>
-                  <img
-                    src="/images/ID_photo.png"
-                    alt="ID Photo"
-                    className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen drop-shadow-[0_0_10px_rgba(16,185,129,0.4)] z-10"
-                  />
-                  {!isComplete && isTyping && (
-                    <div className="absolute inset-0 bg-emerald-400/20 mix-blend-overlay animate-pulse z-20"></div>
-                  )}
-                </div>
+      <button
+        type="submit"
+        disabled={leaving}
+        aria-disabled={!nameValid}
+        className={`ob-reveal ${PRIMARY_BTN} ${nameValid ? PRIMARY_ON : PRIMARY_OFF}`}
+        style={reveal(480)}
+      >
+        [ Acknowledge &amp; Sign ]
+      </button>
+    </form>
+  );
 
-                {/* ID Details */}
-                <div className="flex-1 space-y-4 font-mono w-full">
-                  <div>
-                    <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
-                      Employee Name
-                    </p>
-                    <p className="text-emerald-300 font-bold text-xl tracking-wider bg-emerald-950/40 px-3 py-1 border-l-2 border-emerald-500 shadow-sm">
-                      TECH-{employeeId}
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
-                        Clearance
-                      </p>
-                      <p className="text-emerald-400 font-bold bg-black border border-emerald-900/50 px-2 py-1 text-center">
-                        LEVEL 0
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
-                        Dept
-                      </p>
-                      <p className="text-emerald-400 font-bold bg-black border border-emerald-900/50 px-2 py-1 text-center">
-                        MAINT
-                      </p>
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-emerald-500 text-[10px] uppercase tracking-widest mb-1">
-                      Assignment
-                    </p>
-                    <p className="text-emerald-400 font-bold bg-emerald-900/20 px-3 py-1 border-b border-emerald-800">
-                      HANGAR BAY 4
-                    </p>
-                  </div>
-                </div>
-              </div>
+  const record: [string, string][] = [
+    ['Name', name],
+    ['Initials', initials],
+    ['Employee No.', techId],
+    ['Department', 'MAINT'],
+    ['Clearance', 'LEVEL 0'],
+    ['Assignment', 'HANGAR BAY 4'],
+  ];
 
-              {/* Watermark */}
-              {isComplete && (
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-15deg] border-4 border-emerald-500/20 text-emerald-500/20 font-black text-5xl p-2 tracking-[0.2em] pointer-events-none z-20 mix-blend-overlay">
-                  AUTHORIZED
-                </div>
-              )}
+  const renderIdent = () => (
+    <div className="space-y-5">
+      <div className="space-y-1 text-xs sm:text-sm">
+        <TypeLine
+          text="> SIGNATURE ACCEPTED. NDA-7B FILED."
+          speed={14}
+          className="text-emerald-400"
+        />
+        <TypeLine
+          text="> Cross-referencing personnel records..."
+          delay={reducedMotion ? 0 : 550}
+          speed={14}
+          className="text-emerald-500"
+        />
+      </div>
 
-              {/* Barcode Section */}
-              <div className="mt-6 border-t pl-0 border-emerald-900/60 pt-4 relative z-10 flex flex-col items-center">
-                <div className="flex gap-[2px] justify-center h-10 w-full opacity-70 px-4">
-                  {[...Array(32)].map((_, i) => (
-                    <div
-                      key={i}
-                      className={`bg-emerald-500 ${i % 3 === 0 || i % 7 === 0 ? 'h-full' : 'h-3/4 self-end'}`}
-                      style={{
-                        width: `${((i * 7) % 4) + 1}px`,
-                        opacity: ((i * 11) % 5) / 10 + 0.5,
-                      }}
-                    />
-                  ))}
-                </div>
-                <p className="text-emerald-500 text-[8px] tracking-[0.3em] font-mono mt-2 text-center w-full">
-                  {isComplete && (finalName || signature)
-                    ? `AUTH-${btoa(finalName || signature)
-                        .substring(0, 8)
-                        .toUpperCase()}`
-                    : 'BARCODE: [PENDING]'}{' '}
-                  • VALID INDEFINITELY
+      <dl className="border border-emerald-700 bg-[#050505] divide-y divide-emerald-900 font-mono text-sm">
+        {record.map(([k, v], i) => (
+          <div
+            key={k}
+            className="ob-reveal flex justify-between gap-4 px-4 py-2"
+            style={reveal(900 + i * 90)}
+          >
+            <dt className="text-emerald-500 uppercase tracking-widest text-xs self-center">{k}</dt>
+            <dd className="text-emerald-200 font-bold tracking-wider text-right break-words min-w-0">
+              {v}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="ob-reveal text-xs text-emerald-500" style={reveal(1500)}>
+        &gt; 1 prior record found under this name. Status:{' '}
+        <span className="text-emerald-300">[SEALED]</span>
+      </p>
+
+      <div className="ob-reveal flex flex-col-reverse sm:flex-row gap-3" style={reveal(1500)}>
+        <button
+          type="button"
+          onClick={() => goTo('NDA')}
+          disabled={leaving}
+          className={`sm:w-1/3 py-3 text-xs uppercase tracking-widest border border-emerald-700 text-emerald-400 hover:border-emerald-400 hover:text-emerald-200 transition-colors ${FOCUS_RING}`}
+        >
+          [ Amend name ]
+        </button>
+        <button
+          type="button"
+          autoFocus
+          onClick={() => goTo('ISSUE')}
+          disabled={leaving}
+          className={`sm:flex-1 ${PRIMARY_BTN} ${PRIMARY_ON}`}
+        >
+          [ Print ID card ]
+        </button>
+      </div>
+    </div>
+  );
+
+  const renderIssue = () => (
+    <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start">
+      <div className="w-full md:w-1/2">
+        <p className="text-emerald-400 text-xs uppercase tracking-widest mb-3 text-center md:text-left">
+          {printed ? '■ Credentials issued' : '▌Printing credentials... do not move'}
+        </p>
+        <IdCard name={name} initials={initials} employeeId={techId} printing={!reducedMotion} />
+      </div>
+
+      <div
+        className="ob-reveal w-full md:w-1/2 space-y-5"
+        style={reveal(reducedMotion ? 0 : PRINT_DONE_MS - 100)}
+      >
+        <div className="border-l-4 border-emerald-500 pl-4 py-1">
+          <h2 className="text-emerald-300 text-2xl sm:text-3xl font-black uppercase tracking-widest">
+            Orientation complete
+          </h2>
+          <p className="text-emerald-500 text-xs tracking-widest mt-1 uppercase">
+            New personnel logged • Protocol 7 applied
+          </p>
+        </div>
+
+        <ul className="space-y-2 text-sm text-emerald-400 bg-[#050505] border border-emerald-800 p-4">
+          <li className="flex gap-3">
+            <span className="text-emerald-500" aria-hidden="true">
+              ✓
+            </span>
+            Your paperwork has been processed.
+          </li>
+          <li className="flex gap-3">
+            <span className="text-emerald-500" aria-hidden="true">
+              ✓
+            </span>
+            Your ID card has been issued.
+          </li>
+          <li className="flex gap-3 pt-3 mt-1 border-t border-emerald-900 text-emerald-200 font-bold">
+            <span className="text-amber-400" aria-hidden="true">
+              ⚠
+            </span>
+            Report to Hangar Bay 4 immediately.
+          </li>
+        </ul>
+
+        <figure className="relative p-4 pt-5 border border-emerald-800 bg-black">
+          <figcaption className="absolute -top-2 left-4 px-2 bg-black text-emerald-500 text-[10px] uppercase tracking-widest">
+            Protocol Reminder
+          </figcaption>
+          <blockquote className="text-emerald-400 text-xs tracking-widest uppercase text-center leading-relaxed">
+            "If you see something, say nothing.
+            <br />
+            If you hear something, you didn't."
+          </blockquote>
+        </figure>
+
+        <button
+          ref={beginRef}
+          type="button"
+          onClick={completeOnboarding}
+          className={`${PRIMARY_BTN} ${PRIMARY_ON} py-4 sm:py-5 text-base sm:text-lg font-black tracking-[0.2em] ${printed ? 'glow-pulse-border' : ''}`}
+        >
+          [ Begin shift ]
+        </button>
+      </div>
+    </div>
+  );
+
+  const titles: Record<OnboardingStep, string> = {
+    NDA: 'Confidentiality agreement',
+    IDENT: 'Identification',
+    ISSUE: 'Credential issue',
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[3000] bg-black overflow-y-auto font-mono text-emerald-400"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ob-title"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.06),transparent_70%)]"
+      />
+      <div className="relative min-h-full flex items-center justify-center p-3 sm:p-6">
+        <div
+          className={`w-full ${step === 'ISSUE' ? 'max-w-4xl' : 'max-w-2xl'} transition-[max-width] duration-300 bg-black border-2 border-emerald-700 p-4 sm:p-6 space-y-5 shadow-[0_0_40px_rgba(16,185,129,0.08)]`}
+        >
+          <header className="space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b border-emerald-700 pb-3">
+              <div>
+                <p className="text-emerald-300 text-lg sm:text-xl font-bold uppercase tracking-widest">
+                  Walker &amp; Morley
+                </p>
+                <p className="text-emerald-500 text-[10px] uppercase tracking-widest">
+                  Aircraft Maintenance // a [REDACTED] Aerospace company
                 </p>
               </div>
+              <h1 id="ob-title" className="text-emerald-400 text-xs uppercase tracking-widest">
+                {titles[step]}
+              </h1>
             </div>
-          </div>
+            <StepIndicator current={step} />
+          </header>
 
-          {/* Right Side: Interactive Panel */}
-          <div className="w-full md:w-1/2 flex flex-col justify-center min-h-[350px]">
-            {!isComplete ? (
-              <div className="space-y-6 bg-[#0a0a0a] border border-emerald-900 p-8 relative">
-                {/* Decorative UI elements */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-900 via-emerald-600 to-emerald-900 opacity-20"></div>
-
-                <div className="space-y-2 border-b border-emerald-900/50 pb-4">
-                  <p className="text-emerald-400 text-sm font-mono flex items-center gap-2">
-                    <span className="text-emerald-600">✓</span> Biometric scan complete.
-                  </p>
-                  <p className="text-emerald-600 text-xs font-mono animate-pulse">
-                    &gt; Awaiting final manual authorization...
-                  </p>
-                </div>
-
-                <div className="space-y-6 pt-2">
-                  <div className="space-y-3">
-                    <label className="text-emerald-500 text-xs font-bold tracking-widest flex items-center gap-2">
-                      <span className="text-emerald-600">►</span> CONFIRM INITIALS
-                    </label>
-                    <input
-                      type="text"
-                      value={signature}
-                      onChange={(e) => setSignature(e.target.value.toUpperCase().slice(0, 4))}
-                      placeholder="_ _ _"
-                      disabled={isTyping}
-                      className="w-full bg-[#050505] border-b-2 border-emerald-800 text-emerald-400 text-3xl tracking-[0.5em] py-3 text-center focus:outline-none focus:border-emerald-400 transition-colors font-mono placeholder-emerald-900/50"
-                    />
-                  </div>
-
-                  <button
-                    onClick={handleSign}
-                    disabled={signature.length < 2 || isTyping}
-                    className={`w-full py-4 mt-4 font-bold uppercase tracking-widest transition-all text-sm flex items-center justify-center gap-3 relative border-2 ${
-                      signature.length >= 2 && !isTyping
-                        ? 'bg-emerald-950 text-emerald-300 border-emerald-600 hover:bg-emerald-900 hover:text-emerald-100 hover:border-emerald-400 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)]'
-                        : 'bg-black text-emerald-900/50 border-emerald-900/30 cursor-not-allowed'
-                    }`}
-                  >
-                    {isTyping ? (
-                      <span className="flex items-center gap-2 flicker text-emerald-400">
-                        PROCESSING CREDENTIALS...
-                      </span>
-                    ) : (
-                      <span>[ PRINT ID CARD ]</span>
-                    )}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-8 animate-fade-in">
-                <div className="space-y-6">
-                  <div className="border-l-4 border-emerald-500 pl-5 py-2">
-                    <h2 className="text-emerald-400 text-3xl font-black uppercase tracking-widest flicker">
-                      ORIENTATION COMPLETE
-                    </h2>
-                    <p className="text-emerald-600 text-xs font-mono tracking-widest mt-2 uppercase">
-                      New Personnel Logged • System Updated
-                    </p>
-                  </div>
-
-                  <div className="space-y-4 text-sm font-mono bg-[#050505] border border-emerald-900/40 p-6 relative">
-                    <div className="absolute top-0 right-0 p-2 text-emerald-900/30 text-xs">
-                      SYS.MSG.01
-                    </div>
-                    <div className="flex items-start gap-3 text-emerald-500">
-                      <span className="text-emerald-600">✓</span>
-                      <p>Your paperwork has been processed.</p>
-                    </div>
-                    <div className="flex items-start gap-3 text-emerald-500">
-                      <span className="text-emerald-600">✓</span>
-                      <p>Your ID card has been issued.</p>
-                    </div>
-                    <div className="mt-4 pt-4 border-t border-emerald-900/40">
-                      <p className="text-emerald-400 font-bold bg-emerald-900/20 p-3 border-l-2 border-emerald-500 flex items-center gap-3">
-                        <span className="animate-pulse flex-shrink-0 text-lg">⚠</span>
-                        REPORT TO HANGAR BAY 4 IMMEDIATELY.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="p-4 border border-emerald-900/30 bg-black relative">
-                    <div className="absolute -top-2 left-4 px-2 bg-black text-emerald-600 text-[9px] uppercase tracking-widest">
-                      Protocol Reminder
-                    </div>
-                    <p className="text-emerald-500 text-xs tracking-widest uppercase text-center font-mono leading-relaxed mt-1">
-                      "If you see something, say nothing.
-                      <br />
-                      If you hear something, you didn't."
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={handleComplete}
-                    className="w-full px-8 py-5 bg-emerald-950 text-emerald-300 border border-emerald-500 font-black text-lg uppercase tracking-[0.2em] hover:bg-emerald-900 transition-all glow-pulse-border relative overflow-hidden group"
-                  >
-                    <div className="absolute inset-0 bg-emerald-500/10 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300"></div>
-                    <span className="relative z-10">[ BEGIN SHIFT ]</span>
-                  </button>
-                </div>
-              </div>
-            )}
+          <div key={step} className={leaving ? 'ob-step-out' : 'ob-step-in'}>
+            {step === 'NDA' && renderNda()}
+            {step === 'IDENT' && renderIdent()}
+            {step === 'ISSUE' && renderIssue()}
           </div>
         </div>
       </div>
-    );
-  }
+    </div>
+  );
 };
 
 export default OnboardingScreen;

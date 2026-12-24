@@ -3,6 +3,8 @@ import { createMinimalGameState } from '../../utils/testHelpers.ts';
 import {
   BACKUP_INTERVAL_MS,
   BACKUP_KEYS,
+  ERASED_BACKUP_KEY,
+  eraseSave,
   pickLoadableKey,
   SAVE_KEY,
   writeSave,
@@ -37,5 +39,14 @@ describe('saveService', () => {
     localStorage.setItem(SAVE_KEY, '{nope');
     localStorage.setItem(BACKUP_KEYS[1], JSON.stringify(createMinimalGameState()));
     expect(pickLoadableKey()).toBe(BACKUP_KEYS[1]);
+  });
+
+  it('erasing leaves nothing for startup to load, but keeps one copy aside', () => {
+    writeSave(createMinimalGameState(), undefined, 1000);
+    writeSave(createMinimalGameState(), undefined, 2000 + BACKUP_INTERVAL_MS);
+    expect(localStorage.getItem(BACKUP_KEYS[0])).not.toBeNull();
+    eraseSave();
+    expect(pickLoadableKey()).toBeNull();
+    expect(localStorage.getItem(ERASED_BACKUP_KEY)).not.toBeNull();
   });
 });
