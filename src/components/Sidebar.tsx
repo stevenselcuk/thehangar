@@ -57,13 +57,6 @@ const CHIP_STYLES: Record<LogFilter, { active: string; idle: string; dot: string
   },
 };
 
-// Thin category rail on each entry, on top of the per-type styling from logUtils
-const CATEGORY_RAIL: Record<LogCategory, string> = {
-  STORY: 'shadow-[inset_3px_0_0_0_rgba(167,139,250,0.55)]',
-  OPS: 'shadow-[inset_3px_0_0_0_rgba(56,189,248,0.35)]',
-  WARN: 'shadow-[inset_3px_0_0_0_rgba(251,191,36,0.6)]',
-};
-
 const readFilter = (): LogFilter => {
   try {
     const v = localStorage.getItem(LOG_FILTER_KEY);
@@ -143,14 +136,13 @@ const SidebarComponent: React.FC<Props> = ({ logs }) => {
         )}
         {visible.map((log, idx) => {
           const styles = entryStyles(log.type);
-          const rail = CATEGORY_RAIL[getLogCategory(log.type)];
           // Calculate fade for older messages (only if there are many)
           const opacity = idx > 15 ? Math.max(0.1, 1 - idx * 0.05) : 1;
 
           return (
             <div
               key={log.id}
-              className={`log-entry relative border-l-2 pl-3 py-2 rounded-r-sm transition-all duration-300 ${styles.container} ${styles.animation} ${rail}`}
+              className={`log-entry relative px-1 py-2 rounded-r-sm transition-all duration-300 ${styles.container} ${styles.animation}`}
               style={{ opacity }}
             >
               <div className="flex justify-between items-start mb-1">

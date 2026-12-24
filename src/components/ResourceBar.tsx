@@ -126,50 +126,20 @@ const ResourceBarComponent: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="flex space-x-6 items-center border-l border-emerald-900/30 pl-6">
-          {flags.migraineActive && (
-            <div className="text-[9px] uppercase font-black text-red-500 animate-pulse tracking-widest">
-              [ MIGRAINE ]
-            </div>
-          )}
-          {hfStats.compliancePressureTimer > 0 && (
-            <div className="text-[9px] uppercase font-bold text-amber-500 animate-pulse tracking-widest">
-              [ UNDER OBSERVATION ]
-            </div>
-          )}
-          {(resources.unionReputation || 0) > 0 && (
-            <Tooltip content={resourceTooltips.unionReputation}>
-              <div className="flex items-center space-x-2">
-                <span className="text-[7px] text-emerald-500 uppercase">UNION:</span>
-                <span className="text-[7px] text-emerald-300 font-bold px-1 bg-emerald-900/30 border border-emerald-400/20">
-                  {Math.floor(resources.unionReputation)}
-                </span>
-                <Sparkline {...unionTrend} good="up" label="Union standing" />
+        {(flags.migraineActive || hfStats.compliancePressureTimer > 0) && (
+          <div className="flex space-x-6 items-center border-l border-emerald-900/30 pl-6">
+            {flags.migraineActive && (
+              <div className="text-[9px] uppercase font-black text-red-500 animate-pulse tracking-widest">
+                [ MIGRAINE ]
               </div>
-            </Tooltip>
-          )}
-          {(resources.syndicateReputation || 0) > 0 && (
-            <Tooltip content={resourceTooltips.syndicateReputation}>
-              <div className="flex items-center space-x-2">
-                <span className="text-[7px] text-zinc-500 uppercase">SYNDICATE:</span>
-                <span className="text-[7px] text-zinc-200 font-bold px-1 bg-zinc-800/60 border border-zinc-400/20">
-                  {Math.floor(resources.syndicateReputation)}
-                </span>
-                <Sparkline {...syndicateTrend} good="up" label="Syndicate standing" />
+            )}
+            {hfStats.compliancePressureTimer > 0 && (
+              <div className="text-[9px] uppercase font-bold text-amber-500 animate-pulse tracking-widest">
+                [ UNDER OBSERVATION ]
               </div>
-            </Tooltip>
-          )}
-          {resources.kardexFragments > 0 && (
-            <Tooltip content={resourceTooltips.kardexFragments}>
-              <div className="flex items-center space-x-2">
-                <span className="text-[7px] text-purple-400 uppercase animate-pulse">K-FRAGS:</span>
-                <span className="text-[7px] text-purple-300 font-bold px-1 bg-purple-900/30 border border-purple-400/20">
-                  {resources.kardexFragments}
-                </span>
-              </div>
-            </Tooltip>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* XP and Materials Row */}
@@ -238,6 +208,41 @@ const ResourceBarComponent: React.FC<Props> = ({
           )}
 
           <div className="md:ml-auto flex items-center space-x-4 md:border-l border-emerald-900/20 md:pl-4 flex-shrink-0">
+            {(resources.unionReputation || 0) > 0 && (
+              <Tooltip content={resourceTooltips.unionReputation}>
+                <div className="flex items-center space-x-2">
+                  <span className="text-[7px] text-emerald-500 uppercase">UNION:</span>
+                  <span className="text-[7px] text-emerald-300 font-bold px-1 bg-emerald-900/30 border border-emerald-400/20">
+                    {Math.floor(resources.unionReputation)}
+                  </span>
+                  <Sparkline {...unionTrend} good="up" label="Union standing" />
+                </div>
+              </Tooltip>
+            )}
+            {(resources.syndicateReputation || 0) > 0 && (
+              <Tooltip content={resourceTooltips.syndicateReputation}>
+                <div className="flex items-center space-x-2">
+                  <span className="text-[7px] text-zinc-500 uppercase">SYNDICATE:</span>
+                  <span className="text-[7px] text-zinc-200 font-bold px-1 bg-zinc-800/60 border border-zinc-400/20">
+                    {Math.floor(resources.syndicateReputation)}
+                  </span>
+                  <Sparkline {...syndicateTrend} good="up" label="Syndicate standing" />
+                </div>
+              </Tooltip>
+            )}
+            {resources.kardexFragments > 0 && (
+              <Tooltip content={resourceTooltips.kardexFragments}>
+                <div className="flex items-center space-x-2">
+                  <span className="text-[7px] text-purple-400 uppercase animate-pulse">
+                    K-FRAGS:
+                  </span>
+                  <span className="text-[7px] text-purple-300 font-bold px-1 bg-purple-900/30 border border-purple-400/20">
+                    {resources.kardexFragments}
+                  </span>
+                </div>
+              </Tooltip>
+            )}
+
             <Tooltip content={resourceTooltips.fatigue}>
               <div className="flex items-center space-x-2">
                 <span className="text-emerald-600 uppercase font-bold text-[7px]">Fatigue:</span>
