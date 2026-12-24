@@ -635,7 +635,7 @@ export const aircraftEvents: Record<string, EventTemplate[]> = {
         },
       ],
       failureOutcome: {
-        log: 'You reload the navigation database from backup. Same result. You replace the FMC ($85,000). New FMC: same waypoint appears. You call the manufacturer: "We have no record of waypoint NOWHERE." You check the database source file: the waypoint exists. Source: Jeppesen. You call Jeppesen: "That waypoint was deleted in 1987." But it\'s here now.',
+        log: 'You reload the navigation database from backup. Same result. You replace the FMC ($85,000). New FMC: same waypoint appears. You call Boeing: "We have no record of waypoint NOWHERE." You check the database source file: the waypoint exists. Source: Jeppesen. You call Jeppesen: "That waypoint was deleted in 1987." But it\'s here now.',
         effects: { credits: -85000, suspicion: 50, sanity: -25, experience: 400 },
       },
     },

@@ -179,7 +179,7 @@ export const MECHANIC_OF_THE_MONTH = [
   {
     name: "Unit 734 (Formerly 'Dave')",
     year: '1999',
-    bio: 'Started as an ordinary apprentice. Replaced a finger with a Cherry rivet after a press accident, then a knuckle, then more. Highly efficient. Sets off the security arch. HR has stopped asking.',
+    bio: 'Started as an ordinary apprentice. Replaced a finger with a Cherry rivet after a press accident, then a knuckle, then more. More Boeing than man. Highly efficient. Sets off the security arch. HR has stopped asking.',
     quote: '"Flesh is weak. Aluminum is eternal."',
   },
   {

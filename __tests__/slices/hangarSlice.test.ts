@@ -374,7 +374,7 @@ describe('hangarSlice', () => {
       expect(result.resources.experience).toBe(500);
       expect(result.resources.sanity).toBe(90);
       expect(result.resources.suspicion).toBeGreaterThan(0);
-      expect(result.logs[0].text).toContain('OEM SUPPORT');
+      expect(result.logs[0].text).toContain('BOEING SUPPORT');
       expect(result.logs[0].type).toBe('vibration');
     });
 

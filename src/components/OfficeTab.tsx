@@ -247,7 +247,7 @@ const OfficeTab: React.FC<{
                   />
                   <ActionButton
                     actionId="BOEING_SUPPORT"
-                    label="OEM Tech Support"
+                    label="Boeing Support"
                     onClick={() => onAction('BOEING_SUPPORT')}
                     cost={{ label: 'FOCUS', value: 15 }}
                     className="border-red-900 text-red-500"
