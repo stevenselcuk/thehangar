@@ -17,13 +17,13 @@ interface Props {
 const RESULT_STYLE: Record<MinigameResult, { label: string; cls: string; sub: string }> = {
   perfect: {
     label: 'PERFECT',
-    cls: 'text-emerald-300 border-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.35)]',
+    cls: 'text-emerald-300 border-emerald-400 ',
     sub: 'Rewards increased',
   },
   good: { label: 'PASS', cls: 'text-amber-300 border-amber-400', sub: 'Within tolerance' },
   fail: {
     label: 'FAIL',
-    cls: 'text-red-400 border-red-500 shadow-[0_0_30px_rgba(239,68,68,0.3)]',
+    cls: 'text-red-400 border-red-500 ',
     sub: 'Rewards reduced',
   },
 };
@@ -96,12 +96,12 @@ const MinigameFrame: React.FC<Props> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[2500] bg-black/85 backdrop-blur-[2px] flex items-center justify-center p-3"
+      className="fixed inset-0 z-[2500] bg-black/85 flex items-center justify-center p-3"
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
-      <div className="relative w-full max-w-[640px] border-2 border-emerald-800 bg-[#060906] shadow-[0_0_60px_rgba(0,0,0,0.9)] font-mono select-none">
+      <div className="relative w-full max-w-[640px] border-2 border-emerald-800 bg-[var(--bg)] font-mono select-none">
         <div className="flex items-center justify-between border-b border-emerald-900/70 px-4 py-2 bg-emerald-950/20">
           <div className="min-w-0">
             {subject && (

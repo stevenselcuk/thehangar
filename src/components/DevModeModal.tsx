@@ -86,11 +86,11 @@ const DevModeModal: React.FC<DevModeModalProps> = ({ gameState, dispatch, onRese
   ];
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fadeIn"
       onClick={closeDevMode}
     >
       <div
-        className="bg-black border-2 border-emerald-600 w-full max-w-6xl h-[85vh] flex overflow-hidden shadow-[0_0_50px_rgba(16,185,129,0.2)]"
+        className="bg-black border-2 border-emerald-600 w-full max-w-6xl h-[85vh] flex overflow-hidden "
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sidebar Navigation */}
@@ -109,7 +109,7 @@ const DevModeModal: React.FC<DevModeModalProps> = ({ gameState, dispatch, onRese
                 onClick={() => setActiveTab(item.id)}
                 className={`w-full text-left px-4 py-3 text-sm font-bold flex items-center gap-3 transition-all border-l-4 ${
                   activeTab === item.id
-                    ? 'bg-emerald-900/40 text-emerald-100 border-emerald-400 shadow-[inset_10px_0_20px_-10px_rgba(16,185,129,0.2)]'
+                    ? 'bg-emerald-900/40 text-emerald-100 border-emerald-400 shadow-[inset_10px_0_20px_-10px_color-mix(in_srgb,var(--ph-500)_20%,transparent)]'
                     : 'text-emerald-500 border-transparent hover:bg-emerald-900/20 hover:text-emerald-300'
                 }`}
               >
@@ -125,7 +125,7 @@ const DevModeModal: React.FC<DevModeModalProps> = ({ gameState, dispatch, onRese
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col bg-gradient-to-br from-black to-emerald-950/30">
+        <div className="flex-1 flex flex-col ">
           {/* Header */}
           <div className="h-14 border-b border-emerald-800 flex justify-between items-center px-6 bg-black/50">
             <h2 className="text-emerald-400 font-bold uppercase tracking-wider text-sm">

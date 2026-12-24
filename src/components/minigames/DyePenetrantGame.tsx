@@ -399,11 +399,7 @@ const DyePenetrantGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, r
 
       <div
         className={`relative border border-zinc-700 bg-[#0c0d0d] transition-shadow duration-200 ${
-          flash
-            ? flash.ok
-              ? 'shadow-[0_0_14px_rgba(16,185,129,0.55)]'
-              : 'shadow-[0_0_14px_rgba(239,68,68,0.6)]'
-            : ''
+          flash ? (flash.ok ? '' : '') : ''
         }`}
       >
         <svg

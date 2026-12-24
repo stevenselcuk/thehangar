@@ -116,7 +116,7 @@ const EndingScreen: React.FC<EndingScreenProps> = ({
   return (
     <div className="fixed inset-0 z-[3000] bg-black flex items-center justify-center p-8 animate-[fadeIn_2s]">
       <div
-        className={`max-w-2xl w-full p-8 border-4 ${content.borderColor} ${content.bgColor} backdrop-blur-md relative`}
+        className={`max-w-2xl w-full p-8 border-4 ${content.borderColor} ${content.bgColor}  relative`}
       >
         <div
           className={`absolute -top-6 left-1/2 -translate-x-1/2 bg-black px-6 py-2 border-2 ${content.borderColor}`}

@@ -34,7 +34,7 @@ const PhotoModal: React.FC<PhotoModalProps> = ({
       actions={[{ label: 'STORE IN ARCHIVES', onClick: onClose, variant: 'secondary' }]}
     >
       <div className="flex flex-col items-center gap-4">
-        <div className="relative border border-amber-900/40 p-2 bg-black/60 shadow-[0_0_15px_rgba(0,0,0,0.7)] backdrop-blur-sm">
+        <div className="relative border border-amber-900/40 p-2 bg-black/60 ">
           {imagePath.toLowerCase().endsWith('.glb') ? (
             <div
               className="w-[300px] sm:w-[500px] h-[400px] sm:h-[60vh] max-w-full mx-auto touch-none"
@@ -75,7 +75,7 @@ const PhotoModal: React.FC<PhotoModalProps> = ({
           <p className="text-amber-500/70 text-[10px] uppercase tracking-[0.2em] font-mono text-center leading-relaxed">
             {description}
           </p>
-          <p className="text-amber-900/40 text-[8px] uppercase tracking-widest font-mono text-center mt-2 animate-pulse">
+          <p className="text-amber-900/40 text-[8px] uppercase tracking-widest font-mono text-center mt-2 ">
             -- CLASSIFIED MATERIAL - DO NOT DISTRIBUTE --
           </p>
         </div>

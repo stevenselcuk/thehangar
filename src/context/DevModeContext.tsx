@@ -47,11 +47,11 @@ export const DevModeProvider: React.FC<DevModeProviderProps> = ({ children }) =>
     window.enableDevMode = () => {
       console.log(
         '%c🔧 DEV MODE ACTIVATED 🔧',
-        'background: #10b981; color: #000; font-size: 20px; font-weight: bold; padding: 10px;'
+        'background: var(--ph-500); color: #000; font-size: 20px; font-weight: bold; padding: 10px;'
       );
       console.log(
         '%cYou can now manipulate game state through the Dev Mode dashboard.',
-        'color: #10b981; font-size: 14px;'
+        'color: var(--ph-500); font-size: 14px;'
       );
       openDevMode();
     };
@@ -59,11 +59,11 @@ export const DevModeProvider: React.FC<DevModeProviderProps> = ({ children }) =>
     // Log availability message on mount
     console.log(
       '%c🎮 THE HANGAR - Dev Build',
-      'color: #10b981; font-size: 16px; font-weight: bold;'
+      'color: var(--ph-500); font-size: 16px; font-weight: bold;'
     );
     console.log(
       '%cType window.enableDevMode() to activate developer tools or Shift + Cmd/Ctrl + P to toggle it.',
-      'color: #6ee7b7; font-size: 12px;'
+      'color: var(--ph-300); font-size: 12px;'
     );
 
     return () => {

@@ -1,5 +1,6 @@
 import React, { useId } from 'react';
 import {
+  PHOSPHORS,
   resetVisualSettings,
   setVisualSettings,
   useVisualSettings,
@@ -111,6 +112,31 @@ const SettingsPanel: React.FC = () => {
       </Section>
 
       <Section title="Display // FX">
+        <div className="py-2">
+          <span className="text-[11px] uppercase tracking-widest text-emerald-300">Phosphor</span>
+          <span className="block text-[10px] normal-case text-zinc-400 mt-0.5">
+            P1 green or P3 amber tube. Changes the whole screen.
+          </span>
+          <div role="radiogroup" aria-label="Phosphor" className="mt-2 flex gap-2">
+            {PHOSPHORS.map((p) => (
+              <button
+                key={p}
+                type="button"
+                role="radio"
+                aria-checked={settings.phosphor === p}
+                onClick={() => setVisualSettings({ phosphor: p })}
+                className={`flex-1 border px-3 py-2 text-[11px] uppercase tracking-widest transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${settings.phosphor === p ? 'border-emerald-400 bg-emerald-500/15 text-emerald-200' : 'border-zinc-700 text-zinc-400 hover:border-zinc-500'}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="mr-2 inline-block h-2 w-2 align-middle"
+                  style={{ background: p === 'green' ? '#4cdc70' : '#ffb32e' }}
+                />
+                {p === 'green' ? 'P1 Green' : 'P3 Amber'}
+              </button>
+            ))}
+          </div>
+        </div>
         <Toggle
           label="CRT overlay"
           hint="Scanlines, vignette, flicker"

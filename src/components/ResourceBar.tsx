@@ -39,9 +39,9 @@ const ResourceBarComponent: React.FC<Props> = ({
   const creditsTrend = useValueHistory(resources.credits, { epsilon: 1 });
 
   return (
-    <div className="bg-[#080808] border-b border-emerald-900 flex flex-col divide-y divide-emerald-900/10">
+    <div className="bg-[var(--bg)] border-b border-emerald-900 flex flex-col divide-y divide-emerald-900/10">
       {/* Vitals Row */}
-      <div className="px-4 py-3 flex items-center justify-between bg-[#0a0a0a]">
+      <div className="px-4 py-3 flex items-center justify-between bg-[var(--bg-raised)]">
         <div className="flex space-x-12 overflow-x-auto scrollbar-hide w-full md:w-auto pb-2 md:pb-0">
           {/* Health */}
           <div className="flex flex-col space-y-1 w-48 flex-shrink-0">
@@ -57,7 +57,7 @@ const ResourceBarComponent: React.FC<Props> = ({
             </div>
             <div className="h-1.5 bg-red-950/30 border border-red-900/50">
               <div
-                className="h-full bg-red-600 shadow-[0_0_12px_rgba(220,38,38,0.7)] transition-[width] duration-500 ease-out"
+                className="h-full bg-red-600 transition-[width] duration-500 ease-out"
                 style={{ width: `${resources.health}%` }}
               />
             </div>
@@ -77,7 +77,7 @@ const ResourceBarComponent: React.FC<Props> = ({
             </div>
             <div className="h-1.5 bg-emerald-950/30 border border-emerald-900/50">
               <div
-                className={`h-full ${flags.isAfraid ? 'bg-purple-600' : 'bg-emerald-500'} shadow-[0_0_12px_rgba(16,185,129,0.7)] transition-all`}
+                className={`h-full ${flags.isAfraid ? 'bg-purple-600' : 'bg-emerald-500'}  transition-all`}
                 style={{ width: `${resources.sanity}%` }}
               />
             </div>
@@ -102,7 +102,7 @@ const ResourceBarComponent: React.FC<Props> = ({
             </div>
             <div className="h-1.5 bg-amber-950/20 border border-amber-900/30">
               <div
-                className={`h-full bg-amber-600 shadow-[0_0_10px_rgba(245,158,11,0.5)] transition-all ${isHighSuspicion ? 'animate-pulse' : ''}`}
+                className={`h-full bg-amber-600 transition-all ${isHighSuspicion ? 'animate-pulse' : ''}`}
                 style={{ width: `${resources.suspicion}%` }}
               />
             </div>
@@ -120,7 +120,7 @@ const ResourceBarComponent: React.FC<Props> = ({
             </div>
             <div className="h-1.5 bg-blue-950/20 border border-blue-900/30">
               <div
-                className="h-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-[width] duration-500 ease-out"
+                className="h-full bg-blue-500 transition-[width] duration-500 ease-out"
                 style={{ width: `${resources.focus}%` }}
               />
             </div>
@@ -135,7 +135,7 @@ const ResourceBarComponent: React.FC<Props> = ({
               </div>
             )}
             {hfStats.compliancePressureTimer > 0 && (
-              <div className="text-[9px] uppercase font-bold text-amber-500 animate-pulse tracking-widest">
+              <div className="text-[9px] uppercase font-bold text-amber-500 tracking-widest">
                 [ UNDER OBSERVATION ]
               </div>
             )}
@@ -150,7 +150,7 @@ const ResourceBarComponent: React.FC<Props> = ({
           className="absolute top-0 left-0 h-full bg-emerald-950/20 transition-all"
           style={{ width: `${xpProgress}%` }}
         />
-        <div className="px-4 py-2 flex items-center md:flex-wrap flex-nowrap overflow-x-auto scrollbar-hide gap-x-6 bg-[#050505]/80 text-[9px] font-mono relative">
+        <div className="px-4 py-2 flex items-center md:flex-wrap flex-nowrap overflow-x-auto scrollbar-hide gap-x-6 bg-[var(--bg)]/80 text-[9px] font-mono relative">
           <Tooltip
             content={`Next Level: ${Math.floor(resources.experience)} / ${xpForNextLevel} XP`}
           >
@@ -250,9 +250,7 @@ const ResourceBarComponent: React.FC<Props> = ({
             {resources.kardexFragments > 0 && (
               <Tooltip content={resourceTooltips.kardexFragments}>
                 <div className="flex items-center space-x-2">
-                  <span className="text-[7px] text-purple-400 uppercase animate-pulse">
-                    K-FRAGS:
-                  </span>
+                  <span className="text-[7px] text-purple-400 uppercase ">K-FRAGS:</span>
                   <span className="text-[7px] text-purple-300 font-bold px-1 bg-purple-900/30 border border-purple-400/20">
                     <AnimatedValue value={resources.kardexFragments} />
                   </span>

@@ -257,8 +257,8 @@ export const traceAdirs = (board: AdirsBoard, rots: number[]) => {
 };
 
 const CHANNEL = [
-  { name: 'IR1', color: '#34d399', text: 'text-emerald-300' },
-  { name: 'IR2', color: '#fbbf24', text: 'text-amber-300' },
+  { name: 'IR1', color: 'var(--ph-400)', text: 'text-emerald-300' },
+  { name: 'IR2', color: 'var(--warn-400)', text: 'text-amber-300' },
   { name: 'IR3', color: '#38bdf8', text: 'text-sky-300' },
 ];
 

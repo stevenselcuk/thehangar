@@ -95,9 +95,9 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Component Provenance System"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 ui-overlay-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 ui-overlay-in"
     >
-      <div className="w-full max-w-5xl h-[85vh] bg-zinc-900 border-2 border-amber-900/50 flex flex-col shadow-[0_0_60px_rgba(245,158,11,0.1)]">
+      <div className="w-full max-w-5xl h-[85vh] bg-zinc-900 border-2 border-amber-900/50 flex flex-col ">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-amber-900/30 bg-black/40">
           <div className="flex items-center gap-3">
@@ -324,9 +324,9 @@ const ComponentInspectionModal: React.FC<ComponentInspectionModalProps> = ({
                           <div
                             className={`relative z-10 w-2 h-2 rounded-full mt-1.5 ${
                               entry.event === 'INCIDENT'
-                                ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]'
+                                ? 'bg-red-500 '
                                 : entry.event === 'FALSIFIED'
-                                  ? 'bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.8)]'
+                                  ? 'bg-purple-500 '
                                   : 'bg-amber-600'
                             }`}
                           />

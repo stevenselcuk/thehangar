@@ -327,7 +327,11 @@ const BorescopeGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, redu
 
   const wpx = R_RET * Math.tan(rad(setup.window));
   const ringColor =
-    flash?.kind === 'hit' ? '#34d399' : flash?.kind ? '#ef4444' : 'rgba(16,185,129,0.35)';
+    flash?.kind === 'hit'
+      ? 'var(--ph-400)'
+      : flash?.kind
+        ? 'var(--danger-500)'
+        : 'color-mix(in srgb, var(--ph-500) 35%, transparent)';
 
   return (
     <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">

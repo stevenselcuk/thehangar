@@ -107,7 +107,7 @@ const SidebarComponent: React.FC<Props> = ({ logs }) => {
       <div
         role="toolbar"
         aria-label="Filter log entries"
-        className="sticky top-0 z-10 -mx-1 px-1 pb-3 mb-1 flex flex-wrap gap-2 bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-emerald-900/40"
+        className="sticky top-0 z-10 -mx-1 px-1 pb-3 mb-1 flex flex-wrap gap-2 bg-[var(--bg-raised)]/95 border-b border-emerald-900/40"
       >
         {FILTERS.map(({ id, label }) => {
           const s = CHIP_STYLES[id];

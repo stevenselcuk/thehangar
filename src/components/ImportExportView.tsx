@@ -117,7 +117,7 @@ const ImportExportView: React.FC<ImportExportViewProps> = ({ state, onImport }) 
             }`}
           >
             {statusMessage}
-            <span className="animate-pulse">_</span>
+            <span className="">_</span>
           </p>
         ) : (
           <p className="text-emerald-600">&gt;&gt; Awaiting command input...</p>
@@ -197,16 +197,16 @@ const ImportExportView: React.FC<ImportExportViewProps> = ({ state, onImport }) 
       {/* Confirmation Modal */}
       {showConfirmModal && (
         <div
-          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 "
           onClick={handleCancelImport}
         >
           <div
-            className="w-[400px] border-2 border-red-900 bg-black p-1 shadow-[0_0_50px_rgba(127,29,29,0.5)]"
+            className="w-[400px] border-2 border-red-900 bg-black p-1 "
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-red-950/20 p-6">
               <h3 className="text-lg text-red-500 uppercase tracking-widest font-bold mb-4 flex items-center">
-                <span className="animate-pulse mr-2">⚠</span> CRITICAL WARNING
+                <span className=" mr-2">⚠</span> CRITICAL WARNING
               </h3>
 
               <div className="space-y-4 text-xs font-mono text-red-400/80 leading-relaxed border-t border-b border-red-900/30 py-4 mb-6">
@@ -224,7 +224,7 @@ const ImportExportView: React.FC<ImportExportViewProps> = ({ state, onImport }) 
                 </button>
                 <button
                   onClick={handleConfirmImport}
-                  className="flex-1 py-3 border border-red-600 bg-red-900/20 text-red-500 hover:bg-red-900/50 hover:text-red-200 uppercase tracking-widest font-bold transition-all shadow-[0_0_15px_rgba(220,38,38,0.2)]"
+                  className="flex-1 py-3 border border-red-600 bg-red-900/20 text-red-500 hover:bg-red-900/50 hover:text-red-200 uppercase tracking-widest font-bold transition-all "
                 >
                   [ PROCEED ]
                 </button>

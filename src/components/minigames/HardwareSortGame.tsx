@@ -282,7 +282,7 @@ const HardwareSortGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, r
           );
         })}
         {tray.length >= TRAY - 1 && (
-          <span className="absolute -top-2 right-2 bg-[#060906] px-1 text-[9px] tracking-widest text-red-400">
+          <span className="absolute -top-2 right-2 bg-[var(--bg)] px-1 text-[9px] tracking-widest text-red-400">
             TRAY FULL
           </span>
         )}

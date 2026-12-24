@@ -226,7 +226,7 @@ const RivetGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, reducedM
                       ? 'border-amber-400 bg-amber-500/20 text-amber-200'
                       : 'border-red-500 bg-red-500/20 text-red-300'
                   : i === index
-                    ? 'border-emerald-300 text-emerald-200 shadow-[0_0_8px_rgba(52,211,153,0.6)]'
+                    ? 'border-emerald-300 text-emerald-200 '
                     : 'border-zinc-500 text-zinc-400'
               }`}
             >
@@ -314,7 +314,7 @@ const RivetGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, reducedM
               style={{ bottom: pct(r.center - r.inner), height: pct(r.inner * 2) }}
             />
             <div
-              className={`absolute left-[-6px] right-[-6px] h-[3px] ${over ? 'bg-red-400' : 'bg-zinc-100'} shadow-[0_0_8px_white]`}
+              className={`absolute left-[-6px] right-[-6px] h-[3px] ${over ? 'bg-red-400' : 'bg-zinc-100'} `}
               style={{ bottom: `calc(${pct(meter)} - 1px)` }}
             />
           </div>

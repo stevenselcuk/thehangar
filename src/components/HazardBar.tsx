@@ -16,7 +16,7 @@ const HazardBar: React.FC<Props> = ({ hazards }) => {
       {hazards.map((hazard) => (
         <div key={hazard.id} className="group relative text-red-300 text-[10px] uppercase">
           {hazard.name}
-          <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[#050505] border border-red-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-64 text-center whitespace-normal">
+          <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[var(--bg)] border border-red-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-64 text-center whitespace-normal">
             <p className="text-sm text-red-400 mb-1">{hazard.name}</p>
             <p className="text-xs text-zinc-400">{hazard.description}</p>
           </div>

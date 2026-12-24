@@ -437,7 +437,7 @@ const OfficeTab: React.FC<{
                   className={
                     id === 'GOVT'
                       ? 'border-blue-500 text-blue-400'
-                      : 'border-emerald-500 text-emerald-400 animate-pulse'
+                      : 'border-emerald-500 text-emerald-400 '
                   }
                 />
               ))}

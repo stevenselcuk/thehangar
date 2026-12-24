@@ -20,11 +20,11 @@ const BulletinBoardModal: React.FC<BulletinBoardModalProps> = ({ state, onClose 
 
   return (
     <div
-      className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200 ui-overlay-in"
+      className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/80 p-4 animate-in fade-in duration-200 ui-overlay-in"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-6xl bg-[#050905] border-2 border-emerald-900 shadow-[0_0_50px_rgba(16,185,129,0.1)] relative flex flex-col max-h-[90vh] overflow-hidden"
+        className="w-full max-w-6xl bg-[var(--bg)] border-2 border-emerald-900 relative flex flex-col max-h-[90vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* CRT Scanline Overlay */}

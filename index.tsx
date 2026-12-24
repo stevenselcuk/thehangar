@@ -3,7 +3,11 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './src/App.tsx';
 import ErrorBoundary from './src/components/ErrorBoundary.tsx';
+import { getVisualSettings } from './src/hooks/useVisualSettings.ts';
 import './src/styles.css';
+
+// Set the phosphor before the first paint, so an amber screen never flashes green.
+getVisualSettings();
 const rootElement = document.getElementById('root');
 if (!rootElement) {
   throw new Error('Could not find root element to mount to');

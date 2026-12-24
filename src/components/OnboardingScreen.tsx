@@ -212,7 +212,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
           placeholder="e.g. Alex Morgan"
           aria-invalid={error ? true : undefined}
           aria-describedby="ob-name-hint"
-          className={`w-full bg-[#050505] border-b-2 text-emerald-200 text-lg sm:text-xl tracking-wider px-3 py-3 placeholder:text-zinc-500 transition-colors focus:outline-none focus:bg-emerald-950/30 ${
+          className={`w-full bg-[var(--bg)] border-b-2 text-emerald-200 text-lg sm:text-xl tracking-wider px-3 py-3 placeholder:text-zinc-500 transition-colors focus:outline-none focus:bg-emerald-950/30 ${
             error ? 'border-red-500' : 'border-emerald-600 focus:border-emerald-300'
           }`}
         />
@@ -263,7 +263,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
         />
       </div>
 
-      <dl className="border border-emerald-700 bg-[#050505] divide-y divide-emerald-900 font-mono text-sm">
+      <dl className="border border-emerald-700 bg-[var(--bg)] divide-y divide-emerald-900 font-mono text-sm">
         {record.map(([k, v], i) => (
           <div
             key={k}
@@ -327,7 +327,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
           </p>
         </div>
 
-        <ul className="space-y-2 text-sm text-emerald-400 bg-[#050505] border border-emerald-800 p-4">
+        <ul className="space-y-2 text-sm text-emerald-400 bg-[var(--bg)] border border-emerald-800 p-4">
           <li className="flex gap-3">
             <span className="text-emerald-500" aria-hidden="true">
               ✓
@@ -386,11 +386,11 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ gameState, dispatch
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.06),transparent_70%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--ph-500)_6%,transparent),transparent_70%)]"
       />
       <div className="relative min-h-full flex items-center justify-center p-3 sm:p-6">
         <div
-          className={`w-full max-w-4xl bg-black border-2 border-emerald-700 p-4 sm:p-6 space-y-5 shadow-[0_0_40px_rgba(16,185,129,0.08)]`}
+          className={`w-full max-w-4xl bg-black border-2 border-emerald-700 p-4 sm:p-6 space-y-5 `}
         >
           <header className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b border-emerald-700 pb-3">

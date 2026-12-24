@@ -120,7 +120,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
         createPortal(
           <div
             ref={tooltipRef}
-            className={`fixed pointer-events-none z-[9999] px-3 py-2 bg-[#050505] border border-emerald-900 rounded-sm shadow-lg text-center whitespace-normal w-max max-w-xs transition-opacity duration-200 animate-in fade-in zoom-in-95`}
+            className={`fixed pointer-events-none z-[9999] px-3 py-2 bg-[var(--bg)] border border-emerald-900 rounded-sm shadow-lg text-center whitespace-normal w-max max-w-xs transition-opacity duration-200 animate-in fade-in zoom-in-95`}
             style={{
               top: coords.top,
               left: coords.left,

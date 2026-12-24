@@ -93,7 +93,7 @@ const SystemModal: React.FC<SystemModalProps> = ({
           border: 'border-red-500',
           bg: 'bg-red-950/90',
           text: 'text-red-500',
-          glow: 'shadow-[0_0_30px_rgba(239,68,68,0.2)]',
+          glow: '',
           subText: 'text-red-400',
         };
       case 'warning':
@@ -101,7 +101,7 @@ const SystemModal: React.FC<SystemModalProps> = ({
           border: 'border-amber-500',
           bg: 'bg-amber-950/90',
           text: 'text-amber-500',
-          glow: 'shadow-[0_0_30px_rgba(245,158,11,0.2)]',
+          glow: '',
           subText: 'text-amber-400',
         };
       case 'success':
@@ -110,7 +110,7 @@ const SystemModal: React.FC<SystemModalProps> = ({
           border: 'border-cyan-400',
           bg: 'bg-cyan-950/90',
           text: 'text-cyan-300',
-          glow: 'shadow-[0_0_30px_rgba(34,211,238,0.3)]',
+          glow: '',
           subText: 'text-cyan-400',
         };
       case 'system':
@@ -118,7 +118,7 @@ const SystemModal: React.FC<SystemModalProps> = ({
           border: 'border-emerald-400',
           bg: 'bg-black',
           text: 'text-emerald-300',
-          glow: 'shadow-[0_0_30px_rgba(16,185,129,0.2)]',
+          glow: '',
           subText: 'text-emerald-500',
         };
       case 'info':
@@ -128,7 +128,7 @@ const SystemModal: React.FC<SystemModalProps> = ({
           border: 'border-emerald-600',
           bg: 'bg-black/95',
           text: 'text-emerald-500',
-          glow: 'shadow-[0_0_30px_rgba(16,185,129,0.1)]',
+          glow: '',
           subText: 'text-emerald-600/80',
         };
     }
@@ -145,7 +145,7 @@ const SystemModal: React.FC<SystemModalProps> = ({
   // Backdrop
   const backdrop = isBlocking ? (
     <div
-      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm transition-opacity duration-300"
+      className="fixed inset-0 z-[100] bg-black/80 transition-opacity duration-300"
       onClick={onClose}
     />
   ) : null;
@@ -170,7 +170,7 @@ const SystemModal: React.FC<SystemModalProps> = ({
           ${styles.bg} 
           ${styles.glow}
           p-8 text-center
-          backdrop-blur-md
+          
           pointer-events-auto
         `}
         >

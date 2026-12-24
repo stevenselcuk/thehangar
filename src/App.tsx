@@ -55,8 +55,8 @@ import { eraseSave, pickLoadableKey, SAVE_KEY, TAB_KEY } from './services/saveSe
 const WIP_WARNING_KEY = 'hasSeenWipWarning__build_206';
 
 const LoadingFallback = () => (
-  <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 backdrop-blur-sm">
-    <div className="text-emerald-500 text-xs uppercase tracking-widest animate-pulse border border-emerald-900/50 bg-[#0a0a0a] px-6 py-4 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+  <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 ">
+    <div className="text-emerald-500 text-xs uppercase tracking-widest border border-emerald-900/50 bg-[var(--bg-raised)] px-6 py-4 ">
       LOADING RESOURCE...
     </div>
   </div>
@@ -69,7 +69,7 @@ const TabLabel: React.FC<{ tab: TabType; hasNew: boolean }> = ({ tab, hasNew }) 
       <>
         <span
           aria-hidden="true"
-          className="absolute -top-1.5 -right-2.5 h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]"
+          className="absolute -top-1.5 -right-2.5 h-1.5 w-1.5 rounded-full bg-amber-400 "
         />
         <span className="sr-only"> (new)</span>
       </>
@@ -540,7 +540,7 @@ const AppContent: React.FC = () => {
         </Suspense>
       )}
 
-      <header className="border-b border-emerald-900 bg-[#0a0a0a] z-50 flex flex-col md:flex-row md:items-stretch md:h-14 shrink-0 transition-all duration-300">
+      <header className="border-b border-emerald-900 bg-[var(--bg-raised)] z-50 flex flex-col md:flex-row md:items-stretch md:h-14 shrink-0 transition-all duration-300">
         {/* Top Row (Mobile): Logo + Status / Left Side (Desktop): Logo + Tabs */}
         <div className="flex items-center justify-between md:justify-start w-full md:w-auto border-b md:border-b-0 border-emerald-900/50 md:border-r h-12 md:h-auto px-4 md:px-0">
           <button
@@ -563,7 +563,7 @@ const AppContent: React.FC = () => {
                 className="h-6 w-6 md:h-8 md:w-8 transition-all duration-300"
               />
               {state.proficiency.skillPoints > 0 && (
-                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center animate-pulse">
+                <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-amber-400 text-black text-[9px] font-black leading-4 text-center ">
                   {state.proficiency.skillPoints}
                 </span>
               )}
@@ -580,9 +580,7 @@ const AppContent: React.FC = () => {
 
           {/* Mobile Status Display (Hidden on Desktop) */}
           <div className="md:hidden flex items-center space-x-2 text-[10px] uppercase font-bold text-emerald-600">
-            {isSaving && (
-              <div className="text-emerald-400 animate-pulse text-[8px] tracking-[0.2em]">SYNC</div>
-            )}
+            {isSaving && <div className="text-emerald-400 text-[8px] tracking-[0.2em]">SYNC</div>}
             <button
               onClick={() => {
                 play('CLICK');
@@ -594,7 +592,7 @@ const AppContent: React.FC = () => {
             </button>
           </div>
 
-          <div className="hidden md:flex bg-[#050505] border-l border-emerald-900/50 h-full">
+          <div className="hidden md:flex bg-[var(--bg)] border-l border-emerald-900/50 h-full">
             {Object.values(TabType)
               .filter(
                 (t) => (t !== TabType.AOG_DEPLOYMENT || state.aog.active) && isTabUnlocked(t, state)
@@ -607,7 +605,7 @@ const AppContent: React.FC = () => {
                     setActiveTab(t);
                   }}
                   className={`px-4 min-w-[120px] h-full border-r border-emerald-900/50 last:border-r-0 text-[10px] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-inset whitespace-nowrap
-                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
+                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_10%,transparent)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
                 >
                   <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
                 </button>
@@ -616,7 +614,7 @@ const AppContent: React.FC = () => {
         </div>
 
         {/* Mobile Tabs Row (Scrollable) */}
-        <div className="md:hidden flex overflow-x-auto scrollbar-hide bg-[#050505] border-b border-emerald-900/50 h-10 w-full">
+        <div className="md:hidden flex overflow-x-auto scrollbar-hide bg-[var(--bg)] border-b border-emerald-900/50 h-10 w-full">
           {Object.values(TabType)
             .filter(
               (t) => (t !== TabType.AOG_DEPLOYMENT || state.aog.active) && isTabUnlocked(t, state)
@@ -633,7 +631,7 @@ const AppContent: React.FC = () => {
                 }}
                 id={`tab-btn-${t}`}
                 className={`flex-shrink-0 px-4 h-full border-r border-emerald-900/50 text-[10px] uppercase transition-all duration-200 focus:outline-none whitespace-nowrap flex items-center
-                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.1)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
+                  ${activeTab === t ? 'bg-emerald-900/20 text-emerald-400 shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_10%,transparent)]' : 'text-emerald-600 hover:text-emerald-400 hover:bg-emerald-900/10'}`}
               >
                 <TabLabel tab={t} hasNew={badges.tabs.has(t)} />
               </button>
@@ -643,7 +641,7 @@ const AppContent: React.FC = () => {
         {/* Desktop Status (Hidden on Mobile) */}
         <div className="hidden md:flex items-stretch space-x-6 text-[10px] uppercase font-bold text-emerald-600 ml-auto">
           {isSaving && (
-            <div className="text-emerald-400 animate-pulse text-[8px] tracking-[0.2em] self-center">
+            <div className="text-emerald-400 text-[8px] tracking-[0.2em] self-center">
               SYNCING...
             </div>
           )}
@@ -683,7 +681,7 @@ const AppContent: React.FC = () => {
           </ErrorBoundary>
         </div>
         <div
-          className={`w-full md:w-1/2 p-4 md:p-6 bg-[#0a0a0a] overflow-y-auto ${mobileView === 'LOGS' ? 'block' : 'hidden md:block'}`}
+          className={`w-full md:w-1/2 p-4 md:p-6 bg-[var(--bg-raised)] overflow-y-auto ${mobileView === 'LOGS' ? 'block' : 'hidden md:block'}`}
         >
           <Sidebar logs={state.logs} />
         </div>
@@ -692,7 +690,7 @@ const AppContent: React.FC = () => {
       {/* Mobile bottom bar: switch between the active panel and the log */}
       <nav
         aria-label="Mobile view"
-        className="md:hidden shrink-0 flex border-t border-emerald-900/60 bg-[#080808] pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden shrink-0 flex border-t border-emerald-900/60 bg-[var(--bg)] pb-[env(safe-area-inset-bottom)]"
       >
         {(
           [

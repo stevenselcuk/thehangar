@@ -300,7 +300,7 @@ const CalibrationGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, re
             filter:
               lockedAt !== null
                 ? 'drop-shadow(0 0 6px #fafafa)'
-                : 'drop-shadow(0 0 3px rgba(239,68,68,0.8))',
+                : 'drop-shadow(0 0 3px color-mix(in srgb, var(--danger-500) 80%, transparent))',
           }}
         />
         <circle cx={cx} cy={cy} r="9" fill="#0a0f0c" stroke="#10b981" strokeWidth="2" />
@@ -339,7 +339,7 @@ const CalibrationGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, re
                   : g === 'miss'
                     ? 'border-red-500 text-red-400 bg-red-950/30'
                     : i === stage
-                      ? 'border-emerald-500 text-emerald-200 animate-pulse'
+                      ? 'border-emerald-500 text-emerald-200 '
                       : 'border-zinc-700 text-zinc-400';
             return (
               <div

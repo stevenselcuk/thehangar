@@ -40,14 +40,14 @@ const IdCard: React.FC<IdCardProps> = ({ name, initials, employeeId, printing = 
 
       <div className="overflow-hidden -mt-1 pb-2">
         <div
-          className={`relative bg-[#080808] border-2 border-emerald-500 p-4 sm:p-5 shadow-[inset_0_0_20px_rgba(16,185,129,0.08),0_0_30px_rgba(16,185,129,0.08)] ${
+          className={`relative bg-[var(--bg)] border-2 border-emerald-500 p-4 sm:p-5 shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_8%,transparent),0_0_30px_color-mix(in_srgb,var(--ph-500)_8%,transparent)] ${
             printing ? 'ob-print' : ''
           }`}
         >
           {/* Grid */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.04)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"
+            className="absolute inset-0 bg-[linear-gradient(color-mix(in_srgb,var(--ph-500)_4%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--ph-500)_4%,transparent)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"
           />
 
           {/* Header strip */}
@@ -116,7 +116,7 @@ const IdCard: React.FC<IdCardProps> = ({ name, initials, employeeId, printing = 
           {printing && (
             <div
               aria-hidden="true"
-              className="ob-print-head absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-emerald-300/0 via-emerald-300/25 to-emerald-300/0 pointer-events-none"
+              className="ob-print-head absolute inset-x-0 top-0 h-6 pointer-events-none"
             />
           )}
         </div>

@@ -423,11 +423,7 @@ const XrayGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, reducedMo
 
       <div
         className={`relative border border-zinc-700 bg-[#cfd8d3]/5 p-1 transition-shadow duration-200 ${
-          flash
-            ? flash.ok
-              ? 'shadow-[0_0_14px_rgba(16,185,129,0.55)]'
-              : 'shadow-[0_0_14px_rgba(239,68,68,0.6)]'
-            : ''
+          flash ? (flash.ok ? '' : '') : ''
         }`}
       >
         <svg

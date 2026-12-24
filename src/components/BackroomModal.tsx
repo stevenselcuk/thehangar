@@ -11,8 +11,8 @@ interface BackroomModalProps {
 
 const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 ui-overlay-in">
-      <div className="w-full max-w-2xl bg-zinc-900 border-2 border-emerald-900/50 flex flex-col shadow-[0_0_50px_rgba(16,185,129,0.05)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 ui-overlay-in">
+      <div className="w-full max-w-2xl bg-zinc-900 border-2 border-emerald-900/50 flex flex-col ">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-emerald-900/30 bg-black/40">
           <div>
@@ -40,7 +40,7 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
           </p>
           <div className="flex gap-4 text-[10px] font-mono text-emerald-600 uppercase tracking-wider">
             <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-900 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-900 "></span>
               Temp: 24°C
             </span>
             <span className="flex items-center gap-1">
@@ -114,7 +114,7 @@ const BackroomModal: React.FC<BackroomModalProps> = ({ state, onAction, onClose 
         {/* Footer */}
         <div className="p-3 border-t border-emerald-900/30 bg-black/60 text-[10px] text-zinc-400 flex justify-between">
           <span>CREDITS: {state.resources.credits.toFixed(2)}</span>
-          <span className="animate-pulse text-emerald-600">SURVEILLANCE ACTIVE</span>
+          <span className=" text-emerald-600">SURVEILLANCE ACTIVE</span>
         </div>
       </div>
     </div>

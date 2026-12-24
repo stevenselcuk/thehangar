@@ -60,7 +60,7 @@ const SkillNode: React.FC<{
   let textClass = '';
 
   if (isUnlocked) {
-    containerClass += 'border-emerald-500 bg-emerald-900/20 shadow-[0_0_15px_rgba(16,185,129,0.2)]';
+    containerClass += 'border-emerald-500 bg-emerald-900/20 ';
     textClass = 'text-emerald-300';
   } else if (canUnlock) {
     containerClass +=
@@ -553,7 +553,7 @@ const PlayerProfileView: React.FC<{ state: GameState; onReset: () => void }> = (
         <div className="flex justify-start">
           <button
             onClick={downloadJournal}
-            className="text-xs font-bold uppercase tracking-widest text-emerald-500 hover:text-emerald-300 border border-emerald-800 hover:border-emerald-500 px-6 py-3 bg-black/40 transition-all flex items-center gap-2 group shadow-[0_0_10px_rgba(16,185,129,0.1)] hover:shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+            className="text-xs font-bold uppercase tracking-widest text-emerald-500 hover:text-emerald-300 border border-emerald-800 hover:border-emerald-500 px-6 py-3 bg-black/40 transition-all flex items-center gap-2 group "
           >
             <span>[ DOWNLOAD SERVICE RECORD ]</span>
             <span className="group-hover:translate-y-0.5 transition-transform">↓</span>
@@ -598,7 +598,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction, onRes
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="modal-content !p-0 flex flex-col md:flex-row h-[85vh] w-[95%] max-w-[1100px] border-2 border-emerald-900 bg-[#050905] shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+        className="modal-content !p-0 flex flex-col md:flex-row h-[85vh] w-[95%] max-w-[1100px] border-2 border-emerald-900 bg-[var(--bg)] "
         onClick={(e) => e.stopPropagation()}
       >
         <button

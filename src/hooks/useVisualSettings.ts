@@ -16,7 +16,12 @@ export interface VisualSettings {
   soundVolume: number;
   /** Play the minigame in front of actions that have one. Off = plain action. */
   minigamesEnabled: boolean;
+  /** Phosphor colour of the whole interface. */
+  phosphor: Phosphor;
 }
+
+export type Phosphor = 'green' | 'amber';
+export const PHOSPHORS: readonly Phosphor[] = ['green', 'amber'];
 
 export const VISUAL_SETTINGS_KEY = 'hangar_visual_settings_v1';
 
@@ -35,6 +40,7 @@ export const getDefaultVisualSettings = (): VisualSettings => {
     soundEnabled: true,
     soundVolume: 100,
     minigamesEnabled: true,
+    phosphor: 'green',
   };
 };
 
@@ -63,6 +69,9 @@ const read = (): VisualSettings => {
         typeof parsed.minigamesEnabled === 'boolean'
           ? parsed.minigamesEnabled
           : defaults.minigamesEnabled,
+      phosphor: PHOSPHORS.includes(parsed.phosphor as Phosphor)
+        ? (parsed.phosphor as Phosphor)
+        : defaults.phosphor,
     };
   } catch {
     return defaults;
@@ -72,8 +81,16 @@ const read = (): VisualSettings => {
 let current: VisualSettings | null = null;
 const listeners = new Set<() => void>();
 
+/** Point every colour ramp at the chosen phosphor (see styles.css). */
+const applyPhosphor = (p: Phosphor) => {
+  if (typeof document !== 'undefined') document.documentElement.dataset.theme = p;
+};
+
 const getSnapshot = (): VisualSettings => {
-  if (!current) current = read();
+  if (!current) {
+    current = read();
+    applyPhosphor(current.phosphor);
+  }
   return current;
 };
 
@@ -91,6 +108,7 @@ export const setVisualSettings = (patch: Partial<VisualSettings>) => {
   } catch {
     // storage full / disabled: keep the in-memory value
   }
+  applyPhosphor(current.phosphor);
   listeners.forEach((l) => l());
 };
 
@@ -101,6 +119,7 @@ export const resetVisualSettings = () => {
     // ignore
   }
   current = getDefaultVisualSettings();
+  applyPhosphor(current.phosphor);
   listeners.forEach((l) => l());
 };
 

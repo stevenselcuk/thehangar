@@ -200,10 +200,7 @@ const ActionPanel: React.FC<{
       bgColor = 'bg-red-950/20 vibrate';
     } else if (event.type === 'eldritch_manifestation' || event.type === 'canteen_incident') {
       borderColor = event.type === 'canteen_incident' ? 'border-emerald-900' : 'border-purple-900';
-      textColor =
-        event.type === 'canteen_incident'
-          ? 'text-emerald-400'
-          : 'text-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)]';
+      textColor = event.type === 'canteen_incident' ? 'text-emerald-400' : 'text-purple-500 ';
       bgColor =
         event.type === 'canteen_incident'
           ? 'bg-emerald-950/10 flicker'
@@ -217,7 +214,7 @@ const ActionPanel: React.FC<{
     return (
       <div
         key={event.id}
-        className={`mb-8 p-5 border-2 ${borderColor} ${bgColor} relative shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-all ${bgColor.includes('vibrate') ? '' : 'ui-event-in'}`}
+        className={`mb-8 p-5 border-2 ${borderColor} ${bgColor} relative  transition-all ${bgColor.includes('vibrate') ? '' : 'ui-event-in'}`}
       >
         {!isStoryEvent && (
           <div
@@ -317,7 +314,7 @@ const ActionPanel: React.FC<{
     const scenario = state.activeScenario;
 
     return (
-      <div className="mb-8 p-6 border-2 border-blue-500/50 bg-blue-950/40 relative shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all ui-event-in backdrop-blur-sm z-50">
+      <div className="mb-8 p-6 border-2 border-blue-500/50 bg-blue-950/40 relative transition-all ui-event-in z-50">
         <div className="flex justify-between items-start mb-4 border-b border-blue-500/30 pb-2">
           <h4 className="text-sm text-blue-400 font-bold uppercase tracking-[0.2em] animate-pulse">
             Unforeseen Situation
@@ -729,7 +726,7 @@ const ActionPanel: React.FC<{
 
                     return (
                       <div key={tool.key} className="group relative">
-                        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[#050505] border border-emerald-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-64 text-center whitespace-normal">
+                        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[var(--bg)] border border-emerald-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-64 text-center whitespace-normal">
                           <p className="text-[10px] text-emerald-500 uppercase tracking-tighter">
                             P/N: <span className="text-amber-500 font-bold">{tool.pn}</span>
                           </p>
@@ -792,7 +789,7 @@ const ActionPanel: React.FC<{
                       key={tool.id}
                       className="group relative p-2 border border-emerald-900/30 bg-black/40"
                     >
-                      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[#050505] border border-emerald-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-48 text-center whitespace-normal">
+                      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 bg-[var(--bg)] border border-emerald-900 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 w-48 text-center whitespace-normal">
                         <p className="text-[10px] text-emerald-500 uppercase tracking-tighter">
                           P/N: <span className="text-amber-500 font-bold">{tool.pn}</span>
                         </p>

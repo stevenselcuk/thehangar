@@ -33,7 +33,7 @@ const CanteenTab: React.FC<{
       <div className="grid grid-cols-1 gap-8">
         {/* Janitor Section */}
         {state.flags.janitorPresent && (
-          <div className="p-6 border-2 border-purple-900/70 bg-purple-950/10 animate-pulse">
+          <div className="p-6 border-2 border-purple-900/70 bg-purple-950/10 ">
             <h4 className="text-[11px] text-purple-400 uppercase mb-4 font-bold tracking-widest">
               You are not alone.
             </h4>
@@ -53,7 +53,7 @@ const CanteenTab: React.FC<{
         )}
 
         {/* Vending Section */}
-        <div className="p-6 border-2 border-emerald-900 bg-black/40 relative overflow-hidden shadow-[inset_0_0_20px_rgba(16,185,129,0.05)]">
+        <div className="p-6 border-2 border-emerald-900 bg-black/40 relative overflow-hidden shadow-[inset_0_0_20px_color-mix(in_srgb,var(--ph-500)_5%,transparent)]">
           <div className="absolute top-0 right-4 h-full w-px bg-emerald-900/10" />
           <h4 className="text-[11px] text-emerald-500 uppercase mb-6 font-bold tracking-widest border-l-4 border-emerald-600 pl-3">
             VENDING UNIT: X4-MODULAR

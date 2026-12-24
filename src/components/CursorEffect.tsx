@@ -32,7 +32,7 @@ const CursorEffect: React.FC = () => {
         zIndex: 0,
         background: `radial-gradient(
           800px circle at var(--x, 50%) var(--y, 50%), 
-          rgba(16, 185, 129, 0.02), 
+          color-mix(in srgb, var(--ph-500) 2%, transparent), 
           transparent 50%
         )`,
       }}
@@ -42,7 +42,7 @@ const CursorEffect: React.FC = () => {
         style={{
           background: `radial-gradient(
               150px circle at var(--x, 50%) var(--y, 50%),
-              rgba(52, 211, 153, 0.04),
+              color-mix(in srgb, var(--ph-400) 4%, transparent),
               transparent 60%
             )`,
           mixBlendMode: 'overlay',

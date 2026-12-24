@@ -67,7 +67,7 @@ const MailClient: React.FC<MailClientProps> = ({ messages, onRead, onClose }) =>
         </div>
 
         {/* Reading Pane */}
-        <div className="w-2/3 flex flex-col bg-[#050905]">
+        <div className="w-2/3 flex flex-col bg-[var(--bg)]">
           {selectedMessage ? (
             <div className="flex flex-col h-full">
               <div className="p-4 border-b border-emerald-900/30 bg-emerald-950/10">

@@ -41,15 +41,13 @@ const PetInteraction: React.FC<PetInteractionProps> = ({ state, onAction }) => {
     pet.trust > 80 ? 'bg-emerald-950/10' : pet.trust > 40 ? 'bg-amber-950/10' : 'bg-red-950/10';
 
   return (
-    <div
-      className={`p-4 border-2 ${borderColor} ${bgColor} mb-6 relative shadow-[0_0_15px_rgba(0,0,0,0.3)] transition-all`}
-    >
+    <div className={`p-4 border-2 ${borderColor} ${bgColor} mb-6 relative  transition-all`}>
       {/* Header */}
       <div className="flex justify-between items-center mb-3">
         <h4
           className={`text-xs uppercase tracking-[0.2em] font-bold flex items-center gap-2 ${pet.trust > 40 ? 'text-amber-500' : 'text-red-500'}`}
         >
-          <span className="text-lg filter drop-shadow-[0_0_2px_rgba(245,158,11,0.5)]">🐈</span>
+          <span className="text-lg filter ">🐈</span>
           {pet.name}
           <div className="flex items-center ml-2 space-x-1 opacity-70">
             <div className="h-1.5 w-16 bg-black/50 border border-current rounded-sm overflow-hidden">

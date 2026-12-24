@@ -319,7 +319,7 @@ const EddyCurrentGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, re
   if (seg.length > 1) stripPts.push(seg.join(' '));
 
   const gradeColor = (g: MarkEval['grade']) =>
-    g === 'exact' ? '#34d399' : g === 'close' ? '#fbbf24' : '#f87171';
+    g === 'exact' ? 'var(--ph-400)' : g === 'close' ? 'var(--warn-400)' : 'var(--danger-400)';
 
   return (
     <div className="flex flex-col gap-2">
@@ -358,7 +358,7 @@ const EddyCurrentGame: React.FC<MinigameBodyProps> = ({ difficulty, onFinish, re
               cy={cy - head[1] * sc}
               r={3}
               fill="#a7f3d0"
-              style={{ filter: 'drop-shadow(0 0 3px #34d399)' }}
+              style={{ filter: 'drop-shadow(0 0 3px var(--ph-400))' }}
             />
             <text x={4} y={11} fontSize={8} fill="#6ee7b7" fontFamily="monospace">
               ↑ CRACK

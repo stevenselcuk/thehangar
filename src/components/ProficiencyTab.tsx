@@ -32,11 +32,9 @@ const SkillNode: React.FC<{
 
   let buttonClass = 'border-emerald-900 bg-black/40 text-emerald-600';
   if (isUnlocked) {
-    buttonClass =
-      'border-emerald-400 bg-emerald-900/50 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.4)]';
+    buttonClass = 'border-emerald-400 bg-emerald-900/50 text-emerald-300 ';
   } else if (canUnlock) {
-    buttonClass =
-      'border-emerald-600 bg-black/40 text-emerald-500 hover:bg-emerald-900/40 animate-pulse';
+    buttonClass = 'border-emerald-600 bg-black/40 text-emerald-500 hover:bg-emerald-900/40 ';
   } else if (!isPrereqMet) {
     buttonClass = 'border-zinc-800 bg-black/20 text-zinc-700 opacity-50 cursor-not-allowed';
   }

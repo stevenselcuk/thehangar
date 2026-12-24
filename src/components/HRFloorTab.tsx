@@ -17,7 +17,7 @@ const HRFloorTab: React.FC<{
           Human Resources - Floor 3
         </h3>
         {state.flags.onPerformanceImprovementPlan && (
-          <div className="ml-4 text-[9px] uppercase font-black text-amber-500 animate-pulse tracking-widest whitespace-nowrap p-2 border border-amber-700 bg-amber-950/20">
+          <div className="ml-4 text-[9px] uppercase font-black text-amber-500 tracking-widest whitespace-nowrap p-2 border border-amber-700 bg-amber-950/20">
             [ ON PERFORMANCE IMPROVEMENT PLAN ]
           </div>
         )}
@@ -30,7 +30,7 @@ const HRFloorTab: React.FC<{
         </h4>
 
         {isChemicallyEnhanced && (
-          <div className="p-3 mb-4 border border-amber-600 bg-amber-950/20 text-amber-400 text-[10px] text-center font-bold animate-pulse">
+          <div className="p-3 mb-4 border border-amber-600 bg-amber-950/20 text-amber-400 text-[10px] text-center font-bold ">
             WARNING: Anomalous Biomarkers Detected. Compliance Test Unsafe for {chemTimer}s.
           </div>
         )}
