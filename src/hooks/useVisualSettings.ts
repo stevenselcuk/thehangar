@@ -14,6 +14,8 @@ export interface VisualSettings {
   soundEnabled: boolean;
   /** 0–100, master volume for every sound effect */
   soundVolume: number;
+  /** Play the minigame in front of actions that have one. Off = plain action. */
+  minigamesEnabled: boolean;
 }
 
 export const VISUAL_SETTINGS_KEY = 'hangar_visual_settings_v1';
@@ -32,6 +34,7 @@ export const getDefaultVisualSettings = (): VisualSettings => {
     cursorEnabled: !reduced,
     soundEnabled: true,
     soundVolume: 100,
+    minigamesEnabled: true,
   };
 };
 
@@ -56,6 +59,10 @@ const read = (): VisualSettings => {
       soundEnabled:
         typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : defaults.soundEnabled,
       soundVolume: clampIntensity(parsed.soundVolume, defaults.soundVolume),
+      minigamesEnabled:
+        typeof parsed.minigamesEnabled === 'boolean'
+          ? parsed.minigamesEnabled
+          : defaults.minigamesEnabled,
     };
   } catch {
     return defaults;

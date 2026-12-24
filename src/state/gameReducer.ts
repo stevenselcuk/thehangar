@@ -8,6 +8,8 @@ import { addLogToDraft } from '../services/logService.ts';
 import { composeAction, composeTick, ROUTED_ACTIONS } from './reducerComposer.ts';
 
 import { processTick } from '../logic/tickLogic.ts';
+import { applyMinigameOutcome } from '../logic/minigameOutcome.ts';
+import { isMinigameResult } from '../data/minigames.ts';
 import { TabType } from '../types.ts';
 
 /**
@@ -126,8 +128,15 @@ export const gameReducer = (state: GameState, action: GameReducerAction): GameSt
 
         // Route actions through composer first
         if (ROUTED_ACTIONS.has(type)) {
+          const minigameResult = payload?.minigameResult;
+          const before = isMinigameResult(minigameResult) ? { ...draft.resources } : null;
           const updatedState = composeAction(draft as unknown as GameState, { type, payload });
           Object.assign(draft, updatedState);
+          if (before && isMinigameResult(minigameResult)) {
+            applyMinigameOutcome(draft, before, type, minigameResult, (text, logType) =>
+              addLogToDraft(draft.logs, text, logType)
+            );
+          }
           break;
         }
 

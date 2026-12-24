@@ -23,6 +23,7 @@ import { isDead } from './logic/deathConditions.ts';
 const AboutModal = React.lazy(() => import('./components/AboutModal.tsx'));
 const ArchiveTerminalModal = React.lazy(() => import('./components/ArchiveTerminalModal.tsx'));
 const CalibrationMinigame = React.lazy(() => import('./components/CalibrationMinigame.tsx'));
+const MinigameHost = React.lazy(() => import('./components/minigames/MinigameHost.tsx'));
 
 const DevModeModal = React.lazy(() => import('./components/DevModeModal.tsx'));
 const MaintenanceTerminalModal = React.lazy(
@@ -47,6 +48,8 @@ import { getEndingEpilogue } from './logic/storyState.ts';
 import ReloadPrompt from './components/ReloadPrompt.tsx';
 import ErrorBoundary from './components/ErrorBoundary.tsx';
 import { buildDossier } from './logic/dossier.ts';
+import { isMinigameAction } from './data/minigames.ts';
+import { getVisualSettings } from './hooks/useVisualSettings.ts';
 import { eraseSave, pickLoadableKey, SAVE_KEY, TAB_KEY } from './services/saveService.ts';
 
 const WIP_WARNING_KEY = 'hasSeenWipWarning__build_206';
@@ -97,6 +100,10 @@ const AppContent: React.FC = () => {
   const { addNotification, removeNotification } = useNotification();
 
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
+  const [pendingMinigame, setPendingMinigame] = useState<{
+    type: string;
+    payload?: Record<string, unknown>;
+  } | null>(null);
   const [isIdCardOpen, setIsIdCardOpen] = useState(false);
   const [isBulletinBoardOpen, setIsBulletinBoardOpen] = useState(false);
   const [isArchiveTerminalOpen, setIsArchiveTerminalOpen] = useState(false);
@@ -343,6 +350,17 @@ const AppContent: React.FC = () => {
         return;
       }
 
+      // Actions with a minigame open it first; the result comes back through here.
+      if (
+        isMinigameAction(type) &&
+        payload?.minigameResult === undefined &&
+        getVisualSettings().minigamesEnabled
+      ) {
+        play('CLICK');
+        setPendingMinigame({ type, payload });
+        return;
+      }
+
       // Inject triggerEvent so reducers can trigger side effects
       dispatch({
         type: 'ACTION',
@@ -480,6 +498,23 @@ const AppContent: React.FC = () => {
         <ErrorBoundary scope="panel" onClose={() => setIsBulletinBoardOpen(false)}>
           <Suspense fallback={<LoadingFallback />}>
             <BulletinBoardModal state={state} onClose={() => setIsBulletinBoardOpen(false)} />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {pendingMinigame && (
+        <ErrorBoundary scope="panel" onClose={() => setPendingMinigame(null)}>
+          <Suspense fallback={<LoadingFallback />}>
+            <MinigameHost
+              actionType={pendingMinigame.type}
+              state={state}
+              onCancel={() => setPendingMinigame(null)}
+              onComplete={(result) => {
+                const { type, payload } = pendingMinigame;
+                setPendingMinigame(null);
+                onAction(type, { ...payload, minigameResult: result });
+              }}
+            />
           </Suspense>
         </ErrorBoundary>
       )}

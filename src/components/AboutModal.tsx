@@ -5,6 +5,7 @@ import { Skill, skillChains, skillName, skillsData } from '../data/skills.ts';
 import { GameState } from '../types.ts';
 import ImportExportView from './ImportExportView.tsx';
 import SettingsPanel from './SettingsPanel.tsx';
+import ResetGameSection from './ResetGameSection.tsx';
 
 // ================= CONSTANTS & HELPERS =================
 const formatDuration = (ms: number) => {
@@ -180,7 +181,10 @@ const StatDisplay: React.FC<{ label: string; value: string | number; sub?: strin
 );
 
 // ================= PLAYER PROFILE (PERSONNEL FILE) =================
-const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
+const PlayerProfileView: React.FC<{ state: GameState; onReset: () => void }> = ({
+  state,
+  onReset,
+}) => {
   const { resources, inventory, stats } = state;
   const { sanity } = resources;
   const { clearanceLevel } = state.hfStats;
@@ -556,6 +560,8 @@ const PlayerProfileView: React.FC<{ state: GameState }> = ({ state }) => {
           </button>
         </div>
       </div>
+
+      <ResetGameSection onReset={onReset} />
     </div>
   );
 };
@@ -652,7 +658,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction, onRes
           <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-10 bg-[length:100%_2px,3px_100%]"></div>
 
           <div className="h-full relative z-20">
-            {activeSection === 'FILE' && <PlayerProfileView state={state} />}
+            {activeSection === 'FILE' && <PlayerProfileView state={state} onReset={onReset} />}
             {activeSection === 'MATRIX' && (
               <ProficiencyMatrixView state={state} onAction={onAction} />
             )}
@@ -666,7 +672,7 @@ const AboutModal: React.FC<AboutModalProps> = ({ state, onClose, onAction, onRes
               />
             )}
 
-            {activeSection === 'SETTINGS' && <SettingsPanel onReset={onReset} />}
+            {activeSection === 'SETTINGS' && <SettingsPanel />}
 
             {activeSection === 'HOW_TO' && (
               <div className="space-y-6 text-emerald-400 font-mono text-xs max-h-full overflow-y-auto pr-2">
